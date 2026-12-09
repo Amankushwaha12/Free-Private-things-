@@ -250,13 +250,13 @@ export function JpgToPdfTool({onBack}: ToolProps) {
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
               <div className="space-y-4 lg:col-span-8">
                 <div className="flex items-center justify-between">
-                  <p className="text-sm font-semibold text-[#111827] dark:text-[#F3F4F6]">
+                  <p className="text-sm font-semibold text-[var(--text-primary)]">
                     Images ({items.length}) — drag to reorder
                   </p>
                   <button
                     type="button"
                     onClick={resetAll}
-                    className="text-xs font-medium text-[#526071] hover:text-[#DC2626] dark:text-[#9CA3AF] cursor-pointer"
+                    className="text-xs font-medium text-[var(--text-secondary)] hover:text-[#DC2626] cursor-pointer"
                   >
                     Clear all
                   </button>
@@ -276,22 +276,22 @@ export function JpgToPdfTool({onBack}: ToolProps) {
                         }
                         setDragIdx(null);
                       }}
-                      className="flex items-center gap-3 rounded-xl border border-[#E4E7EC] bg-[#FFFFFF] p-3 dark:border-[#1F2937] dark:bg-[#131A26]"
+                      className="flex items-center gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3"
                     >
                       <GripVertical
-                        className="h-4 w-4 shrink-0 cursor-grab text-[#94A3B8]"
+                        className="h-4 w-4 shrink-0 cursor-grab text-[var(--text-muted)]"
                         aria-hidden="true"
                       />
                       <img
                         src={item.previewUrl}
                         alt={item.file.name}
-                        className="h-14 w-14 shrink-0 rounded border border-[#E4E7EC] object-cover dark:border-[#253143]"
+                        className="h-14 w-14 shrink-0 rounded border border-[var(--border-subtle)] object-cover"
                       />
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-sm font-medium text-[#111827] dark:text-[#F3F4F6]">
+                        <p className="truncate text-sm font-medium text-[var(--text-primary)]">
                           {idx + 1}. {item.file.name}
                         </p>
-                        <p className="font-mono text-xs tabular-nums text-[#526071] dark:text-[#9CA3AF]">
+                        <p className="font-mono text-xs tabular-nums text-[var(--text-secondary)]">
                           {formatBytes(item.file.size)}
                         </p>
                       </div>
@@ -301,7 +301,7 @@ export function JpgToPdfTool({onBack}: ToolProps) {
                           onClick={() => moveItem(idx, idx - 1)}
                           disabled={idx === 0}
                           aria-label={`Move ${item.file.name} up`}
-                          className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E4E7EC] text-[#526071] disabled:opacity-30 dark:border-[#253143] dark:text-[#9CA3AF] cursor-pointer"
+                          className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-subtle)] text-[var(--text-secondary)] disabled:opacity-30 cursor-pointer"
                         >
                           <ArrowUp className="h-3.5 w-3.5" />
                         </button>
@@ -310,7 +310,7 @@ export function JpgToPdfTool({onBack}: ToolProps) {
                           onClick={() => moveItem(idx, idx + 1)}
                           disabled={idx === items.length - 1}
                           aria-label={`Move ${item.file.name} down`}
-                          className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E4E7EC] text-[#526071] disabled:opacity-30 dark:border-[#253143] dark:text-[#9CA3AF] cursor-pointer"
+                          className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-subtle)] text-[var(--text-secondary)] disabled:opacity-30 cursor-pointer"
                         >
                           <ArrowDown className="h-3.5 w-3.5" />
                         </button>
@@ -318,7 +318,7 @@ export function JpgToPdfTool({onBack}: ToolProps) {
                           type="button"
                           onClick={() => removeItem(item.id)}
                           aria-label={`Remove ${item.file.name}`}
-                          className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E4E7EC] text-[#526071] hover:text-[#DC2626] dark:border-[#253143] dark:text-[#9CA3AF] cursor-pointer"
+                          className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[#DC2626] cursor-pointer"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                         </button>
@@ -338,9 +338,9 @@ export function JpgToPdfTool({onBack}: ToolProps) {
               </div>
 
               <aside className="lg:col-span-4">
-                <div className="sticky top-20 space-y-4 rounded-xl border border-[#E4E7EC] bg-[#FFFFFF] p-5 dark:border-[#1F2937] dark:bg-[#131A26]">
+                <div className="sticky top-20 space-y-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
                   <div>
-                    <label className="block text-xs font-semibold text-[#111827] dark:text-[#F3F4F6]">
+                    <label className="block text-xs font-semibold text-[var(--text-primary)]">
                       Page size
                     </label>
                     <div className="mt-2 grid grid-cols-3 gap-1.5">
@@ -356,10 +356,10 @@ export function JpgToPdfTool({onBack}: ToolProps) {
                           type="button"
                           onClick={() => setPageSize(opt.id)}
                           className={`h-9 rounded-lg border text-xs font-medium cursor-pointer ${
-                            pageSize === opt.id
-                              ? 'border-[#254EDB] bg-[#254EDB] text-white dark:border-[#4F75FF] dark:bg-[#4F75FF]'
-                              : 'border-[#E4E7EC] text-[#526071] dark:border-[#253143] dark:text-[#9CA3AF]'
-                          }`}
+ pageSize === opt.id
+ ?'border-[#254EDB] bg-[#254EDB] text-white dark:border-[#4F75FF] dark:bg-[#4F75FF]'
+ :'border-[var(--border-subtle)] text-[var(--text-secondary)]'
+ }`}
                         >
                           {opt.label}
                         </button>
@@ -369,7 +369,7 @@ export function JpgToPdfTool({onBack}: ToolProps) {
 
                   {pageSize !== 'fit' && (
                     <div>
-                      <label className="block text-xs font-semibold text-[#111827] dark:text-[#F3F4F6]">
+                      <label className="block text-xs font-semibold text-[var(--text-primary)]">
                         Orientation
                       </label>
                       <div className="mt-2 grid grid-cols-3 gap-1.5">
@@ -385,10 +385,10 @@ export function JpgToPdfTool({onBack}: ToolProps) {
                             type="button"
                             onClick={() => setOrientation(opt.id)}
                             className={`h-9 rounded-lg border text-xs font-medium cursor-pointer ${
-                              orientation === opt.id
-                                ? 'border-[#254EDB] bg-[#254EDB]/[0.08] text-[#254EDB] dark:border-[#6B8CFF] dark:text-[#6B8CFF]'
-                                : 'border-[#E4E7EC] text-[#526071] dark:border-[#253143] dark:text-[#9CA3AF]'
-                            }`}
+ orientation === opt.id
+ ?'border-[#254EDB] bg-[#254EDB]/[0.08] text-[#254EDB] dark:border-[#60A5FA] dark:text-[#6B8CFF]'
+ :'border-[var(--border-subtle)] text-[var(--text-secondary)]'
+ }`}
                           >
                             {opt.label}
                           </button>
@@ -398,7 +398,7 @@ export function JpgToPdfTool({onBack}: ToolProps) {
                   )}
 
                   <div>
-                    <label className="block text-xs font-semibold text-[#111827] dark:text-[#F3F4F6]">
+                    <label className="block text-xs font-semibold text-[var(--text-primary)]">
                       Margin
                     </label>
                     <div className="mt-2 grid grid-cols-3 gap-1.5">
@@ -414,10 +414,10 @@ export function JpgToPdfTool({onBack}: ToolProps) {
                           type="button"
                           onClick={() => setMargin(opt.id)}
                           className={`h-9 rounded-lg border text-xs font-medium cursor-pointer ${
-                            margin === opt.id
-                              ? 'border-[#254EDB] bg-[#254EDB]/[0.08] text-[#254EDB] dark:border-[#6B8CFF] dark:text-[#6B8CFF]'
-                              : 'border-[#E4E7EC] text-[#526071] dark:border-[#253143] dark:text-[#9CA3AF]'
-                          }`}
+ margin === opt.id
+ ?'border-[#254EDB] bg-[#254EDB]/[0.08] text-[#254EDB] dark:border-[#60A5FA] dark:text-[#6B8CFF]'
+ :'border-[var(--border-subtle)] text-[var(--text-secondary)]'
+ }`}
                         >
                           {opt.label}
                         </button>
@@ -425,8 +425,8 @@ export function JpgToPdfTool({onBack}: ToolProps) {
                     </div>
                   </div>
 
-                  <div className="border-t border-[#E4E7EC] pt-4 dark:border-[#1F2937]">
-                    <label className="flex items-center gap-2 text-xs font-medium text-[#111827] dark:text-[#F3F4F6] cursor-pointer">
+                  <div className="border-t border-[var(--border-subtle)] pt-4">
+                    <label className="flex items-center gap-2 text-xs font-medium text-[var(--text-primary)] cursor-pointer">
                       <input
                         type="checkbox"
                         checked={compress}
@@ -438,10 +438,10 @@ export function JpgToPdfTool({onBack}: ToolProps) {
                     {compress && (
                       <div className="mt-3">
                         <div className="flex justify-between text-xs">
-                          <span className="text-[#526071] dark:text-[#9CA3AF]">
+                          <span className="text-[var(--text-secondary)]">
                             JPEG quality
                           </span>
-                          <span className="font-mono font-semibold tabular-nums text-[#111827] dark:text-[#F3F4F6]">
+                          <span className="font-mono font-semibold tabular-nums text-[var(--text-primary)]">
                             {quality}%
                           </span>
                         </div>

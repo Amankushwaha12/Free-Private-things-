@@ -119,8 +119,8 @@ export function RotateTool({onBack}: ToolProps) {
         <div className="space-y-6">
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
             <div className="lg:col-span-8">
-              <div className="rounded-xl border border-[#E4E7EC] bg-[#FFFFFF] p-4 dark:border-[#1F2937] dark:bg-[#131A26]">
-                <p className="mb-3 text-sm font-semibold text-[#111827] dark:text-[#F3F4F6]">
+              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
+                <p className="mb-3 text-sm font-semibold text-[var(--text-primary)]">
                   Live rotation preview (click any page to toggle custom selection)
                 </p>
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
@@ -133,10 +133,10 @@ export function RotateTool({onBack}: ToolProps) {
                           type="button"
                           onClick={() => togglePage(pageNum)}
                           className={`rounded-lg border-2 p-2 text-left transition-colors cursor-pointer ${
-                            active
-                              ? 'border-[#254EDB] bg-[#254EDB]/[0.05] dark:border-[#6B8CFF] dark:bg-[#4F75FF]/10'
-                              : 'border-[#E4E7EC] bg-[#F8F9FA] dark:border-[#253143] dark:bg-[#0B0F17]'
-                          }`}
+ active
+ ?'border-[#254EDB] bg-[#EFF6FF] dark:border-[#60A5FA] dark:bg-[#172554]'
+ :'border-[var(--border-subtle)] bg-[var(--bg-subtle)]'
+ }`}
                         >
                           <PdfThumbnail
                             doc={pdf.doc!}
@@ -145,7 +145,7 @@ export function RotateTool({onBack}: ToolProps) {
                             width={140}
                           />
                           <div className="mt-1.5 flex items-center justify-between font-mono text-xs tabular-nums">
-                            <span className="text-[#111827] dark:text-[#F3F4F6]">
+                            <span className="text-[var(--text-primary)]">
                               Page {pageNum}
                             </span>
                             {active && (
@@ -163,8 +163,8 @@ export function RotateTool({onBack}: ToolProps) {
             </div>
 
             <aside className="lg:col-span-4">
-              <div className="sticky top-20 rounded-xl border border-[#E4E7EC] bg-[#FFFFFF] p-5 dark:border-[#1F2937] dark:bg-[#131A26]">
-                <h2 className="text-sm font-semibold text-[#111827] dark:text-[#F3F4F6]">
+              <div className="sticky top-20 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
+                <h2 className="text-sm font-semibold text-[var(--text-primary)]">
                   Rotation angle
                 </h2>
                 <div className="mt-2.5 grid grid-cols-3 gap-2">
@@ -174,17 +174,17 @@ export function RotateTool({onBack}: ToolProps) {
                       type="button"
                       onClick={() => setAngle(deg)}
                       className={`h-10 rounded-lg border font-mono text-xs font-semibold transition-colors cursor-pointer ${
-                        angle === deg
-                          ? 'border-[#254EDB] bg-[#254EDB] text-white dark:border-[#4F75FF] dark:bg-[#4F75FF]'
-                          : 'border-[#E4E7EC] bg-[#F8F9FA] text-[#111827] dark:border-[#253143] dark:bg-[#0B0F17] dark:text-[#F3F4F6]'
-                      }`}
+ angle === deg
+ ?'border-[#254EDB] bg-[#254EDB] text-white dark:border-[#4F75FF] dark:bg-[#4F75FF]'
+ :'border-[var(--border-subtle)] bg-[var(--bg-subtle)] text-[var(--text-primary)]'
+ }`}
                     >
                       {deg}° CW
                     </button>
                   ))}
                 </div>
 
-                <h2 className="mt-5 text-sm font-semibold text-[#111827] dark:text-[#F3F4F6]">
+                <h2 className="mt-5 text-sm font-semibold text-[var(--text-primary)]">
                   Apply to pages
                 </h2>
                 <div className="mt-2.5 grid grid-cols-2 gap-2">
@@ -201,10 +201,10 @@ export function RotateTool({onBack}: ToolProps) {
                       type="button"
                       onClick={() => setScope(opt.id)}
                       className={`h-9 rounded-lg border px-2.5 text-xs font-medium transition-colors cursor-pointer ${
-                        scope === opt.id
-                          ? 'border-[#254EDB] bg-[#254EDB]/[0.08] text-[#254EDB] dark:border-[#6B8CFF] dark:text-[#6B8CFF]'
-                          : 'border-[#E4E7EC] text-[#526071] dark:border-[#253143] dark:text-[#9CA3AF]'
-                      }`}
+ scope === opt.id
+ ?'border-[#254EDB] bg-[#254EDB]/[0.08] text-[#254EDB] dark:border-[#60A5FA] dark:text-[#6B8CFF]'
+ :'border-[var(--border-subtle)] text-[var(--text-secondary)]'
+ }`}
                     >
                       {opt.label}
                     </button>

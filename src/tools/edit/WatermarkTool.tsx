@@ -317,11 +317,11 @@ export function WatermarkTool({onBack}: ToolProps) {
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
             {/* Live preview */}
             <div className="lg:col-span-7">
-              <div className="rounded-xl border border-[#E4E7EC] bg-[#FFFFFF] p-5 dark:border-[#1F2937] dark:bg-[#131A26]">
-                <p className="mb-3 text-xs font-semibold text-[#526071] dark:text-[#9CA3AF]">
+              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
+                <p className="mb-3 text-xs font-semibold text-[var(--text-secondary)]">
                   Watermark preview (Page 1 · {layer === 'over' ? 'Over content' : 'Under content'})
                 </p>
-                <div className="relative mx-auto max-w-[400px] overflow-hidden rounded-lg border border-[#E4E7EC] bg-white dark:border-[#253143]">
+                <div className="relative mx-auto max-w-[400px] overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-white">
                   <PdfThumbnail doc={pdf.doc} pageNumber={1} width={400} />
                   <div className="pointer-events-none absolute inset-0 overflow-hidden">
                     {position === 'tiled' ? (
@@ -357,16 +357,16 @@ export function WatermarkTool({onBack}: ToolProps) {
                     ) : (
                       <div
                         className={`absolute flex items-center justify-center ${
-                          position === 'center'
-                            ? 'inset-0'
-                            : position === 'top-left'
-                              ? 'left-6 top-6'
-                              : position === 'top-right'
-                                ? 'right-6 top-6'
-                                : position === 'bottom-left'
-                                  ? 'bottom-6 left-6'
-                                  : 'bottom-6 right-6'
-                        }`}
+ position ==='center'
+ ?'inset-0'
+ : position ==='top-left'
+ ?'left-6 top-6'
+ : position ==='top-right'
+ ?'right-6 top-6'
+ : position ==='bottom-left'
+ ?'bottom-6 left-6'
+ :'bottom-6 right-6'
+ }`}
                       >
                         <div
                           style={{
@@ -401,16 +401,16 @@ export function WatermarkTool({onBack}: ToolProps) {
 
             {/* Settings */}
             <aside className="lg:col-span-5">
-              <div className="space-y-4 rounded-xl border border-[#E4E7EC] bg-[#FFFFFF] p-5 dark:border-[#1F2937] dark:bg-[#131A26]">
-                <div className="grid grid-cols-2 gap-1.5 rounded-lg border border-[#E4E7EC] bg-[#F8F9FA] p-1 dark:border-[#253143] dark:bg-[#0B0F17]">
+              <div className="space-y-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
+                <div className="grid grid-cols-2 gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-1">
                   <button
                     type="button"
                     onClick={() => setKind('text')}
                     className={`h-8 rounded-md text-xs font-semibold cursor-pointer ${
-                      kind === 'text'
-                        ? 'bg-[#FFFFFF] text-[#111827] shadow-xs dark:bg-[#1C2536] dark:text-[#F3F4F6]'
-                        : 'text-[#526071] dark:text-[#9CA3AF]'
-                    }`}
+ kind ==='text'
+ ?'bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-xs'
+ :'text-[var(--text-secondary)]'
+ }`}
                   >
                     Text watermark
                   </button>
@@ -418,10 +418,10 @@ export function WatermarkTool({onBack}: ToolProps) {
                     type="button"
                     onClick={() => setKind('image')}
                     className={`h-8 rounded-md text-xs font-semibold cursor-pointer ${
-                      kind === 'image'
-                        ? 'bg-[#FFFFFF] text-[#111827] shadow-xs dark:bg-[#1C2536] dark:text-[#F3F4F6]'
-                        : 'text-[#526071] dark:text-[#9CA3AF]'
-                    }`}
+ kind ==='image'
+ ?'bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-xs'
+ :'text-[var(--text-secondary)]'
+ }`}
                   >
                     Image watermark
                   </button>
@@ -430,7 +430,7 @@ export function WatermarkTool({onBack}: ToolProps) {
                 {kind === 'text' ? (
                   <>
                     <div>
-                      <label htmlFor="wm-text" className="block text-xs font-semibold text-[#111827] dark:text-[#F3F4F6]">
+                      <label htmlFor="wm-text" className="block text-xs font-semibold text-[var(--text-primary)]">
                         Watermark text
                       </label>
                       <input
@@ -438,19 +438,19 @@ export function WatermarkTool({onBack}: ToolProps) {
                         type="text"
                         value={text}
                         onChange={(e) => setText(e.target.value)}
-                        className="mt-1.5 h-9 w-full rounded-lg border border-[#CBD5E1] bg-[#F8F9FA] px-3 text-sm text-[#111827] dark:border-[#253143] dark:bg-[#0B0F17] dark:text-[#F3F4F6]"
+                        className="mt-1.5 h-9 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3 text-sm text-[var(--text-primary)]"
                       />
                     </div>
                     <div className="grid grid-cols-3 gap-2.5">
                       <div>
-                        <label htmlFor="wm-font" className="block text-xs font-semibold text-[#111827] dark:text-[#F3F4F6]">
+                        <label htmlFor="wm-font" className="block text-xs font-semibold text-[var(--text-primary)]">
                           Font
                         </label>
                         <select
                           id="wm-font"
                           value={fontChoice}
                           onChange={(e) => setFontChoice(e.target.value as FontChoice)}
-                          className="mt-1.5 h-9 w-full rounded-lg border border-[#CBD5E1] bg-[#F8F9FA] px-2 text-xs text-[#111827] dark:border-[#253143] dark:bg-[#0B0F17] dark:text-[#F3F4F6]"
+                          className="mt-1.5 h-9 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-2 text-xs text-[var(--text-primary)]"
                         >
                           <option value="HelveticaBold">Sans</option>
                           <option value="TimesRomanBold">Serif</option>
@@ -458,7 +458,7 @@ export function WatermarkTool({onBack}: ToolProps) {
                         </select>
                       </div>
                       <div>
-                        <label htmlFor="wm-size" className="block text-xs font-semibold text-[#111827] dark:text-[#F3F4F6]">
+                        <label htmlFor="wm-size" className="block text-xs font-semibold text-[var(--text-primary)]">
                           Size (pt)
                         </label>
                         <input
@@ -468,11 +468,11 @@ export function WatermarkTool({onBack}: ToolProps) {
                           max={160}
                           value={fontSize}
                           onChange={(e) => setFontSize(Math.max(10, Math.min(160, Number(e.target.value) || 48)))}
-                          className="mt-1.5 h-9 w-full rounded-lg border border-[#CBD5E1] bg-[#F8F9FA] px-2.5 font-mono text-xs text-[#111827] dark:border-[#253143] dark:bg-[#0B0F17] dark:text-[#F3F4F6]"
+                          className="mt-1.5 h-9 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-2.5 font-mono text-xs text-[var(--text-primary)]"
                         />
                       </div>
                       <div>
-                        <label htmlFor="wm-color" className="block text-xs font-semibold text-[#111827] dark:text-[#F3F4F6]">
+                        <label htmlFor="wm-color" className="block text-xs font-semibold text-[var(--text-primary)]">
                           Color
                         </label>
                         <input
@@ -480,7 +480,7 @@ export function WatermarkTool({onBack}: ToolProps) {
                           type="color"
                           value={color}
                           onChange={(e) => setColor(e.target.value)}
-                          className="mt-1.5 h-9 w-full cursor-pointer rounded-lg border border-[#CBD5E1] bg-transparent p-0.5 dark:border-[#253143]"
+                          className="mt-1.5 h-9 w-full cursor-pointer rounded-lg border border-[var(--border-strong)] bg-transparent p-0.5"
                         />
                       </div>
                     </div>
@@ -490,7 +490,7 @@ export function WatermarkTool({onBack}: ToolProps) {
                     <button
                       type="button"
                       onClick={() => imgInputRef.current?.click()}
-                      className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg border border-dashed border-[#CBD5E1] bg-[#F8F9FA] text-xs font-semibold text-[#111827] hover:border-[#254EDB] dark:border-[#253143] dark:bg-[#0B0F17] dark:text-[#F3F4F6] cursor-pointer"
+                      className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg border border-dashed border-[var(--border-strong)] bg-[var(--bg-subtle)] text-xs font-semibold text-[var(--text-primary)] hover:border-[#254EDB] cursor-pointer"
                     >
                       <Upload className="h-4 w-4" />
                       <span>{imgFile ? imgFile.name : 'Choose watermark image (PNG/JPG)'}</span>
@@ -504,8 +504,8 @@ export function WatermarkTool({onBack}: ToolProps) {
                     />
                     <div>
                       <div className="flex justify-between text-xs">
-                        <span className="font-semibold text-[#111827] dark:text-[#F3F4F6]">Width scale</span>
-                        <span className="font-mono tabular-nums text-[#526071] dark:text-[#9CA3AF]">
+                        <span className="font-semibold text-[var(--text-primary)]">Width scale</span>
+                        <span className="font-mono tabular-nums text-[var(--text-secondary)]">
                           {Math.round(imageScale * 100)}%
                         </span>
                       </div>
@@ -524,8 +524,8 @@ export function WatermarkTool({onBack}: ToolProps) {
                 <div className="grid grid-cols-2 gap-3">
                   <div>
                     <div className="flex justify-between text-xs">
-                      <span className="font-semibold text-[#111827] dark:text-[#F3F4F6]">Opacity</span>
-                      <span className="font-mono tabular-nums text-[#526071] dark:text-[#9CA3AF]">
+                      <span className="font-semibold text-[var(--text-primary)]">Opacity</span>
+                      <span className="font-mono tabular-nums text-[var(--text-secondary)]">
                         {Math.round(opacity * 100)}%
                       </span>
                     </div>
@@ -540,8 +540,8 @@ export function WatermarkTool({onBack}: ToolProps) {
                   </div>
                   <div>
                     <div className="flex justify-between text-xs">
-                      <span className="font-semibold text-[#111827] dark:text-[#F3F4F6]">Rotation</span>
-                      <span className="font-mono tabular-nums text-[#526071] dark:text-[#9CA3AF]">
+                      <span className="font-semibold text-[var(--text-primary)]">Rotation</span>
+                      <span className="font-mono tabular-nums text-[var(--text-secondary)]">
                         {rotation}°
                       </span>
                     </div>
@@ -557,7 +557,7 @@ export function WatermarkTool({onBack}: ToolProps) {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#111827] dark:text-[#F3F4F6]">
+                  <label className="block text-xs font-semibold text-[var(--text-primary)]">
                     Placement
                   </label>
                   <div className="mt-1.5 grid grid-cols-3 gap-1.5">
@@ -576,10 +576,10 @@ export function WatermarkTool({onBack}: ToolProps) {
                         type="button"
                         onClick={() => setPosition(p.id)}
                         className={`h-8 rounded-lg border text-xs font-medium cursor-pointer ${
-                          position === p.id
-                            ? 'border-[#254EDB] bg-[#254EDB] text-white dark:border-[#4F75FF] dark:bg-[#4F75FF]'
-                            : 'border-[#E4E7EC] text-[#526071] dark:border-[#253143] dark:text-[#9CA3AF]'
-                        }`}
+ position === p.id
+ ?'border-[#254EDB] bg-[#254EDB] text-white dark:border-[#4F75FF] dark:bg-[#4F75FF]'
+ :'border-[var(--border-subtle)] text-[var(--text-secondary)]'
+ }`}
                       >
                         {p.label}
                       </button>
@@ -589,7 +589,7 @@ export function WatermarkTool({onBack}: ToolProps) {
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-semibold text-[#111827] dark:text-[#F3F4F6]">
+                    <label className="block text-xs font-semibold text-[var(--text-primary)]">
                       Layer order
                     </label>
                     <div className="mt-1.5 grid grid-cols-2 gap-1.5">
@@ -597,10 +597,10 @@ export function WatermarkTool({onBack}: ToolProps) {
                         type="button"
                         onClick={() => setLayer('over')}
                         className={`h-9 rounded-lg border text-xs font-medium cursor-pointer ${
-                          layer === 'over'
-                            ? 'border-[#254EDB] bg-[#254EDB]/[0.08] text-[#254EDB] dark:border-[#6B8CFF] dark:text-[#6B8CFF]'
-                            : 'border-[#E4E7EC] text-[#526071] dark:border-[#253143] dark:text-[#9CA3AF]'
-                        }`}
+ layer ==='over'
+ ?'border-[#254EDB] bg-[#254EDB]/[0.08] text-[#254EDB] dark:border-[#60A5FA] dark:text-[#6B8CFF]'
+ :'border-[var(--border-subtle)] text-[var(--text-secondary)]'
+ }`}
                       >
                         Over
                       </button>
@@ -608,17 +608,17 @@ export function WatermarkTool({onBack}: ToolProps) {
                         type="button"
                         onClick={() => setLayer('under')}
                         className={`h-9 rounded-lg border text-xs font-medium cursor-pointer ${
-                          layer === 'under'
-                            ? 'border-[#254EDB] bg-[#254EDB]/[0.08] text-[#254EDB] dark:border-[#6B8CFF] dark:text-[#6B8CFF]'
-                            : 'border-[#E4E7EC] text-[#526071] dark:border-[#253143] dark:text-[#9CA3AF]'
-                        }`}
+ layer ==='under'
+ ?'border-[#254EDB] bg-[#254EDB]/[0.08] text-[#254EDB] dark:border-[#60A5FA] dark:text-[#6B8CFF]'
+ :'border-[var(--border-subtle)] text-[var(--text-secondary)]'
+ }`}
                       >
                         Under
                       </button>
                     </div>
                   </div>
                   <div>
-                    <label htmlFor="wm-range" className="block text-xs font-semibold text-[#111827] dark:text-[#F3F4F6]">
+                    <label htmlFor="wm-range" className="block text-xs font-semibold text-[var(--text-primary)]">
                       Page range
                     </label>
                     <input
@@ -627,7 +627,7 @@ export function WatermarkTool({onBack}: ToolProps) {
                       value={pageRange}
                       onChange={(e) => setPageRange(e.target.value)}
                       placeholder={`All (1-${pdf.meta.pageCount})`}
-                      className="mt-1.5 h-9 w-full rounded-lg border border-[#CBD5E1] bg-[#F8F9FA] px-2.5 font-mono text-xs text-[#111827] dark:border-[#253143] dark:bg-[#0B0F17] dark:text-[#F3F4F6]"
+                      className="mt-1.5 h-9 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-2.5 font-mono text-xs text-[var(--text-primary)]"
                     />
                   </div>
                 </div>

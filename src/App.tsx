@@ -33,8 +33,13 @@ export default function App() {
 
   useEffect(() => {
     const root = document.documentElement;
-    if (darkMode) root.classList.add('dark');
-    else root.classList.remove('dark');
+    if (darkMode) {
+      root.classList.add('dark');
+      root.style.colorScheme = 'dark';
+    } else {
+      root.classList.remove('dark');
+      root.style.colorScheme = 'light';
+    }
     try {
       // Only stores light/dark preference — never stores any file content or metadata
       window.localStorage.setItem('folio-theme', darkMode ? 'dark' : 'light');
@@ -92,7 +97,7 @@ export default function App() {
   );
 
   return (
-    <div className="min-h-screen bg-[#F8F9FA] text-[#111827] dark:bg-[#0B0F17] dark:text-[#F3F4F6]">
+    <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)] transition-colors duration-150">
       <Header
         darkMode={darkMode}
         onToggleDarkMode={() => setDarkMode((d) => !d)}

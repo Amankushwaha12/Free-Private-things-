@@ -175,11 +175,11 @@ export function PageNumbersTool({onBack}: ToolProps) {
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
             {/* Live placement preview */}
             <div className="lg:col-span-7">
-              <div className="rounded-xl border border-[#E4E7EC] bg-[#FFFFFF] p-5 dark:border-[#1F2937] dark:bg-[#131A26]">
-                <p className="mb-3 text-xs font-semibold text-[#526071] dark:text-[#9CA3AF]">
+              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
+                <p className="mb-3 text-xs font-semibold text-[var(--text-secondary)]">
                   Position preview (Page 1)
                 </p>
-                <div className="relative mx-auto max-w-[380px] overflow-hidden rounded-lg border border-[#E4E7EC] bg-white shadow-xs dark:border-[#253143]">
+                <div className="relative mx-auto max-w-[380px] overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-white shadow-xs">
                   <PdfThumbnail doc={pdf.doc} pageNumber={1} width={380} />
                   <div
                     className={`pointer-events-none absolute rounded bg-white/85 px-2 py-0.5 font-sans font-medium shadow-xs ${previewPosClass[anchor]}`}
@@ -193,9 +193,9 @@ export function PageNumbersTool({onBack}: ToolProps) {
 
             {/* Options */}
             <aside className="lg:col-span-5">
-              <div className="space-y-4 rounded-xl border border-[#E4E7EC] bg-[#FFFFFF] p-5 dark:border-[#1F2937] dark:bg-[#131A26]">
+              <div className="space-y-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
                 <div>
-                  <label className="block text-xs font-semibold text-[#111827] dark:text-[#F3F4F6]">
+                  <label className="block text-xs font-semibold text-[var(--text-primary)]">
                     Position (6 anchors)
                   </label>
                   <div className="mt-2 grid grid-cols-3 gap-1.5">
@@ -205,10 +205,10 @@ export function PageNumbersTool({onBack}: ToolProps) {
                         type="button"
                         onClick={() => setAnchor(a.id)}
                         className={`h-9 rounded-lg border text-xs font-medium cursor-pointer ${
-                          anchor === a.id
-                            ? 'border-[#254EDB] bg-[#254EDB] text-white dark:border-[#4F75FF] dark:bg-[#4F75FF]'
-                            : 'border-[#E4E7EC] text-[#526071] dark:border-[#253143] dark:text-[#9CA3AF]'
-                        }`}
+ anchor === a.id
+ ?'border-[#254EDB] bg-[#254EDB] text-white dark:border-[#4F75FF] dark:bg-[#4F75FF]'
+ :'border-[var(--border-subtle)] text-[var(--text-secondary)]'
+ }`}
                       >
                         {a.label}
                       </button>
@@ -219,7 +219,7 @@ export function PageNumbersTool({onBack}: ToolProps) {
                 <div>
                   <label
                     htmlFor="pn-format"
-                    className="block text-xs font-semibold text-[#111827] dark:text-[#F3F4F6]"
+                    className="block text-xs font-semibold text-[var(--text-primary)]"
                   >
                     Number format
                   </label>
@@ -227,7 +227,7 @@ export function PageNumbersTool({onBack}: ToolProps) {
                     id="pn-format"
                     value={format}
                     onChange={(e) => setFormat(e.target.value as NumberFormat)}
-                    className="mt-1.5 h-9 w-full rounded-lg border border-[#CBD5E1] bg-[#F8F9FA] px-2.5 text-xs text-[#111827] dark:border-[#253143] dark:bg-[#0B0F17] dark:text-[#F3F4F6]"
+                    className="mt-1.5 h-9 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-2.5 text-xs text-[var(--text-primary)]"
                   >
                     <option value="n">1</option>
                     <option value="page-n-of-total">Page 1 of N</option>
@@ -240,7 +240,7 @@ export function PageNumbersTool({onBack}: ToolProps) {
                   <div>
                     <label
                       htmlFor="pn-start"
-                      className="block text-xs font-semibold text-[#111827] dark:text-[#F3F4F6]"
+                      className="block text-xs font-semibold text-[var(--text-primary)]"
                     >
                       Start #
                     </label>
@@ -250,13 +250,13 @@ export function PageNumbersTool({onBack}: ToolProps) {
                       min={0}
                       value={startNumber}
                       onChange={(e) => setStartNumber(Math.max(0, Number(e.target.value) || 0))}
-                      className="mt-1.5 h-9 w-full rounded-lg border border-[#CBD5E1] bg-[#F8F9FA] px-2.5 font-mono text-xs text-[#111827] dark:border-[#253143] dark:bg-[#0B0F17] dark:text-[#F3F4F6]"
+                      className="mt-1.5 h-9 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-2.5 font-mono text-xs text-[var(--text-primary)]"
                     />
                   </div>
                   <div>
                     <label
                       htmlFor="pn-size"
-                      className="block text-xs font-semibold text-[#111827] dark:text-[#F3F4F6]"
+                      className="block text-xs font-semibold text-[var(--text-primary)]"
                     >
                       Font (pt)
                     </label>
@@ -267,13 +267,13 @@ export function PageNumbersTool({onBack}: ToolProps) {
                       max={48}
                       value={fontSize}
                       onChange={(e) => setFontSize(Math.max(6, Math.min(48, Number(e.target.value) || 11)))}
-                      className="mt-1.5 h-9 w-full rounded-lg border border-[#CBD5E1] bg-[#F8F9FA] px-2.5 font-mono text-xs text-[#111827] dark:border-[#253143] dark:bg-[#0B0F17] dark:text-[#F3F4F6]"
+                      className="mt-1.5 h-9 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-2.5 font-mono text-xs text-[var(--text-primary)]"
                     />
                   </div>
                   <div>
                     <label
                       htmlFor="pn-margin"
-                      className="block text-xs font-semibold text-[#111827] dark:text-[#F3F4F6]"
+                      className="block text-xs font-semibold text-[var(--text-primary)]"
                     >
                       Margin (pt)
                     </label>
@@ -284,7 +284,7 @@ export function PageNumbersTool({onBack}: ToolProps) {
                       max={144}
                       value={margin}
                       onChange={(e) => setMargin(Math.max(8, Math.min(144, Number(e.target.value) || 28)))}
-                      className="mt-1.5 h-9 w-full rounded-lg border border-[#CBD5E1] bg-[#F8F9FA] px-2.5 font-mono text-xs text-[#111827] dark:border-[#253143] dark:bg-[#0B0F17] dark:text-[#F3F4F6]"
+                      className="mt-1.5 h-9 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-2.5 font-mono text-xs text-[var(--text-primary)]"
                     />
                   </div>
                 </div>
@@ -293,7 +293,7 @@ export function PageNumbersTool({onBack}: ToolProps) {
                   <div>
                     <label
                       htmlFor="pn-color"
-                      className="block text-xs font-semibold text-[#111827] dark:text-[#F3F4F6]"
+                      className="block text-xs font-semibold text-[var(--text-primary)]"
                     >
                       Text color
                     </label>
@@ -303,9 +303,9 @@ export function PageNumbersTool({onBack}: ToolProps) {
                         type="color"
                         value={color}
                         onChange={(e) => setColor(e.target.value)}
-                        className="h-9 w-10 cursor-pointer rounded border border-[#CBD5E1] bg-transparent p-0.5 dark:border-[#253143]"
+                        className="h-9 w-10 cursor-pointer rounded border border-[var(--border-strong)] bg-transparent p-0.5"
                       />
-                      <span className="font-mono text-xs uppercase text-[#526071] dark:text-[#9CA3AF]">
+                      <span className="font-mono text-xs uppercase text-[var(--text-secondary)]">
                         {color}
                       </span>
                     </div>
@@ -313,7 +313,7 @@ export function PageNumbersTool({onBack}: ToolProps) {
                   <div>
                     <label
                       htmlFor="pn-range"
-                      className="block text-xs font-semibold text-[#111827] dark:text-[#F3F4F6]"
+                      className="block text-xs font-semibold text-[var(--text-primary)]"
                     >
                       Page range
                     </label>
@@ -323,7 +323,7 @@ export function PageNumbersTool({onBack}: ToolProps) {
                       value={pageRange}
                       onChange={(e) => setPageRange(e.target.value)}
                       placeholder={`All (1-${pdf.meta.pageCount})`}
-                      className="mt-1.5 h-9 w-full rounded-lg border border-[#CBD5E1] bg-[#F8F9FA] px-2.5 font-mono text-xs text-[#111827] dark:border-[#253143] dark:bg-[#0B0F17] dark:text-[#F3F4F6]"
+                      className="mt-1.5 h-9 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-2.5 font-mono text-xs text-[var(--text-primary)]"
                     />
                   </div>
                 </div>

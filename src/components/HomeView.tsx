@@ -68,20 +68,20 @@ export function HomeView({
 
   return (
     <main className="mx-auto max-w-[1280px] px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
-      {/* Simple, welcoming Hero & Search */}
-      <section className="mb-10 border-b border-[#E4E7EC] pb-8 dark:border-[#1F2937]">
+      {/* Clean Hero & Search */}
+      <section className="mb-10 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
             <div className="mb-3 inline-flex items-center gap-2 text-xs font-semibold text-[#059669] dark:text-[#34D399]">
               <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>Offline &amp; private: no uploads</span>
             </div>
-            <h1 className="text-3xl font-bold tracking-tight text-[#111827] sm:text-4xl dark:text-[#F3F4F6] [text-wrap:balance]">
+            <h1 className="text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl [text-wrap:balance]">
               What would you like to do with your PDF?
             </h1>
-            <p className="mt-2.5 text-base text-[#526071] dark:text-[#9CA3AF]">
-              Pick a color-coded tool below. Every tool follows three simple steps:
-              pick your file, adjust options, and download.
+            <p className="mt-2.5 text-base text-[var(--text-secondary)]">
+              Pick a color-coded tool below. Every tool guides you in three simple
+              steps: pick your file, adjust options, and download.
             </p>
           </div>
 
@@ -91,7 +91,7 @@ export function HomeView({
             </label>
             <div className="relative">
               <Search
-                className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748B]"
+                className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]"
                 aria-hidden="true"
               />
               <input
@@ -101,14 +101,14 @@ export function HomeView({
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Find a tool (e.g. merge, sign, crop)..."
-                className="h-11 w-full rounded-xl border border-[#CBD5E1] bg-[#FFFFFF] pl-10 pr-9 text-sm text-[#111827] placeholder:text-[#64748B] transition-colors focus:border-[#2563EB] dark:border-[#253143] dark:bg-[#131A26] dark:text-[#F3F4F6] dark:placeholder:text-[#6B7280] dark:focus:border-[#60A5FA]"
+                className="h-11 w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-subtle)] pl-10 pr-9 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-colors focus:border-[#2563EB] dark:focus:border-[#60A5FA]"
               />
               {query && (
                 <button
                   type="button"
                   onClick={() => setQuery('')}
                   aria-label="Clear search"
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-1 text-[#64748B] hover:text-[#111827] dark:hover:text-[#F3F4F6] cursor-pointer"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-1 text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -130,8 +130,8 @@ export function HomeView({
             onClick={() => onSelectCategory('all')}
             className={`h-10 rounded-lg px-4 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               activeCategory === 'all'
-                ? 'bg-[#111827] text-white dark:bg-[#F3F4F6] dark:text-[#0B0F17]'
-                : 'bg-[#FFFFFF] text-[#526071] border border-[#E4E7EC] hover:text-[#111827] dark:bg-[#131A26] dark:text-[#9CA3AF] dark:border-[#1F2937] dark:hover:text-[#F3F4F6]'
+                ? 'bg-[#0F172A] text-white dark:bg-[#F8FAFC] dark:text-[#0F172A]'
+                : 'border border-[var(--border-subtle)] bg-[var(--bg-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
             }`}
           >
             All tools ({TOOL_REGISTRY.length})
@@ -150,7 +150,7 @@ export function HomeView({
                 className={`inline-flex h-10 items-center gap-2 rounded-lg border px-4 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   selected
                     ? `${theme.solidBg} border-transparent`
-                    : `${theme.softBg} ${theme.softBorder} ${theme.text} hover:brightness-95 dark:hover:brightness-110`
+                    : `${theme.softBg} ${theme.softBorder} ${theme.text} hover:brightness-95 dark:hover:brightness-115`
                 }`}
               >
                 <span>{cat.label}</span>
@@ -164,20 +164,18 @@ export function HomeView({
       {/* Quick Start: Most Common Tasks */}
       {showQuickStart && (
         <section aria-labelledby="quick-start-heading" className="mb-12">
-          <div className="mb-4 flex items-baseline justify-between gap-4">
-            <div>
-              <h2
-                id="quick-start-heading"
-                className="text-base font-bold tracking-tight text-[#111827] dark:text-[#F3F4F6]"
-              >
-                Most popular tasks
-              </h2>
-              <p className="text-xs text-[#526071] dark:text-[#9CA3AF]">
-                The fastest way to jump into everyday PDF jobs.
-              </p>
-            </div>
+          <div className="mb-4">
+            <h2
+              id="quick-start-heading"
+              className="text-base font-bold tracking-tight text-[var(--text-primary)]"
+            >
+              Most popular tasks
+            </h2>
+            <p className="text-xs text-[var(--text-secondary)]">
+              Jump straight into the everyday tools people use most.
+            </p>
           </div>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
             {popularTools.map((tool) => {
               const Icon = tool.icon;
               const theme = CATEGORY_THEMES[tool.category];
@@ -186,7 +184,7 @@ export function HomeView({
                   key={`pop-${tool.id}`}
                   type="button"
                   onClick={() => onOpenTool(tool.id)}
-                  className={`group flex items-center gap-4 rounded-xl border p-4 text-left transition-all duration-150 hover:-translate-y-0.5 cursor-pointer ${theme.softBg} ${theme.softBorder} ${theme.hoverBorder}`}
+                  className={`group flex items-center gap-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 text-left transition-all duration-150 hover:-translate-y-0.5 cursor-pointer ${theme.hoverBorder}`}
                 >
                   <div
                     className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border transition-colors ${theme.iconBox}`}
@@ -195,7 +193,7 @@ export function HomeView({
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-2">
-                      <h3 className="text-sm font-bold text-[#111827] dark:text-[#F3F4F6]">
+                      <h3 className="text-sm font-bold text-[var(--text-primary)]">
                         {tool.name}
                       </h3>
                       <ArrowRight
@@ -203,7 +201,7 @@ export function HomeView({
                         aria-hidden="true"
                       />
                     </div>
-                    <p className="mt-0.5 line-clamp-2 text-xs text-[#526071] dark:text-[#CBD5E1]">
+                    <p className="mt-0.5 line-clamp-2 text-xs text-[var(--text-secondary)]">
                       {tool.shortDescription}
                     </p>
                   </div>
@@ -216,11 +214,11 @@ export function HomeView({
 
       {/* Color-Coded Tool Groups */}
       {grouped.size === 0 ? (
-        <div className="rounded-xl border border-[#E4E7EC] bg-[#FFFFFF] p-12 text-center dark:border-[#1F2937] dark:bg-[#131A26]">
-          <p className="text-base font-semibold text-[#111827] dark:text-[#F3F4F6]">
+        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-12 text-center">
+          <p className="text-base font-semibold text-[var(--text-primary)]">
             No tools match &ldquo;{query}&rdquo;
           </p>
-          <p className="mt-1 text-sm text-[#526071] dark:text-[#9CA3AF]">
+          <p className="mt-1 text-sm text-[var(--text-secondary)]">
             Try typing a simple word like merge, split, rotate, photo, sign, black out, or compare.
           </p>
           <button
@@ -242,7 +240,7 @@ export function HomeView({
             const theme = CATEGORY_THEMES[cat.id];
             return (
               <section key={cat.id} aria-labelledby={`cat-${cat.id}`}>
-                <div className="mb-4 flex flex-wrap items-end justify-between gap-3 border-b border-[#E4E7EC] pb-3 dark:border-[#1F2937]">
+                <div className="mb-4 flex flex-wrap items-end justify-between gap-3 border-b border-[var(--border-subtle)] pb-3">
                   <div>
                     <h2
                       id={`cat-${cat.id}`}
@@ -250,11 +248,11 @@ export function HomeView({
                     >
                       {cat.label}
                     </h2>
-                    <p className="mt-0.5 text-sm text-[#526071] dark:text-[#9CA3AF]">
+                    <p className="mt-0.5 text-sm text-[var(--text-secondary)]">
                       {cat.description}
                     </p>
                   </div>
-                  <span className="font-mono text-xs tabular-nums text-[#64748B] dark:text-[#9CA3AF]">
+                  <span className="font-mono text-xs tabular-nums text-[var(--text-muted)]">
                     {tools.length} {tools.length === 1 ? 'tool' : 'tools'}
                   </span>
                 </div>
@@ -267,17 +265,17 @@ export function HomeView({
                         key={tool.id}
                         type="button"
                         onClick={() => onOpenTool(tool.id)}
-                        className={`group flex flex-col items-start rounded-xl border border-[#E4E7EC] bg-[#FFFFFF] p-5 text-left transition-all duration-150 hover:-translate-y-0.5 dark:border-[#1F2937] dark:bg-[#131A26] cursor-pointer ${theme.hoverBorder}`}
+                        className={`group flex flex-col items-start rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 text-left transition-all duration-150 hover:-translate-y-0.5 cursor-pointer ${theme.hoverBorder}`}
                       >
                         <div
                           className={`mb-4 flex h-11 w-11 items-center justify-center rounded-xl border transition-colors ${theme.iconBox}`}
                         >
                           <Icon className="h-5 w-5" aria-hidden="true" />
                         </div>
-                        <h3 className="text-sm font-bold text-[#111827] dark:text-[#F3F4F6]">
+                        <h3 className="text-sm font-bold text-[var(--text-primary)]">
                           {tool.name}
                         </h3>
-                        <p className="mt-1.5 flex-1 text-xs leading-relaxed text-[#526071] dark:text-[#9CA3AF]">
+                        <p className="mt-1.5 flex-1 text-xs leading-relaxed text-[var(--text-secondary)]">
                           {tool.shortDescription}
                         </p>
                         <span
@@ -300,7 +298,7 @@ export function HomeView({
       )}
 
       {/* Quiet privacy footer */}
-      <footer className="mt-16 border-t border-[#E4E7EC] pt-6 text-xs text-[#64748B] dark:border-[#1F2937] dark:text-[#6B7280]">
+      <footer className="mt-16 border-t border-[var(--border-subtle)] pt-6 text-xs text-[var(--text-muted)]">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span>Folio PDF Toolkit · Works completely offline on your device</span>
           <span>Zero uploads · Zero tracking · Files stay in your browser</span>

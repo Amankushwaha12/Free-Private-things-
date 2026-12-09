@@ -205,20 +205,20 @@ export function CompareTool({onBack}: ToolProps) {
       <div className="space-y-6">
         {/* Dual file pickers */}
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          <div className="rounded-xl border border-[#E4E7EC] bg-[#FFFFFF] p-4 dark:border-[#1F2937] dark:bg-[#131A26]">
+          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
             <div className="mb-2 flex items-center justify-between">
-              <span className="text-xs font-semibold text-[#111827] dark:text-[#F3F4F6]">
+              <span className="text-xs font-semibold text-[var(--text-primary)]">
                 Document A (Original)
               </span>
               {sideA && (
-                <span className="font-mono text-xs tabular-nums text-[#526071] dark:text-[#9CA3AF]">
+                <span className="font-mono text-xs tabular-nums text-[var(--text-secondary)]">
                   {sideA.pageCount}p · {formatBytes(sideA.file.size)}
                 </span>
               )}
             </div>
             {sideA ? (
-              <div className="flex items-center justify-between gap-2 rounded-lg border border-[#E4E7EC] bg-[#F8F9FA] px-3 py-2.5 dark:border-[#253143] dark:bg-[#0B0F17]">
-                <span className="truncate text-xs font-medium text-[#111827] dark:text-[#F3F4F6]">
+              <div className="flex items-center justify-between gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3 py-2.5">
+                <span className="truncate text-xs font-medium text-[var(--text-primary)]">
                   {sideA.file.name}
                 </span>
                 <button
@@ -242,20 +242,20 @@ export function CompareTool({onBack}: ToolProps) {
             )}
           </div>
 
-          <div className="rounded-xl border border-[#E4E7EC] bg-[#FFFFFF] p-4 dark:border-[#1F2937] dark:bg-[#131A26]">
+          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
             <div className="mb-2 flex items-center justify-between">
-              <span className="text-xs font-semibold text-[#111827] dark:text-[#F3F4F6]">
+              <span className="text-xs font-semibold text-[var(--text-primary)]">
                 Document B (Modified)
               </span>
               {sideB && (
-                <span className="font-mono text-xs tabular-nums text-[#526071] dark:text-[#9CA3AF]">
+                <span className="font-mono text-xs tabular-nums text-[var(--text-secondary)]">
                   {sideB.pageCount}p · {formatBytes(sideB.file.size)}
                 </span>
               )}
             </div>
             {sideB ? (
-              <div className="flex items-center justify-between gap-2 rounded-lg border border-[#E4E7EC] bg-[#F8F9FA] px-3 py-2.5 dark:border-[#253143] dark:bg-[#0B0F17]">
-                <span className="truncate text-xs font-medium text-[#111827] dark:text-[#F3F4F6]">
+              <div className="flex items-center justify-between gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3 py-2.5">
+                <span className="truncate text-xs font-medium text-[var(--text-primary)]">
                   {sideB.file.name}
                 </span>
                 <button
@@ -284,16 +284,16 @@ export function CompareTool({onBack}: ToolProps) {
         {sideA && sideB && (
           <div className="space-y-4">
             {/* Controls bar */}
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E4E7EC] bg-[#FFFFFF] p-3.5 dark:border-[#1F2937] dark:bg-[#131A26]">
-              <div className="inline-flex rounded-lg border border-[#E4E7EC] bg-[#F8F9FA] p-0.5 dark:border-[#253143] dark:bg-[#0B0F17]">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5">
+              <div className="inline-flex rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-0.5">
                 <button
                   type="button"
                   onClick={() => setTab('text')}
                   className={`h-8 rounded-md px-3.5 text-xs font-semibold cursor-pointer ${
-                    tab === 'text'
-                      ? 'bg-[#FFFFFF] text-[#111827] shadow-xs dark:bg-[#1C2536] dark:text-[#F3F4F6]'
-                      : 'text-[#526071] dark:text-[#9CA3AF]'
-                  }`}
+ tab ==='text'
+ ?'bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-xs'
+ :'text-[var(--text-secondary)]'
+ }`}
                 >
                   Text Diff
                 </button>
@@ -301,10 +301,10 @@ export function CompareTool({onBack}: ToolProps) {
                   type="button"
                   onClick={() => setTab('visual')}
                   className={`h-8 rounded-md px-3.5 text-xs font-semibold cursor-pointer ${
-                    tab === 'visual'
-                      ? 'bg-[#FFFFFF] text-[#111827] shadow-xs dark:bg-[#1C2536] dark:text-[#F3F4F6]'
-                      : 'text-[#526071] dark:text-[#9CA3AF]'
-                  }`}
+ tab ==='visual'
+ ?'bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-xs'
+ :'text-[var(--text-secondary)]'
+ }`}
                 >
                   Visual Pixel Diff
                 </button>
@@ -316,11 +316,11 @@ export function CompareTool({onBack}: ToolProps) {
                   disabled={pageNum <= 1}
                   onClick={() => setPageNum((p) => Math.max(1, p - 1))}
                   aria-label="Previous page"
-                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E4E7EC] disabled:opacity-30 dark:border-[#253143] cursor-pointer"
+                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-subtle)] disabled:opacity-30 cursor-pointer"
                 >
                   <ChevronLeft className="h-4 w-4" />
                 </button>
-                <span className="font-mono text-xs tabular-nums text-[#111827] dark:text-[#F3F4F6]">
+                <span className="font-mono text-xs tabular-nums text-[var(--text-primary)]">
                   Page {pageNum} / {maxPages}
                 </span>
                 <button
@@ -328,7 +328,7 @@ export function CompareTool({onBack}: ToolProps) {
                   disabled={pageNum >= maxPages}
                   onClick={() => setPageNum((p) => Math.min(maxPages, p + 1))}
                   aria-label="Next page"
-                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E4E7EC] disabled:opacity-30 dark:border-[#253143] cursor-pointer"
+                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-subtle)] disabled:opacity-30 cursor-pointer"
                 >
                   <ChevronRight className="h-4 w-4" />
                 </button>
@@ -337,7 +337,7 @@ export function CompareTool({onBack}: ToolProps) {
               <button
                 type="button"
                 onClick={resetAll}
-                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#E4E7EC] px-3 text-xs font-medium text-[#526071] hover:text-[#111827] dark:border-[#253143] dark:text-[#9CA3AF] cursor-pointer"
+                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] px-3 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
               >
                 <GitCompare className="h-3.5 w-3.5" />
                 <span>Process another pair</span>
@@ -345,8 +345,8 @@ export function CompareTool({onBack}: ToolProps) {
             </div>
 
             {tab === 'text' ? (
-              <div className="rounded-xl border border-[#E4E7EC] bg-[#FFFFFF] dark:border-[#1F2937] dark:bg-[#131A26]">
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E4E7EC] px-4 py-3 dark:border-[#1F2937]">
+              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] px-4 py-3">
                   <div className="flex items-center gap-4 font-mono text-xs tabular-nums">
                     <span className="text-[#15803D] dark:text-[#4ADE80]">
                       +{textStats.added} words added
@@ -360,10 +360,10 @@ export function CompareTool({onBack}: ToolProps) {
                       type="button"
                       onClick={() => setTextDiffGranularity('words')}
                       className={`rounded px-2.5 py-1 font-medium cursor-pointer ${
-                        textDiffGranularity === 'words'
-                          ? 'bg-[#254EDB] text-white'
-                          : 'text-[#526071] dark:text-[#9CA3AF]'
-                      }`}
+ textDiffGranularity ==='words'
+ ?'bg-[#254EDB] text-white'
+ :'text-[var(--text-secondary)]'
+ }`}
                     >
                       Word diff
                     </button>
@@ -371,10 +371,10 @@ export function CompareTool({onBack}: ToolProps) {
                       type="button"
                       onClick={() => setTextDiffGranularity('lines')}
                       className={`rounded px-2.5 py-1 font-medium cursor-pointer ${
-                        textDiffGranularity === 'lines'
-                          ? 'bg-[#254EDB] text-white'
-                          : 'text-[#526071] dark:text-[#9CA3AF]'
-                      }`}
+ textDiffGranularity ==='lines'
+ ?'bg-[#254EDB] text-white'
+ :'text-[var(--text-secondary)]'
+ }`}
                     >
                       Line diff
                     </button>
@@ -382,7 +382,7 @@ export function CompareTool({onBack}: ToolProps) {
                 </div>
                 <div className="max-h-[540px] overflow-y-auto p-5 font-mono text-xs leading-relaxed whitespace-pre-wrap">
                   {textChanges.length === 0 ? (
-                    <p className="text-[#526071] dark:text-[#9CA3AF]">
+                    <p className="text-[var(--text-secondary)]">
                       No selectable text found on page {pageNum}. Switch to Visual Pixel Diff to compare scanned or graphical pages.
                     </p>
                   ) : (
@@ -394,7 +394,7 @@ export function CompareTool({onBack}: ToolProps) {
                             ? 'rounded bg-[#DCFCE7] px-0.5 text-[#14532D] dark:bg-[#14532D]/60 dark:text-[#86EFAC]'
                             : part.removed
                               ? 'rounded bg-[#FEE2E2] px-0.5 text-[#991B1B] line-through dark:bg-[#7F1D1D]/60 dark:text-[#FCA5A5]'
-                              : 'text-[#111827] dark:text-[#E5E7EB]'
+                              : 'text-[var(--text-primary)] dark:text-[#E5E7EB]'
                         }
                       >
                         {part.value}
@@ -405,10 +405,10 @@ export function CompareTool({onBack}: ToolProps) {
               </div>
             ) : (
               <div className="space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#E4E7EC] bg-[#FFFFFF] px-4 py-3 text-xs dark:border-[#1F2937] dark:bg-[#131A26]">
+                <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3 text-xs">
                   <div className="flex flex-wrap items-center gap-4">
                     {pixelStats && (
-                      <span className="font-mono font-semibold tabular-nums text-[#111827] dark:text-[#F3F4F6]">
+                      <span className="font-mono font-semibold tabular-nums text-[var(--text-primary)]">
                         {pixelStats.diffPercent}% pixels changed ({pixelStats.changedPixels.toLocaleString()} px)
                       </span>
                     )}
@@ -420,7 +420,7 @@ export function CompareTool({onBack}: ToolProps) {
                     </span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <label htmlFor="diff-sens" className="text-[#526071] dark:text-[#9CA3AF]">
+                    <label htmlFor="diff-sens" className="text-[var(--text-secondary)]">
                       Tolerance
                     </label>
                     <input
@@ -436,31 +436,31 @@ export function CompareTool({onBack}: ToolProps) {
                 </div>
 
                 <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-                  <div className="rounded-xl border border-[#E4E7EC] bg-[#FFFFFF] p-3 dark:border-[#1F2937] dark:bg-[#131A26]">
-                    <p className="mb-2 text-xs font-semibold text-[#526071] dark:text-[#9CA3AF]">
+                  <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3">
+                    <p className="mb-2 text-xs font-semibold text-[var(--text-secondary)]">
                       Document A · Page {pageNum}
                     </p>
                     <canvas
                       ref={canvasARef}
-                      className="w-full rounded border border-[#E4E7EC] bg-white dark:border-[#253143]"
+                      className="w-full rounded border border-[var(--border-subtle)] bg-white"
                     />
                   </div>
-                  <div className="rounded-xl border border-[#E4E7EC] bg-[#FFFFFF] p-3 dark:border-[#1F2937] dark:bg-[#131A26]">
-                    <p className="mb-2 text-xs font-semibold text-[#526071] dark:text-[#9CA3AF]">
+                  <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3">
+                    <p className="mb-2 text-xs font-semibold text-[var(--text-secondary)]">
                       Document B · Page {pageNum}
                     </p>
                     <canvas
                       ref={canvasBRef}
-                      className="w-full rounded border border-[#E4E7EC] bg-white dark:border-[#253143]"
+                      className="w-full rounded border border-[var(--border-subtle)] bg-white"
                     />
                   </div>
-                  <div className="rounded-xl border border-[#254EDB]/40 bg-[#FFFFFF] p-3 dark:border-[#6B8CFF]/40 dark:bg-[#131A26]">
+                  <div className="rounded-xl border border-[#254EDB]/40 bg-[var(--bg-surface)] p-3 dark:border-[#6B8CFF]/40">
                     <p className="mb-2 text-xs font-semibold text-[#254EDB] dark:text-[#6B8CFF]">
                       Visual Pixel-Diff Overlay
                     </p>
                     <canvas
                       ref={canvasDiffRef}
-                      className="w-full rounded border border-[#E4E7EC] bg-white dark:border-[#253143]"
+                      className="w-full rounded border border-[var(--border-subtle)] bg-white"
                     />
                   </div>
                 </div>

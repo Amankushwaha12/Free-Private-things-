@@ -30,13 +30,13 @@ export function Header({
   onGoHome,
 }: HeaderProps) {
   return (
-    <header className="sticky top-0 z-30 border-b border-[#E4E7EC] bg-[#FFFFFF]/95 backdrop-blur-sm dark:border-[#1F2937] dark:bg-[#0B0F17]/95">
+    <header className="sticky top-0 z-30 border-b border-[var(--border-subtle)] bg-[var(--bg-header)] backdrop-blur-sm">
       <div className="mx-auto flex h-14 max-w-[1280px] items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
         {/* Zone 1: Single-line brand wordmark */}
         <button
           type="button"
           onClick={onGoHome}
-          className="text-lg font-bold tracking-tight text-[#111827] transition-colors hover:text-[#2563EB] dark:text-[#F3F4F6] dark:hover:text-[#60A5FA] whitespace-nowrap shrink-0 cursor-pointer"
+          className="text-lg font-bold tracking-tight text-[var(--text-primary)] transition-colors hover:text-[#2563EB] dark:hover:text-[#60A5FA] whitespace-nowrap shrink-0 cursor-pointer"
           aria-label="Folio home"
         >
           Folio
@@ -60,7 +60,7 @@ export function Header({
                 className={`relative py-1 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   isActive
                     ? `${theme.text} font-semibold`
-                    : 'text-[#526071] hover:text-[#111827] dark:text-[#9CA3AF] dark:hover:text-[#F3F4F6]'
+                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                 }`}
               >
                 {item.label}
@@ -75,23 +75,23 @@ export function Header({
           })}
         </nav>
 
-        {/* Zone 3: Single utility action (Theme toggle) */}
+        {/* Zone 3: Single clear Theme toggle button */}
         <div className="flex items-center shrink-0">
           <button
             type="button"
             onClick={onToggleDarkMode}
-            aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
-            className="inline-flex h-9 items-center gap-2 rounded-lg border border-[#E4E7EC] bg-[#F8F9FA] px-3 text-xs font-medium text-[#111827] transition-colors hover:bg-[#ECEFF3] dark:border-[#1F2937] dark:bg-[#131A26] dark:text-[#F3F4F6] dark:hover:bg-[#1C2536] whitespace-nowrap shrink-0 cursor-pointer"
+            aria-label={darkMode ? 'Switch to light theme' : 'Switch to dark theme'}
+            className="inline-flex h-9 items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-hover)] whitespace-nowrap shrink-0 cursor-pointer"
           >
             {darkMode ? (
               <>
                 <Sun className="h-3.5 w-3.5 text-[#FBBF24]" aria-hidden="true" />
-                <span>Light</span>
+                <span>Light mode</span>
               </>
             ) : (
               <>
                 <Moon className="h-3.5 w-3.5 text-[#2563EB]" aria-hidden="true" />
-                <span>Dark</span>
+                <span>Dark mode</span>
               </>
             )}
           </button>

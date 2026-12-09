@@ -31,7 +31,7 @@ export function PdfInfoStrip({meta, onReplace}: PdfInfoStripProps) {
       : `Mixed (${uniqueSizes.length} sizes)`;
 
   return (
-    <div className="rounded-xl border border-[#E4E7EC] bg-[#FFFFFF] dark:border-[#1F2937] dark:bg-[#131A26]">
+    <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
       <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
         <div className="flex min-w-0 items-center gap-3">
           <div
@@ -41,12 +41,12 @@ export function PdfInfoStrip({meta, onReplace}: PdfInfoStripProps) {
           </div>
           <div className="min-w-0">
             <p
-              className="truncate text-sm font-semibold text-[#111827] dark:text-[#F3F4F6]"
+              className="truncate text-sm font-semibold text-[var(--text-primary)]"
               title={meta.fileName}
             >
               {meta.fileName}
             </p>
-            <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[#526071] dark:text-[#9CA3AF] font-mono tabular-nums">
+            <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[var(--text-secondary)] font-mono tabular-nums">
               <span>
                 {meta.pageCount} {meta.pageCount === 1 ? 'page' : 'pages'}
               </span>
@@ -62,7 +62,7 @@ export function PdfInfoStrip({meta, onReplace}: PdfInfoStripProps) {
           <button
             type="button"
             onClick={() => setExpanded((v) => !v)}
-            className="inline-flex h-8 items-center gap-1 rounded-lg border border-[#E4E7EC] px-2.5 text-xs font-medium text-[#526071] transition-colors hover:bg-[#F8F9FA] hover:text-[#111827] dark:border-[#253143] dark:text-[#9CA3AF] dark:hover:bg-[#1C2536] dark:hover:text-[#F3F4F6] whitespace-nowrap cursor-pointer"
+            className="inline-flex h-8 items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-2.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] whitespace-nowrap cursor-pointer"
             aria-expanded={expanded}
           >
             <span>Page sizes</span>
@@ -76,7 +76,7 @@ export function PdfInfoStrip({meta, onReplace}: PdfInfoStripProps) {
             <button
               type="button"
               onClick={onReplace}
-              className="inline-flex h-8 items-center rounded-lg border border-[#E4E7EC] px-2.5 text-xs font-medium text-[#526071] transition-colors hover:bg-[#F8F9FA] hover:text-[#111827] dark:border-[#253143] dark:text-[#9CA3AF] dark:hover:bg-[#1C2536] dark:hover:text-[#F3F4F6] whitespace-nowrap cursor-pointer"
+              className="inline-flex h-8 items-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-2.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] whitespace-nowrap cursor-pointer"
             >
               Use another file
             </button>
@@ -85,11 +85,11 @@ export function PdfInfoStrip({meta, onReplace}: PdfInfoStripProps) {
       </div>
 
       {expanded && (
-        <div className="border-t border-[#E4E7EC] px-4 py-3 dark:border-[#1F2937]">
+        <div className="border-t border-[var(--border-subtle)] px-4 py-3">
           <div className="max-h-48 overflow-y-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-[#E4E7EC] text-[#526071] dark:border-[#1F2937] dark:text-[#9CA3AF]">
+                <tr className="border-b border-[var(--border-subtle)] text-[var(--text-secondary)]">
                   <th className="pb-1.5 font-medium">Page</th>
                   <th className="pb-1.5 font-medium">Format</th>
                   <th className="pb-1.5 font-medium text-right">Size (mm)</th>
@@ -97,22 +97,22 @@ export function PdfInfoStrip({meta, onReplace}: PdfInfoStripProps) {
                   <th className="pb-1.5 font-medium text-right">Orientation</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#F1F5F9] font-mono tabular-nums dark:divide-[#1C2536]">
+              <tbody className="divide-y divide-[var(--border-subtle)] font-mono tabular-nums">
                 {meta.pages.slice(0, 100).map((p) => (
                   <tr key={p.pageNumber}>
-                    <td className="py-1.5 text-[#111827] dark:text-[#F3F4F6]">
+                    <td className="py-1.5 text-[var(--text-primary)]">
                       {p.pageNumber}
                     </td>
-                    <td className="py-1.5 font-sans text-[#526071] dark:text-[#9CA3AF]">
+                    <td className="py-1.5 font-sans text-[var(--text-secondary)]">
                       {p.standardSize}
                     </td>
-                    <td className="py-1.5 text-right text-[#111827] dark:text-[#F3F4F6]">
+                    <td className="py-1.5 text-right text-[var(--text-primary)]">
                       {p.widthMm} × {p.heightMm}
                     </td>
-                    <td className="py-1.5 text-right text-[#526071] dark:text-[#9CA3AF]">
+                    <td className="py-1.5 text-right text-[var(--text-secondary)]">
                       {p.widthPt} × {p.heightPt}
                     </td>
-                    <td className="py-1.5 text-right font-sans text-[#526071] dark:text-[#9CA3AF]">
+                    <td className="py-1.5 text-right font-sans text-[var(--text-secondary)]">
                       {p.orientation}
                     </td>
                   </tr>
@@ -120,7 +120,7 @@ export function PdfInfoStrip({meta, onReplace}: PdfInfoStripProps) {
               </tbody>
             </table>
             {meta.pages.length > 100 && (
-              <p className="mt-2 text-xs text-[#526071] dark:text-[#9CA3AF]">
+              <p className="mt-2 text-xs text-[var(--text-secondary)]">
                 Showing first 100 of {meta.pages.length} pages. Open PDF size &amp; info for all pages.
               </p>
             )}

@@ -244,13 +244,13 @@ export function MergeTool({onBack}: ToolProps) {
               {/* File list */}
               <div className="space-y-3 lg:col-span-8">
                 <div className="flex items-center justify-between">
-                  <h2 className="text-sm font-semibold text-[#111827] dark:text-[#F3F4F6]">
+                  <h2 className="text-sm font-semibold text-[var(--text-primary)]">
                     Files to merge ({items.length})
                   </h2>
                   <button
                     type="button"
                     onClick={resetAll}
-                    className="text-xs font-medium text-[#526071] hover:text-[#DC2626] dark:text-[#9CA3AF] dark:hover:text-[#F87171] cursor-pointer"
+                    className="text-xs font-medium text-[var(--text-secondary)] hover:text-[#DC2626] dark:hover:text-[#F87171] cursor-pointer"
                   >
                     Clear all
                   </button>
@@ -279,15 +279,15 @@ export function MergeTool({onBack}: ToolProps) {
                         setDragIndex(null);
                         setOverIndex(null);
                       }}
-                      className={`flex flex-col gap-3 rounded-xl border bg-[#FFFFFF] p-3.5 transition-colors sm:flex-row sm:items-center dark:bg-[#131A26] ${
-                        overIndex === idx
-                          ? 'border-[#254EDB] bg-[#F8FAFF] dark:border-[#6B8CFF] dark:bg-[#172033]'
-                          : 'border-[#E4E7EC] dark:border-[#1F2937]'
-                      }`}
+                      className={`flex flex-col gap-3 rounded-xl border bg-[var(--bg-surface)] p-3.5 transition-colors sm:flex-row sm:items-center ${
+ overIndex === idx
+ ?'border-[#254EDB] bg-[#EFF6FF] dark:border-[#60A5FA] dark:bg-[#172554]'
+ :'border-[var(--border-subtle)]'
+ }`}
                     >
                       <div className="flex items-center gap-3 min-w-0 flex-1">
                         <div
-                          className="cursor-grab text-[#94A3B8] active:cursor-grabbing"
+                          className="cursor-grab text-[var(--text-muted)] active:cursor-grabbing"
                           aria-hidden="true"
                         >
                           <GripVertical className="h-4 w-4" />
@@ -297,19 +297,19 @@ export function MergeTool({onBack}: ToolProps) {
                         </div>
                         <div className="min-w-0 flex-1">
                           <p
-                            className="truncate text-sm font-semibold text-[#111827] dark:text-[#F3F4F6]"
+                            className="truncate text-sm font-semibold text-[var(--text-primary)]"
                             title={item.file.name}
                           >
                             {idx + 1}. {item.file.name}
                           </p>
-                          <p className="mt-0.5 font-mono text-xs tabular-nums text-[#526071] dark:text-[#9CA3AF]">
+                          <p className="mt-0.5 font-mono text-xs tabular-nums text-[var(--text-secondary)]">
                             {item.pageCount} {item.pageCount === 1 ? 'page' : 'pages'} ·{' '}
                             {formatBytes(item.file.size)}
                           </p>
                           <div className="mt-2 flex items-center gap-2">
                             <label
                               htmlFor={`range-${item.id}`}
-                              className="text-xs text-[#526071] dark:text-[#9CA3AF] whitespace-nowrap"
+                              className="text-xs text-[var(--text-secondary)] whitespace-nowrap"
                             >
                               Pages:
                             </label>
@@ -319,7 +319,7 @@ export function MergeTool({onBack}: ToolProps) {
                               value={item.range}
                               onChange={(e) => updateRange(item.id, e.target.value)}
                               placeholder={`All (1-${item.pageCount})`}
-                              className="h-8 w-full max-w-[200px] rounded-md border border-[#CBD5E1] bg-[#F8F9FA] px-2.5 font-mono text-xs text-[#111827] placeholder:text-[#94A3B8] dark:border-[#253143] dark:bg-[#0B0F17] dark:text-[#F3F4F6]"
+                              className="h-8 w-full max-w-[200px] rounded-md border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-2.5 font-mono text-xs text-[var(--text-primary)] placeholder:text-[#94A3B8]"
                             />
                           </div>
                         </div>
@@ -331,7 +331,7 @@ export function MergeTool({onBack}: ToolProps) {
                           onClick={() => moveItem(idx, idx - 1)}
                           disabled={idx === 0}
                           aria-label={`Move ${item.file.name} up`}
-                          className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E4E7EC] text-[#526071] hover:bg-[#F8F9FA] disabled:opacity-30 dark:border-[#253143] dark:text-[#9CA3AF] dark:hover:bg-[#1C2536] cursor-pointer disabled:cursor-not-allowed"
+                          className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed"
                         >
                           <ArrowUp className="h-3.5 w-3.5" />
                         </button>
@@ -340,7 +340,7 @@ export function MergeTool({onBack}: ToolProps) {
                           onClick={() => moveItem(idx, idx + 1)}
                           disabled={idx === items.length - 1}
                           aria-label={`Move ${item.file.name} down`}
-                          className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E4E7EC] text-[#526071] hover:bg-[#F8F9FA] disabled:opacity-30 dark:border-[#253143] dark:text-[#9CA3AF] dark:hover:bg-[#1C2536] cursor-pointer disabled:cursor-not-allowed"
+                          className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed"
                         >
                           <ArrowDown className="h-3.5 w-3.5" />
                         </button>
@@ -348,7 +348,7 @@ export function MergeTool({onBack}: ToolProps) {
                           type="button"
                           onClick={() => removeItem(item.id)}
                           aria-label={`Remove ${item.file.name}`}
-                          className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E4E7EC] text-[#526071] hover:border-[#DC2626] hover:text-[#DC2626] dark:border-[#253143] dark:text-[#9CA3AF] dark:hover:border-[#F87171] dark:hover:text-[#F87171] cursor-pointer"
+                          className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[#DC2626] hover:text-[#DC2626] dark:hover:border-[#F87171] dark:hover:text-[#F87171] cursor-pointer"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                         </button>
@@ -368,33 +368,33 @@ export function MergeTool({onBack}: ToolProps) {
 
               {/* Action sidebar */}
               <aside className="lg:col-span-4">
-                <div className="sticky top-20 rounded-xl border border-[#E4E7EC] bg-[#FFFFFF] p-5 dark:border-[#1F2937] dark:bg-[#131A26]">
-                  <h2 className="text-sm font-semibold text-[#111827] dark:text-[#F3F4F6]">
+                <div className="sticky top-20 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
+                  <h2 className="text-sm font-semibold text-[var(--text-primary)]">
                     Merge summary
                   </h2>
-                  <dl className="mt-4 space-y-2.5 border-b border-[#E4E7EC] pb-4 text-xs dark:border-[#1F2937]">
+                  <dl className="mt-4 space-y-2.5 border-b border-[var(--border-subtle)] pb-4 text-xs">
                     <div className="flex justify-between">
-                      <dt className="text-[#526071] dark:text-[#9CA3AF]">Documents</dt>
-                      <dd className="font-mono font-semibold tabular-nums text-[#111827] dark:text-[#F3F4F6]">
+                      <dt className="text-[var(--text-secondary)]">Documents</dt>
+                      <dd className="font-mono font-semibold tabular-nums text-[var(--text-primary)]">
                         {items.length}
                       </dd>
                     </div>
                     <div className="flex justify-between">
-                      <dt className="text-[#526071] dark:text-[#9CA3AF]">Source pages</dt>
-                      <dd className="font-mono font-semibold tabular-nums text-[#111827] dark:text-[#F3F4F6]">
+                      <dt className="text-[var(--text-secondary)]">Source pages</dt>
+                      <dd className="font-mono font-semibold tabular-nums text-[var(--text-primary)]">
                         {totalPages}
                       </dd>
                     </div>
                     <div className="flex justify-between">
-                      <dt className="text-[#526071] dark:text-[#9CA3AF]">Combined size</dt>
-                      <dd className="font-mono font-semibold tabular-nums text-[#111827] dark:text-[#F3F4F6]">
+                      <dt className="text-[var(--text-secondary)]">Combined size</dt>
+                      <dd className="font-mono font-semibold tabular-nums text-[var(--text-primary)]">
                         {formatBytes(totalSize)}
                       </dd>
                     </div>
                   </dl>
-                  <p className="mt-3 text-xs leading-relaxed text-[#526071] dark:text-[#9CA3AF]">
+                  <p className="mt-3 text-xs leading-relaxed text-[var(--text-secondary)]">
                     Leave a file&apos;s page range blank to include all pages, or enter ranges like{' '}
-                    <code className="font-mono text-[#111827] dark:text-[#F3F4F6]">1-3, 7, 10-</code>.
+                    <code className="font-mono text-[var(--text-primary)]">1-3, 7, 10-</code>.
                   </p>
 
                   <div className="mt-5 space-y-3">
@@ -408,7 +408,7 @@ export function MergeTool({onBack}: ToolProps) {
                       <span>Merge {items.length} PDFs</span>
                     </button>
                     {items.length < 2 && (
-                      <p className="flex items-center justify-center gap-1 text-xs text-[#526071] dark:text-[#9CA3AF]">
+                      <p className="flex items-center justify-center gap-1 text-xs text-[var(--text-secondary)]">
                         <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>Add at least one more PDF</span>
                       </p>

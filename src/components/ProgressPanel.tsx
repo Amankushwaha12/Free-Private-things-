@@ -21,7 +21,7 @@ export function ProgressPanel({progress, onCancel}: ProgressPanelProps) {
     >
       <div className="flex items-center justify-between gap-4">
         <div className="min-w-0">
-          <p className="truncate text-sm font-semibold text-[#111827] dark:text-[#F3F4F6]">
+          <p className="truncate text-sm font-semibold text-[var(--text-primary)]">
             {progress.label || 'Working on your file...'}
           </p>
         </div>
@@ -33,7 +33,7 @@ export function ProgressPanel({progress, onCancel}: ProgressPanelProps) {
             <button
               type="button"
               onClick={onCancel}
-              className="inline-flex h-8 items-center gap-1 rounded-lg border border-[#E4E7EC] bg-[#FFFFFF] px-2.5 text-xs font-medium text-[#526071] transition-colors hover:border-[#DC2626] hover:text-[#DC2626] dark:border-[#253143] dark:bg-[#131A26] dark:text-[#9CA3AF] dark:hover:border-[#F87171] dark:hover:text-[#F87171] whitespace-nowrap cursor-pointer"
+              className="inline-flex h-8 items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[#DC2626] hover:text-[#DC2626] dark:hover:border-[#F87171] dark:hover:text-[#F87171] whitespace-nowrap cursor-pointer"
             >
               <X className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Cancel</span>
@@ -47,7 +47,7 @@ export function ProgressPanel({progress, onCancel}: ProgressPanelProps) {
         aria-valuenow={pct}
         aria-valuemin={0}
         aria-valuemax={100}
-        className="mt-3 h-2.5 w-full overflow-hidden rounded-full bg-white/80 dark:bg-[#0B0F17]/70"
+        className="mt-3 h-2.5 w-full overflow-hidden rounded-full bg-[var(--bg-surface)]/80"
       >
         <div
           className={`h-full rounded-full transition-all duration-150 ${theme.progressFill}`}

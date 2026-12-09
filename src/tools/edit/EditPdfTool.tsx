@@ -596,7 +596,7 @@ export function EditPdfTool({onBack}: ToolProps) {
       ) : (
         <div className="space-y-5">
           {/* Drawing toolbar */}
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E4E7EC] bg-[#FFFFFF] p-3 dark:border-[#1F2937] dark:bg-[#131A26]">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3">
             <div className="flex flex-wrap items-center gap-1.5">
               {TOOLBAR_ITEMS.map((t) => {
                 const Icon = t.icon;
@@ -606,10 +606,10 @@ export function EditPdfTool({onBack}: ToolProps) {
                     type="button"
                     onClick={() => setMode(t.id)}
                     className={`inline-flex h-9 items-center gap-1.5 rounded-lg border px-3 text-xs font-medium transition-colors cursor-pointer ${
-                      mode === t.id
-                        ? 'border-[#254EDB] bg-[#254EDB] text-white dark:border-[#4F75FF] dark:bg-[#4F75FF]'
-                        : 'border-[#E4E7EC] text-[#526071] hover:text-[#111827] dark:border-[#253143] dark:text-[#9CA3AF] dark:hover:text-[#F3F4F6]'
-                    }`}
+ mode === t.id
+ ?'border-[#254EDB] bg-[#254EDB] text-white dark:border-[#4F75FF] dark:bg-[#4F75FF]'
+ :'border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+ }`}
                   >
                     <Icon className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>{t.label}</span>
@@ -620,7 +620,7 @@ export function EditPdfTool({onBack}: ToolProps) {
               <button
                 type="button"
                 onClick={() => imgInputRef.current?.click()}
-                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#E4E7EC] px-3 text-xs font-medium text-[#526071] hover:text-[#111827] dark:border-[#253143] dark:text-[#9CA3AF] cursor-pointer"
+                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] px-3 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
               >
                 <ImagePlus className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Image</span>
@@ -643,11 +643,11 @@ export function EditPdfTool({onBack}: ToolProps) {
                   setSelectedId(null);
                 }}
                 aria-label="Previous page"
-                className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E4E7EC] disabled:opacity-30 dark:border-[#253143] cursor-pointer"
+                className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-subtle)] disabled:opacity-30 cursor-pointer"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
-              <span className="font-mono text-xs tabular-nums text-[#111827] dark:text-[#F3F4F6]">
+              <span className="font-mono text-xs tabular-nums text-[var(--text-primary)]">
                 Page {pageNum} / {pdf.meta.pageCount}
               </span>
               <button
@@ -658,7 +658,7 @@ export function EditPdfTool({onBack}: ToolProps) {
                   setSelectedId(null);
                 }}
                 aria-label="Next page"
-                className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E4E7EC] disabled:opacity-30 dark:border-[#253143] cursor-pointer"
+                className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-subtle)] disabled:opacity-30 cursor-pointer"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
@@ -668,15 +668,15 @@ export function EditPdfTool({onBack}: ToolProps) {
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
             {/* Canvas workspace */}
             <div className="lg:col-span-8">
-              <div className="flex justify-center overflow-auto rounded-xl border border-[#E4E7EC] bg-[#E2E8F0]/60 p-4 dark:border-[#1F2937] dark:bg-[#0B0F17]">
+              <div className="flex justify-center overflow-auto rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-stage)] p-4">
                 <div
                   ref={stageRef}
                   onPointerDown={onStagePointerDown}
                   onPointerMove={onStagePointerMove}
                   onPointerUp={onStagePointerUp}
                   className={`relative inline-block select-none touch-none shadow-sm ${
-                    mode === 'select' ? 'cursor-default' : 'cursor-crosshair'
-                  }`}
+ mode ==='select'?'cursor-default':'cursor-crosshair'
+ }`}
                 >
                   <canvas ref={canvasRef} className="block max-w-full" />
 
@@ -715,12 +715,12 @@ export function EditPdfTool({onBack}: ToolProps) {
                         key={o.id}
                         onPointerDown={(e) => startMoveObject(e, o)}
                         className={`absolute ${
-                          mode === 'select' ? 'cursor-move' : 'pointer-events-none'
-                        } ${
-                          isSel
-                            ? 'ring-2 ring-[#254EDB] ring-offset-1'
-                            : 'hover:ring-1 hover:ring-[#254EDB]/50'
-                        }`}
+ mode ==='select'?'cursor-move':'pointer-events-none'
+ } ${
+ isSel
+ ?'ring-2 ring-[#254EDB] ring-offset-1'
+ :'hover:ring-1 hover:ring-[#254EDB]/50'
+ }`}
                         style={{
                           left: `${o.x * 100}%`,
                           top: `${o.y * 100}%`,
@@ -796,11 +796,11 @@ export function EditPdfTool({onBack}: ToolProps) {
 
             {/* Properties & Save sidebar */}
             <aside className="lg:col-span-4">
-              <div className="sticky top-20 space-y-5 rounded-xl border border-[#E4E7EC] bg-[#FFFFFF] p-5 dark:border-[#1F2937] dark:bg-[#131A26]">
+              <div className="sticky top-20 space-y-5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
                 {selectedObj ? (
-                  <div className="space-y-3 border-b border-[#E4E7EC] pb-4 dark:border-[#1F2937]">
+                  <div className="space-y-3 border-b border-[var(--border-subtle)] pb-4">
                     <div className="flex items-center justify-between">
-                      <h2 className="text-xs font-semibold uppercase tracking-wide text-[#526071] dark:text-[#9CA3AF]">
+                      <h2 className="text-xs font-semibold uppercase tracking-wide text-[var(--text-secondary)]">
                         Selected {selectedObj.type}
                       </h2>
                       <button
@@ -822,7 +822,7 @@ export function EditPdfTool({onBack}: ToolProps) {
                             updateObj(selectedObj.id, {text: e.target.value})
                           }
                           aria-label="Annotation text"
-                          className="w-full rounded-lg border border-[#CBD5E1] bg-[#F8F9FA] p-2.5 text-sm text-[#111827] dark:border-[#253143] dark:bg-[#0B0F17] dark:text-[#F3F4F6]"
+                          className="w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-subtle)] p-2.5 text-sm text-[var(--text-primary)]"
                         />
                         <div className="grid grid-cols-2 gap-2">
                           <select
@@ -833,7 +833,7 @@ export function EditPdfTool({onBack}: ToolProps) {
                               })
                             }
                             aria-label="Font family"
-                            className="h-9 rounded-lg border border-[#CBD5E1] bg-[#F8F9FA] px-2 text-xs text-[#111827] dark:border-[#253143] dark:bg-[#0B0F17] dark:text-[#F3F4F6]"
+                            className="h-9 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-2 text-xs text-[var(--text-primary)]"
                           >
                             <option value="Helvetica">Helvetica (Sans)</option>
                             <option value="TimesRoman">Times (Serif)</option>
@@ -850,7 +850,7 @@ export function EditPdfTool({onBack}: ToolProps) {
                               })
                             }
                             aria-label="Font size in points"
-                            className="h-9 rounded-lg border border-[#CBD5E1] bg-[#F8F9FA] px-2.5 font-mono text-xs text-[#111827] dark:border-[#253143] dark:bg-[#0B0F17] dark:text-[#F3F4F6]"
+                            className="h-9 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-2.5 font-mono text-xs text-[var(--text-primary)]"
                           />
                         </div>
                       </>
@@ -859,7 +859,7 @@ export function EditPdfTool({onBack}: ToolProps) {
                     {selectedObj.type !== 'image' && (
                       <div className="grid grid-cols-2 gap-3">
                         <div>
-                          <label className="block text-xs text-[#526071] dark:text-[#9CA3AF]">
+                          <label className="block text-xs text-[var(--text-secondary)]">
                             Color
                           </label>
                           <input
@@ -868,12 +868,12 @@ export function EditPdfTool({onBack}: ToolProps) {
                             onChange={(e) =>
                               updateObj(selectedObj.id, {color: e.target.value})
                             }
-                            className="mt-1 h-9 w-full cursor-pointer rounded border border-[#CBD5E1] bg-transparent p-0.5 dark:border-[#253143]"
+                            className="mt-1 h-9 w-full cursor-pointer rounded border border-[var(--border-strong)] bg-transparent p-0.5"
                           />
                         </div>
                         {selectedObj.type !== 'text' && selectedObj.type !== 'highlight' && (
                           <div>
-                            <label className="block text-xs text-[#526071] dark:text-[#9CA3AF]">
+                            <label className="block text-xs text-[var(--text-secondary)]">
                               Stroke ({selectedObj.strokeWidth}pt)
                             </label>
                             <input
@@ -894,13 +894,13 @@ export function EditPdfTool({onBack}: ToolProps) {
                     )}
                   </div>
                 ) : (
-                  <div className="space-y-3 border-b border-[#E4E7EC] pb-4 dark:border-[#1F2937]">
-                    <h2 className="text-xs font-semibold uppercase tracking-wide text-[#526071] dark:text-[#9CA3AF]">
+                  <div className="space-y-3 border-b border-[var(--border-subtle)] pb-4">
+                    <h2 className="text-xs font-semibold uppercase tracking-wide text-[var(--text-secondary)]">
                       Tool defaults
                     </h2>
                     <div className="grid grid-cols-2 gap-3">
                       <div>
-                        <label className="block text-xs text-[#526071] dark:text-[#9CA3AF]">
+                        <label className="block text-xs text-[var(--text-secondary)]">
                           Ink color
                         </label>
                         <input
@@ -911,11 +911,11 @@ export function EditPdfTool({onBack}: ToolProps) {
                               ? setHighlightColor(e.target.value)
                               : setColor(e.target.value)
                           }
-                          className="mt-1 h-9 w-full cursor-pointer rounded border border-[#CBD5E1] bg-transparent p-0.5 dark:border-[#253143]"
+                          className="mt-1 h-9 w-full cursor-pointer rounded border border-[var(--border-strong)] bg-transparent p-0.5"
                         />
                       </div>
                       <div>
-                        <label className="block text-xs text-[#526071] dark:text-[#9CA3AF]">
+                        <label className="block text-xs text-[var(--text-secondary)]">
                           Stroke / Size
                         </label>
                         {mode === 'text' ? (
@@ -925,7 +925,7 @@ export function EditPdfTool({onBack}: ToolProps) {
                             max={96}
                             value={fontSize}
                             onChange={(e) => setFontSize(Number(e.target.value) || 16)}
-                            className="mt-1 h-9 w-full rounded-lg border border-[#CBD5E1] bg-[#F8F9FA] px-2.5 font-mono text-xs text-[#111827] dark:border-[#253143] dark:bg-[#0B0F17] dark:text-[#F3F4F6]"
+                            className="mt-1 h-9 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-2.5 font-mono text-xs text-[var(--text-primary)]"
                           />
                         ) : (
                           <input
@@ -934,7 +934,7 @@ export function EditPdfTool({onBack}: ToolProps) {
                             max={12}
                             value={strokeWidth}
                             onChange={(e) => setStrokeWidth(Number(e.target.value) || 2)}
-                            className="mt-1 h-9 w-full rounded-lg border border-[#CBD5E1] bg-[#F8F9FA] px-2.5 font-mono text-xs text-[#111827] dark:border-[#253143] dark:bg-[#0B0F17] dark:text-[#F3F4F6]"
+                            className="mt-1 h-9 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-2.5 font-mono text-xs text-[var(--text-primary)]"
                           />
                         )}
                       </div>
@@ -943,14 +943,14 @@ export function EditPdfTool({onBack}: ToolProps) {
                       <select
                         value={fontFamily}
                         onChange={(e) => setFontFamily(e.target.value as FontFamily)}
-                        className="h-9 w-full rounded-lg border border-[#CBD5E1] bg-[#F8F9FA] px-2.5 text-xs text-[#111827] dark:border-[#253143] dark:bg-[#0B0F17] dark:text-[#F3F4F6]"
+                        className="h-9 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-2.5 text-xs text-[var(--text-primary)]"
                       >
                         <option value="Helvetica">Helvetica (Sans)</option>
                         <option value="TimesRoman">Times (Serif)</option>
                         <option value="Courier">Courier (Mono)</option>
                       </select>
                     )}
-                    <p className="text-xs text-[#526071] dark:text-[#9CA3AF]">
+                    <p className="text-xs text-[var(--text-secondary)]">
                       Pick a tool above, then click or drag on the page. Switch to Select to move, resize, or edit any item.
                     </p>
                   </div>
@@ -958,7 +958,7 @@ export function EditPdfTool({onBack}: ToolProps) {
 
                 <div>
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-semibold text-[#111827] dark:text-[#F3F4F6]">
+                    <span className="font-semibold text-[var(--text-primary)]">
                       Objects added ({objects.length})
                     </span>
                     {objects.length > 0 && (
@@ -968,7 +968,7 @@ export function EditPdfTool({onBack}: ToolProps) {
                           setObjects([]);
                           setSelectedId(null);
                         }}
-                        className="text-[#526071] hover:text-[#DC2626] dark:text-[#9CA3AF] cursor-pointer"
+                        className="text-[var(--text-secondary)] hover:text-[#DC2626] cursor-pointer"
                       >
                         Clear all
                       </button>

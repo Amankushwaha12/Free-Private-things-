@@ -437,9 +437,9 @@ export function SignPdfTool({onBack}: ToolProps) {
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
             {/* Page placement stage */}
             <div className="lg:col-span-7">
-              <div className="rounded-xl border border-[#E4E7EC] bg-[#FFFFFF] p-4 dark:border-[#1F2937] dark:bg-[#131A26]">
+              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
                 <div className="mb-3 flex items-center justify-between">
-                  <p className="text-xs font-semibold text-[#526071] dark:text-[#9CA3AF]">
+                  <p className="text-xs font-semibold text-[var(--text-secondary)]">
                     Drag signature to position · Drag corner handle to resize
                   </p>
                   <div className="flex items-center gap-2">
@@ -448,7 +448,7 @@ export function SignPdfTool({onBack}: ToolProps) {
                       disabled={pageNum <= 1}
                       onClick={() => setPageNum((p) => Math.max(1, p - 1))}
                       aria-label="Previous page"
-                      className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E4E7EC] disabled:opacity-30 dark:border-[#253143] cursor-pointer"
+                      className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-subtle)] disabled:opacity-30 cursor-pointer"
                     >
                       <ChevronLeft className="h-4 w-4" />
                     </button>
@@ -462,14 +462,14 @@ export function SignPdfTool({onBack}: ToolProps) {
                         setPageNum((p) => Math.min(pdf.meta!.pageCount, p + 1))
                       }
                       aria-label="Next page"
-                      className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E4E7EC] disabled:opacity-30 dark:border-[#253143] cursor-pointer"
+                      className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-subtle)] disabled:opacity-30 cursor-pointer"
                     >
                       <ChevronRight className="h-4 w-4" />
                     </button>
                   </div>
                 </div>
 
-                <div className="flex justify-center overflow-auto rounded-lg bg-[#E2E8F0]/60 p-3 dark:bg-[#0B0F17]">
+                <div className="flex justify-center overflow-auto rounded-lg bg-[var(--bg-stage)] p-3">
                   <div
                     ref={stageRef}
                     onPointerMove={onStageMove}
@@ -485,10 +485,10 @@ export function SignPdfTool({onBack}: ToolProps) {
                           key={pl.id}
                           onPointerDown={(e) => beginDrag('move', pl, e)}
                           className={`absolute cursor-move ${
-                            isSel
-                              ? 'ring-2 ring-[#254EDB]'
-                              : 'ring-1 ring-[#254EDB]/40'
-                          }`}
+ isSel
+ ?'ring-2 ring-[#254EDB]'
+ :'ring-1 ring-[#254EDB]/40'
+ }`}
                           style={{
                             left: `${pl.x * 100}%`,
                             top: `${pl.y * 100}%`,
@@ -518,21 +518,21 @@ export function SignPdfTool({onBack}: ToolProps) {
 
             {/* Signature creator & session library */}
             <aside className="lg:col-span-5 space-y-4">
-              <div className="rounded-xl border border-[#E4E7EC] bg-[#FFFFFF] p-5 dark:border-[#1F2937] dark:bg-[#131A26]">
-                <h2 className="text-sm font-semibold text-[#111827] dark:text-[#F3F4F6]">
+              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
+                <h2 className="text-sm font-semibold text-[var(--text-primary)]">
                   Create signature
                 </h2>
-                <div className="mt-2.5 grid grid-cols-3 gap-1 rounded-lg border border-[#E4E7EC] bg-[#F8F9FA] p-1 dark:border-[#253143] dark:bg-[#0B0F17]">
+                <div className="mt-2.5 grid grid-cols-3 gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-1">
                   {(['draw', 'type', 'upload'] as const).map((t) => (
                     <button
                       key={t}
                       type="button"
                       onClick={() => setCreatorTab(t)}
                       className={`h-8 rounded-md text-xs font-semibold capitalize cursor-pointer ${
-                        creatorTab === t
-                          ? 'bg-[#FFFFFF] text-[#111827] shadow-xs dark:bg-[#1C2536] dark:text-[#F3F4F6]'
-                          : 'text-[#526071] dark:text-[#9CA3AF]'
-                      }`}
+ creatorTab === t
+ ?'bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-xs'
+ :'text-[var(--text-secondary)]'
+ }`}
                     >
                       {t}
                     </button>
@@ -542,7 +542,7 @@ export function SignPdfTool({onBack}: ToolProps) {
                 {/* Ink colors */}
                 {creatorTab !== 'upload' && (
                   <div className="mt-3 flex items-center gap-2">
-                    <span className="text-xs text-[#526071] dark:text-[#9CA3AF]">
+                    <span className="text-xs text-[var(--text-secondary)]">
                       Ink:
                     </span>
                     {[
@@ -556,10 +556,10 @@ export function SignPdfTool({onBack}: ToolProps) {
                         aria-label={`${c.name} ink`}
                         onClick={() => setInkColor(c.hex)}
                         className={`h-6 w-6 rounded-full border-2 cursor-pointer ${
-                          inkColor === c.hex
-                            ? 'border-[#254EDB] scale-110'
-                            : 'border-transparent'
-                        }`}
+ inkColor === c.hex
+ ?'border-[#254EDB] scale-110'
+ :'border-transparent'
+ }`}
                         style={{backgroundColor: c.hex}}
                       />
                     ))}
@@ -568,7 +568,7 @@ export function SignPdfTool({onBack}: ToolProps) {
 
                 {creatorTab === 'draw' && (
                   <div className="mt-3 space-y-2.5">
-                    <div className="overflow-hidden rounded-lg border border-[#CBD5E1] bg-white dark:border-[#253143]">
+                    <div className="overflow-hidden rounded-lg border border-[var(--border-strong)] bg-white">
                       <canvas
                         ref={drawCanvasRef}
                         width={600}
@@ -583,7 +583,7 @@ export function SignPdfTool({onBack}: ToolProps) {
                       <button
                         type="button"
                         onClick={clearDrawPad}
-                        className="inline-flex h-8 items-center gap-1 rounded-lg border border-[#E4E7EC] px-2.5 text-xs text-[#526071] dark:border-[#253143] dark:text-[#9CA3AF] cursor-pointer"
+                        className="inline-flex h-8 items-center gap-1 rounded-lg border border-[var(--border-subtle)] px-2.5 text-xs text-[var(--text-secondary)] cursor-pointer"
                       >
                         <Eraser className="h-3.5 w-3.5" />
                         <span>Clear</span>
@@ -591,7 +591,7 @@ export function SignPdfTool({onBack}: ToolProps) {
                       <button
                         type="button"
                         onClick={handleCreateDrawn}
-                        className="inline-flex h-8 items-center gap-1 rounded-lg bg-[#111827] px-3 text-xs font-semibold text-white dark:bg-[#F3F4F6] dark:text-[#0B0F17] cursor-pointer"
+                        className="inline-flex h-8 items-center gap-1 rounded-lg bg-[#0F172A] px-3 text-xs font-semibold text-white dark:bg-[#F8FAFC] dark:text-[#0F172A] cursor-pointer"
                       >
                         <Plus className="h-3.5 w-3.5" />
                         <span>Use drawn signature</span>
@@ -608,7 +608,7 @@ export function SignPdfTool({onBack}: ToolProps) {
                       onChange={(e) => setTypedName(e.target.value)}
                       placeholder="Type your full name"
                       aria-label="Signature text"
-                      className="h-10 w-full rounded-lg border border-[#CBD5E1] bg-[#F8F9FA] px-3 text-sm text-[#111827] dark:border-[#253143] dark:bg-[#0B0F17] dark:text-[#F3F4F6]"
+                      className="h-10 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3 text-sm text-[var(--text-primary)]"
                     />
                     <div className="space-y-1.5">
                       {TYPED_FONTS.map((f) => (
@@ -617,10 +617,10 @@ export function SignPdfTool({onBack}: ToolProps) {
                           type="button"
                           onClick={() => setTypedFont(f.id)}
                           className={`flex w-full items-center justify-between rounded-lg border px-3 py-2 text-left cursor-pointer ${
-                            typedFont === f.id
-                              ? 'border-[#254EDB] bg-[#254EDB]/[0.06] dark:border-[#6B8CFF]'
-                              : 'border-[#E4E7EC] dark:border-[#253143]'
-                          }`}
+ typedFont === f.id
+ ?'border-[#254EDB] bg-[#EFF6FF] dark:border-[#60A5FA]'
+ :'border-[var(--border-subtle)]'
+ }`}
                         >
                           <span
                             className={`text-2xl ${f.className}`}
@@ -637,7 +637,7 @@ export function SignPdfTool({onBack}: ToolProps) {
                     <button
                       type="button"
                       onClick={handleCreateTyped}
-                      className="inline-flex h-9 w-full items-center justify-center gap-1.5 rounded-lg bg-[#111827] text-xs font-semibold text-white dark:bg-[#F3F4F6] dark:text-[#0B0F17] cursor-pointer"
+                      className="inline-flex h-9 w-full items-center justify-center gap-1.5 rounded-lg bg-[#0F172A] text-xs font-semibold text-white dark:bg-[#F8FAFC] dark:text-[#0F172A] cursor-pointer"
                     >
                       <PenTool className="h-3.5 w-3.5" />
                       <span>Place typed signature</span>
@@ -647,7 +647,7 @@ export function SignPdfTool({onBack}: ToolProps) {
 
                 {creatorTab === 'upload' && (
                   <div className="mt-3 space-y-3">
-                    <label className="flex items-center gap-2 text-xs text-[#526071] dark:text-[#9CA3AF] cursor-pointer">
+                    <label className="flex items-center gap-2 text-xs text-[var(--text-secondary)] cursor-pointer">
                       <input
                         type="checkbox"
                         checked={stripWhiteBg}
@@ -659,7 +659,7 @@ export function SignPdfTool({onBack}: ToolProps) {
                     <button
                       type="button"
                       onClick={() => uploadInputRef.current?.click()}
-                      className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg border border-dashed border-[#CBD5E1] bg-[#F8F9FA] text-xs font-semibold text-[#111827] hover:border-[#254EDB] dark:border-[#253143] dark:bg-[#0B0F17] dark:text-[#F3F4F6] cursor-pointer"
+                      className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg border border-dashed border-[var(--border-strong)] bg-[var(--bg-subtle)] text-xs font-semibold text-[var(--text-primary)] hover:border-[#254EDB] cursor-pointer"
                     >
                       <Upload className="h-4 w-4" />
                       <span>Upload signature image</span>
@@ -676,8 +676,8 @@ export function SignPdfTool({onBack}: ToolProps) {
 
                 {/* Session-only saved signatures */}
                 {signatures.length > 0 && (
-                  <div className="mt-4 border-t border-[#E4E7EC] pt-4 dark:border-[#1F2937]">
-                    <p className="text-xs font-semibold text-[#111827] dark:text-[#F3F4F6]">
+                  <div className="mt-4 border-t border-[var(--border-subtle)] pt-4">
+                    <p className="text-xs font-semibold text-[var(--text-primary)]">
                       Session signatures (memory only)
                     </p>
                     <div className="mt-2 grid grid-cols-2 gap-2">
@@ -686,7 +686,7 @@ export function SignPdfTool({onBack}: ToolProps) {
                           key={sig.id}
                           type="button"
                           onClick={() => placeSignatureOnPage(sig)}
-                          className="flex h-14 items-center justify-center rounded-lg border border-[#E4E7EC] bg-white p-2 hover:border-[#254EDB] dark:border-[#253143] cursor-pointer"
+                          className="flex h-14 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-white p-2 hover:border-[#254EDB] cursor-pointer"
                           title={`Click to place "${sig.label}"`}
                         >
                           <img
@@ -702,11 +702,11 @@ export function SignPdfTool({onBack}: ToolProps) {
               </div>
 
               {/* Selected placement options & Save */}
-              <div className="rounded-xl border border-[#E4E7EC] bg-[#FFFFFF] p-5 dark:border-[#1F2937] dark:bg-[#131A26]">
+              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
                 {selectedPlacement ? (
-                  <div className="mb-4 space-y-3 border-b border-[#E4E7EC] pb-4 dark:border-[#1F2937]">
+                  <div className="mb-4 space-y-3 border-b border-[var(--border-subtle)] pb-4">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-semibold text-[#111827] dark:text-[#F3F4F6]">
+                      <span className="text-xs font-semibold text-[var(--text-primary)]">
                         Selected placement
                       </span>
                       <button
@@ -744,10 +744,10 @@ export function SignPdfTool({onBack}: ToolProps) {
                             )
                           }
                           className={`h-8 rounded-lg border text-xs font-medium cursor-pointer ${
-                            selectedPlacement.pageScope === sc.id
-                              ? 'border-[#254EDB] bg-[#254EDB]/[0.08] text-[#254EDB] dark:border-[#6B8CFF] dark:text-[#6B8CFF]'
-                              : 'border-[#E4E7EC] text-[#526071] dark:border-[#253143] dark:text-[#9CA3AF]'
-                          }`}
+ selectedPlacement.pageScope === sc.id
+ ?'border-[#254EDB] bg-[#254EDB]/[0.08] text-[#254EDB] dark:border-[#60A5FA] dark:text-[#6B8CFF]'
+ :'border-[var(--border-subtle)] text-[var(--text-secondary)]'
+ }`}
                         >
                           {sc.label}
                         </button>
@@ -767,12 +767,12 @@ export function SignPdfTool({onBack}: ToolProps) {
                           )
                         }
                         placeholder={`e.g. 1, ${pdf.meta.pageCount}`}
-                        className="h-9 w-full rounded-lg border border-[#CBD5E1] bg-[#F8F9FA] px-2.5 font-mono text-xs text-[#111827] dark:border-[#253143] dark:bg-[#0B0F17] dark:text-[#F3F4F6]"
+                        className="h-9 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-2.5 font-mono text-xs text-[var(--text-primary)]"
                       />
                     )}
                   </div>
                 ) : (
-                  <p className="mb-4 text-xs text-[#526071] dark:text-[#9CA3AF]">
+                  <p className="mb-4 text-xs text-[var(--text-secondary)]">
                     {placements.length === 0
                       ? 'Create or click a signature above to place it onto the page.'
                       : `${placements.length} signature ${placements.length === 1 ? 'placement' : 'placements'} ready.`}

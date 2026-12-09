@@ -347,7 +347,7 @@ export function RedactTool({onBack}: ToolProps) {
           {/* Mandatory irreversible rasterization warning */}
           <div
             role="note"
-            className="flex items-start gap-3 rounded-xl border border-[#FDE68A] bg-[#FFFBEB] px-4 py-3.5 text-xs text-[#92400E] dark:border-[#78350F] dark:bg-[#451A03]/40 dark:text-[#FCD34D]"
+            className="flex items-start gap-3 rounded-xl border border-[#FDE68A] bg-[#FFFBEB] px-4 py-3.5 text-xs text-[#92400E] dark:border-[#78350F] dark:bg-[#451A03] dark:text-[#FCD34D]"
           >
             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
             <div>
@@ -361,9 +361,9 @@ export function RedactTool({onBack}: ToolProps) {
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
             {/* Page canvas */}
             <div className="lg:col-span-8">
-              <div className="rounded-xl border border-[#E4E7EC] bg-[#FFFFFF] p-4 dark:border-[#1F2937] dark:bg-[#131A26]">
+              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                  <p className="text-xs font-semibold text-[#526071] dark:text-[#9CA3AF]">
+                  <p className="text-xs font-semibold text-[var(--text-secondary)]">
                     Click and drag across sensitive content to draw redaction boxes
                   </p>
                   <div className="flex items-center gap-2">
@@ -372,7 +372,7 @@ export function RedactTool({onBack}: ToolProps) {
                       disabled={pageNum <= 1}
                       onClick={() => setPageNum((p) => Math.max(1, p - 1))}
                       aria-label="Previous page"
-                      className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E4E7EC] disabled:opacity-30 dark:border-[#253143] cursor-pointer"
+                      className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-subtle)] disabled:opacity-30 cursor-pointer"
                     >
                       <ChevronLeft className="h-4 w-4" />
                     </button>
@@ -386,14 +386,14 @@ export function RedactTool({onBack}: ToolProps) {
                         setPageNum((p) => Math.min(pdf.meta!.pageCount, p + 1))
                       }
                       aria-label="Next page"
-                      className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E4E7EC] disabled:opacity-30 dark:border-[#253143] cursor-pointer"
+                      className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-subtle)] disabled:opacity-30 cursor-pointer"
                     >
                       <ChevronRight className="h-4 w-4" />
                     </button>
                   </div>
                 </div>
 
-                <div className="flex justify-center overflow-auto rounded-lg bg-[#E2E8F0]/60 p-3 dark:bg-[#0B0F17]">
+                <div className="flex justify-center overflow-auto rounded-lg bg-[var(--bg-stage)] p-3">
                   <div
                     ref={stageRef}
                     onPointerDown={onStageDown}
@@ -433,12 +433,12 @@ export function RedactTool({onBack}: ToolProps) {
 
             {/* Search & Apply sidebar */}
             <aside className="lg:col-span-4">
-              <div className="sticky top-20 space-y-5 rounded-xl border border-[#E4E7EC] bg-[#FFFFFF] p-5 dark:border-[#1F2937] dark:bg-[#131A26]">
+              <div className="sticky top-20 space-y-5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
                 <div>
-                  <h2 className="text-sm font-semibold text-[#111827] dark:text-[#F3F4F6]">
+                  <h2 className="text-sm font-semibold text-[var(--text-primary)]">
                     Search &amp; auto-box text
                   </h2>
-                  <p className="mt-1 text-xs text-[#526071] dark:text-[#9CA3AF]">
+                  <p className="mt-1 text-xs text-[var(--text-secondary)]">
                     Find every occurrence across all pages and automatically place redaction boxes.
                   </p>
                   <div className="mt-2.5 flex gap-2">
@@ -449,19 +449,19 @@ export function RedactTool({onBack}: ToolProps) {
                       onKeyDown={(e) => e.key === 'Enter' && handleSearchAndBox()}
                       placeholder="SSN, email, name..."
                       aria-label="Search text to redact"
-                      className="h-9 flex-1 rounded-lg border border-[#CBD5E1] bg-[#F8F9FA] px-2.5 text-xs text-[#111827] dark:border-[#253143] dark:bg-[#0B0F17] dark:text-[#F3F4F6]"
+                      className="h-9 flex-1 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-2.5 text-xs text-[var(--text-primary)]"
                     />
                     <button
                       type="button"
                       disabled={searching || !searchTerm.trim()}
                       onClick={handleSearchAndBox}
-                      className="inline-flex h-9 items-center gap-1 rounded-lg bg-[#111827] px-3 text-xs font-semibold text-white disabled:opacity-40 dark:bg-[#F3F4F6] dark:text-[#0B0F17] cursor-pointer"
+                      className="inline-flex h-9 items-center gap-1 rounded-lg bg-[#0F172A] px-3 text-xs font-semibold text-white disabled:opacity-40 dark:bg-[#F8FAFC] dark:text-[#0F172A] cursor-pointer"
                     >
                       <Search className="h-3.5 w-3.5" />
                       <span>Find</span>
                     </button>
                   </div>
-                  <label className="mt-2 flex items-center gap-2 text-xs text-[#526071] dark:text-[#9CA3AF] cursor-pointer">
+                  <label className="mt-2 flex items-center gap-2 text-xs text-[var(--text-secondary)] cursor-pointer">
                     <input
                       type="checkbox"
                       checked={caseSensitive}
@@ -477,8 +477,8 @@ export function RedactTool({onBack}: ToolProps) {
                   )}
                 </div>
 
-                <div className="border-t border-[#E4E7EC] pt-4 dark:border-[#1F2937]">
-                  <label className="block text-xs font-semibold text-[#111827] dark:text-[#F3F4F6]">
+                <div className="border-t border-[var(--border-subtle)] pt-4">
+                  <label className="block text-xs font-semibold text-[var(--text-primary)]">
                     Rasterization quality (affected pages)
                   </label>
                   <div className="mt-2 grid grid-cols-3 gap-1.5">
@@ -488,10 +488,10 @@ export function RedactTool({onBack}: ToolProps) {
                         type="button"
                         onClick={() => setDpi(d)}
                         className={`h-8 rounded-lg border font-mono text-xs font-semibold cursor-pointer ${
-                          dpi === d
-                            ? 'border-[#254EDB] bg-[#254EDB]/[0.08] text-[#254EDB] dark:border-[#6B8CFF] dark:text-[#6B8CFF]'
-                            : 'border-[#E4E7EC] text-[#526071] dark:border-[#253143] dark:text-[#9CA3AF]'
-                        }`}
+ dpi === d
+ ?'border-[#254EDB] bg-[#254EDB]/[0.08] text-[#254EDB] dark:border-[#60A5FA] dark:text-[#6B8CFF]'
+ :'border-[var(--border-subtle)] text-[var(--text-secondary)]'
+ }`}
                       >
                         {d} DPI
                       </button>
@@ -499,22 +499,22 @@ export function RedactTool({onBack}: ToolProps) {
                   </div>
                 </div>
 
-                <div className="border-t border-[#E4E7EC] pt-4 text-xs dark:border-[#1F2937]">
+                <div className="border-t border-[var(--border-subtle)] pt-4 text-xs">
                   <div className="flex items-center justify-between">
-                    <span className="font-semibold text-[#111827] dark:text-[#F3F4F6]">
+                    <span className="font-semibold text-[var(--text-primary)]">
                       Marked redactions
                     </span>
                     {boxes.length > 0 && (
                       <button
                         type="button"
                         onClick={() => setBoxes([])}
-                        className="text-[#526071] hover:text-[#DC2626] dark:text-[#9CA3AF] cursor-pointer"
+                        className="text-[var(--text-secondary)] hover:text-[#DC2626] cursor-pointer"
                       >
                         Clear all
                       </button>
                     )}
                   </div>
-                  <p className="mt-1 font-mono tabular-nums text-[#526071] dark:text-[#9CA3AF]">
+                  <p className="mt-1 font-mono tabular-nums text-[var(--text-secondary)]">
                     {boxes.length} {boxes.length === 1 ? 'box' : 'boxes'} across {affectedPageCount}{' '}
                     {affectedPageCount === 1 ? 'page' : 'pages'} ({pageBoxes.length} on current page)
                   </p>

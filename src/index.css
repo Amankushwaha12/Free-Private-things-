@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant dark (&:is(.dark, .dark *));
 
 /* Locally bundled fonts (inlined as base64 data: URIs in single-file build; zero external requests) */
 @import "@fontsource/plus-jakarta-sans/latin-400.css";
@@ -17,23 +17,77 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
+/* Unified semantic theme tokens — atomic switching with zero split-brain states */
+:root {
+  color-scheme: light;
+  --bg-canvas: #EDF2F7;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F4F7FA;
+  --bg-hover: #E5ECF4;
+  --bg-stage: #DCE4EE;
+  --bg-header: rgba(255, 255, 255, 0.94);
+
+  --border-subtle: #D5DEE8;
+  --border-strong: #B6C3D3;
+
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+
+  --focus-ring: #2563EB;
+}
+
+html.dark {
+  color-scheme: dark;
+  --bg-canvas: #0B1120;
+  --bg-surface: #162033;
+  --bg-subtle: #0F172A;
+  --bg-hover: #22304A;
+  --bg-stage: #060A14;
+  --bg-header: rgba(11, 17, 32, 0.94);
+
+  --border-subtle: #26354D;
+  --border-strong: #3B4E6B;
+
+  --text-primary: #F8FAFC;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+
+  --focus-ring: #60A5FA;
+}
+
 @layer base {
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
   }
 
-  .dark body {
+  body,
+  #root {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    min-height: 100vh;
+    margin: 0;
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+
+  html.dark body {
     letter-spacing: 0.008em;
   }
 
-  :focus-visible {
-    outline: 2px solid #254EDB;
-    outline-offset: 2px;
+  /* Ensure native form controls always match the active theme */
+  select,
+  option,
+  input,
+  textarea {
+    color-scheme: inherit;
   }
 
-  .dark :focus-visible {
-    outline-color: #6B8CFF;
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
   }
 }
 

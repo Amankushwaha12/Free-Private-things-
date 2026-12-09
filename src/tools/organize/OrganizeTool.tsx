@@ -169,15 +169,15 @@ export function OrganizeTool({onBack}: ToolProps) {
       ) : (
         <div className="space-y-6">
           {/* Action bar */}
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E4E7EC] bg-[#FFFFFF] px-4 py-3 dark:border-[#1F2937] dark:bg-[#131A26]">
-            <p className="text-xs font-mono tabular-nums text-[#526071] dark:text-[#9CA3AF]">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3">
+            <p className="text-xs font-mono tabular-nums text-[var(--text-secondary)]">
               {slots.length} {slots.length === 1 ? 'page' : 'pages'} in output · Drag cards to reorder
             </p>
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={resetOrder}
-                className="inline-flex h-9 items-center rounded-lg border border-[#E4E7EC] px-3 text-xs font-medium text-[#526071] hover:bg-[#F8F9FA] hover:text-[#111827] dark:border-[#253143] dark:text-[#9CA3AF] dark:hover:bg-[#1C2536] cursor-pointer"
+                className="inline-flex h-9 items-center rounded-lg border border-[var(--border-subtle)] px-3 text-xs font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] cursor-pointer"
               >
                 Reset changes
               </button>
@@ -216,11 +216,11 @@ export function OrganizeTool({onBack}: ToolProps) {
                   setDragIdx(null);
                   setOverIdx(null);
                 }}
-                className={`flex flex-col rounded-xl border bg-[#FFFFFF] p-2.5 transition-colors cursor-grab active:cursor-grabbing dark:bg-[#131A26] ${
-                  overIdx === idx
-                    ? 'border-[#254EDB] ring-2 ring-[#254EDB]/20 dark:border-[#6B8CFF]'
-                    : 'border-[#E4E7EC] dark:border-[#1F2937]'
-                }`}
+                className={`flex flex-col rounded-xl border bg-[var(--bg-surface)] p-2.5 transition-colors cursor-grab active:cursor-grabbing ${
+ overIdx === idx
+ ?'border-[#254EDB] ring-2 ring-[#254EDB]/20 dark:border-[#60A5FA]'
+ :'border-[var(--border-subtle)]'
+ }`}
               >
                 <PdfThumbnail
                   doc={pdf.doc!}
@@ -230,23 +230,23 @@ export function OrganizeTool({onBack}: ToolProps) {
                 />
 
                 <div className="mt-2 flex items-center justify-between text-xs font-mono tabular-nums">
-                  <span className="font-semibold text-[#111827] dark:text-[#F3F4F6]">
+                  <span className="font-semibold text-[var(--text-primary)]">
                     #{idx + 1}
                   </span>
-                  <span className="text-[#64748B] dark:text-[#6B7280]">
+                  <span className="text-[#64748B]">
                     orig p.{slot.sourcePage}
                     {slot.rotation ? ` · ${slot.rotation}°` : ''}
                   </span>
                 </div>
 
-                <div className="mt-2 flex items-center justify-between gap-1 border-t border-[#F1F5F9] pt-2 dark:border-[#1F2937]">
+                <div className="mt-2 flex items-center justify-between gap-1 border-t border-[var(--border-subtle)] pt-2">
                   <div className="flex items-center gap-0.5">
                     <button
                       type="button"
                       onClick={() => moveSlot(idx, idx - 1)}
                       disabled={idx === 0}
                       aria-label={`Move page ${idx + 1} left`}
-                      className="flex h-7 w-7 items-center justify-center rounded text-[#526071] hover:bg-[#F1F5F9] disabled:opacity-30 dark:text-[#9CA3AF] dark:hover:bg-[#1C2536] cursor-pointer"
+                      className="flex h-7 w-7 items-center justify-center rounded text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] disabled:opacity-30 cursor-pointer"
                     >
                       <ArrowLeft className="h-3.5 w-3.5" />
                     </button>
@@ -255,7 +255,7 @@ export function OrganizeTool({onBack}: ToolProps) {
                       onClick={() => moveSlot(idx, idx + 1)}
                       disabled={idx === slots.length - 1}
                       aria-label={`Move page ${idx + 1} right`}
-                      className="flex h-7 w-7 items-center justify-center rounded text-[#526071] hover:bg-[#F1F5F9] disabled:opacity-30 dark:text-[#9CA3AF] dark:hover:bg-[#1C2536] cursor-pointer"
+                      className="flex h-7 w-7 items-center justify-center rounded text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] disabled:opacity-30 cursor-pointer"
                     >
                       <ArrowRight className="h-3.5 w-3.5" />
                     </button>
@@ -266,7 +266,7 @@ export function OrganizeTool({onBack}: ToolProps) {
                       onClick={() => rotateSlot(slot.uid)}
                       aria-label={`Rotate page ${idx + 1} clockwise`}
                       title="Rotate 90°"
-                      className="flex h-7 w-7 items-center justify-center rounded text-[#526071] hover:bg-[#F1F5F9] hover:text-[#254EDB] dark:text-[#9CA3AF] dark:hover:bg-[#1C2536] cursor-pointer"
+                      className="flex h-7 w-7 items-center justify-center rounded text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[#254EDB] cursor-pointer"
                     >
                       <RotateCw className="h-3.5 w-3.5" />
                     </button>
@@ -275,7 +275,7 @@ export function OrganizeTool({onBack}: ToolProps) {
                       onClick={() => duplicateSlot(idx)}
                       aria-label={`Duplicate page ${idx + 1}`}
                       title="Duplicate"
-                      className="flex h-7 w-7 items-center justify-center rounded text-[#526071] hover:bg-[#F1F5F9] hover:text-[#254EDB] dark:text-[#9CA3AF] dark:hover:bg-[#1C2536] cursor-pointer"
+                      className="flex h-7 w-7 items-center justify-center rounded text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[#254EDB] cursor-pointer"
                     >
                       <Copy className="h-3.5 w-3.5" />
                     </button>
@@ -284,7 +284,7 @@ export function OrganizeTool({onBack}: ToolProps) {
                       onClick={() => deleteSlot(slot.uid)}
                       aria-label={`Delete page ${idx + 1}`}
                       title="Delete"
-                      className="flex h-7 w-7 items-center justify-center rounded text-[#526071] hover:bg-[#FEF2F2] hover:text-[#DC2626] dark:text-[#9CA3AF] dark:hover:bg-[#450A0A]/40 cursor-pointer"
+                      className="flex h-7 w-7 items-center justify-center rounded text-[var(--text-secondary)] hover:bg-[#FEF2F2] hover:text-[#DC2626] dark:hover:bg-[#450A0A] cursor-pointer"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>

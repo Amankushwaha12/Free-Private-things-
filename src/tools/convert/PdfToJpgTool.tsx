@@ -266,8 +266,8 @@ export function PdfToJpgTool({onBack}: ToolProps) {
         <div className="space-y-6">
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
             <div className="lg:col-span-8">
-              <div className="rounded-xl border border-[#E4E7EC] bg-[#FFFFFF] p-4 dark:border-[#1F2937] dark:bg-[#131A26]">
-                <p className="mb-3 text-sm font-semibold text-[#111827] dark:text-[#F3F4F6]">
+              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
+                <p className="mb-3 text-sm font-semibold text-[var(--text-primary)]">
                   Document preview ({pdf.meta.pageCount} pages)
                 </p>
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
@@ -277,17 +277,17 @@ export function PdfToJpgTool({onBack}: ToolProps) {
                   ).map((pageNum) => (
                     <div
                       key={pageNum}
-                      className="rounded-lg border border-[#E4E7EC] bg-[#F8F9FA] p-2 dark:border-[#253143] dark:bg-[#0B0F17]"
+                      className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-2"
                     >
                       <PdfThumbnail doc={pdf.doc!} pageNumber={pageNum} width={140} />
-                      <p className="mt-1.5 text-center font-mono text-xs tabular-nums text-[#526071] dark:text-[#9CA3AF]">
+                      <p className="mt-1.5 text-center font-mono text-xs tabular-nums text-[var(--text-secondary)]">
                         Page {pageNum}
                       </p>
                     </div>
                   ))}
                 </div>
                 {pdf.meta.pageCount > 24 && (
-                  <p className="mt-3 text-xs text-[#526071] dark:text-[#9CA3AF]">
+                  <p className="mt-3 text-xs text-[var(--text-secondary)]">
                     Showing first 24 thumbnails. All {pdf.meta.pageCount} pages will be processed unless restricted by page range.
                   </p>
                 )}
@@ -295,9 +295,9 @@ export function PdfToJpgTool({onBack}: ToolProps) {
             </div>
 
             <aside className="lg:col-span-4">
-              <div className="sticky top-20 space-y-4 rounded-xl border border-[#E4E7EC] bg-[#FFFFFF] p-5 dark:border-[#1F2937] dark:bg-[#131A26]">
+              <div className="sticky top-20 space-y-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
                 <div>
-                  <label className="block text-xs font-semibold text-[#111827] dark:text-[#F3F4F6]">
+                  <label className="block text-xs font-semibold text-[var(--text-primary)]">
                     Export mode
                   </label>
                   <div className="mt-2 grid grid-cols-1 gap-2">
@@ -305,15 +305,15 @@ export function PdfToJpgTool({onBack}: ToolProps) {
                       type="button"
                       onClick={() => setMode('pages')}
                       className={`rounded-lg border p-2.5 text-left cursor-pointer ${
-                        mode === 'pages'
-                          ? 'border-[#254EDB] bg-[#254EDB]/[0.06] dark:border-[#6B8CFF] dark:bg-[#4F75FF]/10'
-                          : 'border-[#E4E7EC] dark:border-[#253143]'
-                      }`}
+ mode ==='pages'
+ ?'border-[#254EDB] bg-[#EFF6FF] dark:border-[#60A5FA] dark:bg-[#172554]'
+ :'border-[var(--border-subtle)]'
+ }`}
                     >
-                      <p className="text-xs font-semibold text-[#111827] dark:text-[#F3F4F6]">
+                      <p className="text-xs font-semibold text-[var(--text-primary)]">
                         Render pages as images
                       </p>
-                      <p className="mt-0.5 text-xs text-[#526071] dark:text-[#9CA3AF]">
+                      <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
                         Convert each page to JPG or PNG
                       </p>
                     </button>
@@ -321,15 +321,15 @@ export function PdfToJpgTool({onBack}: ToolProps) {
                       type="button"
                       onClick={() => setMode('embedded')}
                       className={`rounded-lg border p-2.5 text-left cursor-pointer ${
-                        mode === 'embedded'
-                          ? 'border-[#254EDB] bg-[#254EDB]/[0.06] dark:border-[#6B8CFF] dark:bg-[#4F75FF]/10'
-                          : 'border-[#E4E7EC] dark:border-[#253143]'
-                      }`}
+ mode ==='embedded'
+ ?'border-[#254EDB] bg-[#EFF6FF] dark:border-[#60A5FA] dark:bg-[#172554]'
+ :'border-[var(--border-subtle)]'
+ }`}
                     >
-                      <p className="text-xs font-semibold text-[#111827] dark:text-[#F3F4F6]">
+                      <p className="text-xs font-semibold text-[var(--text-primary)]">
                         Extract embedded images
                       </p>
-                      <p className="mt-0.5 text-xs text-[#526071] dark:text-[#9CA3AF]">
+                      <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
                         Pull original raster photos inside the PDF
                       </p>
                     </button>
@@ -337,7 +337,7 @@ export function PdfToJpgTool({onBack}: ToolProps) {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#111827] dark:text-[#F3F4F6]">
+                  <label className="block text-xs font-semibold text-[var(--text-primary)]">
                     Image format
                   </label>
                   <div className="mt-2 grid grid-cols-2 gap-2">
@@ -347,10 +347,10 @@ export function PdfToJpgTool({onBack}: ToolProps) {
                         type="button"
                         onClick={() => setFormat(fmt)}
                         className={`h-9 rounded-lg border text-xs font-semibold uppercase cursor-pointer ${
-                          format === fmt
-                            ? 'border-[#254EDB] bg-[#254EDB] text-white dark:border-[#4F75FF] dark:bg-[#4F75FF]'
-                            : 'border-[#E4E7EC] text-[#526071] dark:border-[#253143] dark:text-[#9CA3AF]'
-                        }`}
+ format === fmt
+ ?'border-[#254EDB] bg-[#254EDB] text-white dark:border-[#4F75FF] dark:bg-[#4F75FF]'
+ :'border-[var(--border-subtle)] text-[var(--text-secondary)]'
+ }`}
                       >
                         {fmt === 'jpeg' ? 'JPG' : 'PNG'}
                       </button>
@@ -360,7 +360,7 @@ export function PdfToJpgTool({onBack}: ToolProps) {
 
                 {mode === 'pages' && (
                   <div>
-                    <label className="block text-xs font-semibold text-[#111827] dark:text-[#F3F4F6]">
+                    <label className="block text-xs font-semibold text-[var(--text-primary)]">
                       Resolution (DPI)
                     </label>
                     <div className="mt-2 grid grid-cols-3 gap-2">
@@ -370,10 +370,10 @@ export function PdfToJpgTool({onBack}: ToolProps) {
                           type="button"
                           onClick={() => setDpi(d)}
                           className={`h-9 rounded-lg border font-mono text-xs font-semibold cursor-pointer ${
-                            dpi === d
-                              ? 'border-[#254EDB] bg-[#254EDB]/[0.08] text-[#254EDB] dark:border-[#6B8CFF] dark:text-[#6B8CFF]'
-                              : 'border-[#E4E7EC] text-[#526071] dark:border-[#253143] dark:text-[#9CA3AF]'
-                          }`}
+ dpi === d
+ ?'border-[#254EDB] bg-[#254EDB]/[0.08] text-[#254EDB] dark:border-[#60A5FA] dark:text-[#6B8CFF]'
+ :'border-[var(--border-subtle)] text-[var(--text-secondary)]'
+ }`}
                         >
                           {d} DPI
                         </button>
@@ -385,10 +385,10 @@ export function PdfToJpgTool({onBack}: ToolProps) {
                 {format === 'jpeg' && (
                   <div>
                     <div className="flex justify-between text-xs">
-                      <label htmlFor="jpg-quality" className="font-semibold text-[#111827] dark:text-[#F3F4F6]">
+                      <label htmlFor="jpg-quality" className="font-semibold text-[var(--text-primary)]">
                         JPG quality
                       </label>
-                      <span className="font-mono font-semibold tabular-nums text-[#111827] dark:text-[#F3F4F6]">
+                      <span className="font-mono font-semibold tabular-nums text-[var(--text-primary)]">
                         {quality}%
                       </span>
                     </div>
@@ -407,7 +407,7 @@ export function PdfToJpgTool({onBack}: ToolProps) {
                 <div>
                   <label
                     htmlFor="pdf2jpg-range"
-                    className="block text-xs font-semibold text-[#111827] dark:text-[#F3F4F6]"
+                    className="block text-xs font-semibold text-[var(--text-primary)]"
                   >
                     Page range (optional)
                   </label>
@@ -417,7 +417,7 @@ export function PdfToJpgTool({onBack}: ToolProps) {
                     value={pageRange}
                     onChange={(e) => setPageRange(e.target.value)}
                     placeholder={`All (1-${pdf.meta.pageCount})`}
-                    className="mt-1.5 h-9 w-full rounded-lg border border-[#CBD5E1] bg-[#F8F9FA] px-3 font-mono text-xs text-[#111827] dark:border-[#253143] dark:bg-[#0B0F17] dark:text-[#F3F4F6]"
+                    className="mt-1.5 h-9 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3 font-mono text-xs text-[var(--text-primary)]"
                   />
                 </div>
 

@@ -296,7 +296,7 @@ export function ScanToPdfTool({onBack}: ToolProps) {
       ) : (
         <div className="space-y-6">
           {/* Capture toolbar */}
-          <div className="flex flex-wrap items-center gap-3 rounded-xl border border-[#E4E7EC] bg-[#FFFFFF] p-4 dark:border-[#1F2937] dark:bg-[#131A26]">
+          <div className="flex flex-wrap items-center gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
             {!cameraActive ? (
               <button
                 type="button"
@@ -319,7 +319,7 @@ export function ScanToPdfTool({onBack}: ToolProps) {
                 <button
                   type="button"
                   onClick={stopCamera}
-                  className="inline-flex h-10 items-center gap-2 rounded-lg border border-[#E4E7EC] px-3.5 text-xs font-medium text-[#526071] hover:text-[#111827] dark:border-[#253143] dark:text-[#9CA3AF] cursor-pointer"
+                  className="inline-flex h-10 items-center gap-2 rounded-lg border border-[var(--border-subtle)] px-3.5 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
                 >
                   <VideoOff className="h-4 w-4" aria-hidden="true" />
                   <span>Stop camera</span>
@@ -330,7 +330,7 @@ export function ScanToPdfTool({onBack}: ToolProps) {
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="inline-flex h-10 items-center gap-2 rounded-lg border border-[#E4E7EC] bg-[#F8F9FA] px-4 text-xs font-semibold text-[#111827] hover:bg-[#ECEFF3] dark:border-[#253143] dark:bg-[#0B0F17] dark:text-[#F3F4F6] cursor-pointer"
+              className="inline-flex h-10 items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-4 text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-hover)] cursor-pointer"
             >
               <Upload className="h-4 w-4" aria-hidden="true" />
               <span>Upload / Mobile Camera</span>
@@ -348,7 +348,7 @@ export function ScanToPdfTool({onBack}: ToolProps) {
 
           {/* Live camera viewfinder */}
           {cameraActive && (
-            <div className="overflow-hidden rounded-xl border border-[#E4E7EC] bg-black dark:border-[#1F2937]">
+            <div className="overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-black">
               <video
                 ref={videoRef}
                 autoPlay
@@ -363,9 +363,9 @@ export function ScanToPdfTool({onBack}: ToolProps) {
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
               {/* Active scan editor */}
               <div className="lg:col-span-8">
-                <div className="rounded-xl border border-[#E4E7EC] bg-[#FFFFFF] p-4 dark:border-[#1F2937] dark:bg-[#131A26]">
+                <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
                   <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                    <p className="text-xs font-semibold text-[#111827] dark:text-[#F3F4F6]">
+                    <p className="text-xs font-semibold text-[var(--text-primary)]">
                       {cropping
                         ? 'Drag across the image to set crop area'
                         : `Editing scan ${pages.findIndex((p) => p.id === selectedPage.id) + 1} of ${pages.length}`}
@@ -375,10 +375,10 @@ export function ScanToPdfTool({onBack}: ToolProps) {
                         type="button"
                         onClick={() => setCropping((v) => !v)}
                         className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium cursor-pointer ${
-                          cropping
-                            ? 'border-[#254EDB] bg-[#254EDB] text-white'
-                            : 'border-[#E4E7EC] text-[#526071] dark:border-[#253143] dark:text-[#9CA3AF]'
-                        }`}
+ cropping
+ ?'border-[#254EDB] bg-[#254EDB] text-white'
+ :'border-[var(--border-subtle)] text-[var(--text-secondary)]'
+ }`}
                       >
                         <Crop className="h-3.5 w-3.5" />
                         <span>{cropping ? 'Drawing crop...' : 'Crop page'}</span>
@@ -387,7 +387,7 @@ export function ScanToPdfTool({onBack}: ToolProps) {
                         <button
                           type="button"
                           onClick={() => updateSelectedPage({crop: FULL_CROP})}
-                          className="h-8 rounded-lg border border-[#E4E7EC] px-2.5 text-xs text-[#526071] dark:border-[#253143] dark:text-[#9CA3AF] cursor-pointer"
+                          className="h-8 rounded-lg border border-[var(--border-subtle)] px-2.5 text-xs text-[var(--text-secondary)] cursor-pointer"
                         >
                           Reset crop
                         </button>
@@ -400,9 +400,9 @@ export function ScanToPdfTool({onBack}: ToolProps) {
                     onPointerDown={onCropPointerDown}
                     onPointerMove={onCropPointerMove}
                     onPointerUp={onCropPointerUp}
-                    className={`relative mx-auto inline-block max-w-full overflow-hidden rounded-lg border border-[#E4E7EC] bg-[#F8F9FA] dark:border-[#253143] dark:bg-[#0B0F17] ${
-                      cropping ? 'cursor-crosshair touch-none' : ''
-                    }`}
+                    className={`relative mx-auto inline-block max-w-full overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] ${
+ cropping ?'cursor-crosshair touch-none':''
+ }`}
                   >
                     <img
                       src={cropping ? selectedPage.rawDataUrl : selectedPage.previewDataUrl}
@@ -425,7 +425,7 @@ export function ScanToPdfTool({onBack}: ToolProps) {
 
                   {/* Filter buttons */}
                   <div className="mt-4 flex flex-wrap items-center gap-2">
-                    <span className="text-xs font-medium text-[#526071] dark:text-[#9CA3AF]">
+                    <span className="text-xs font-medium text-[var(--text-secondary)]">
                       Filter:
                     </span>
                     {(
@@ -440,10 +440,10 @@ export function ScanToPdfTool({onBack}: ToolProps) {
                         type="button"
                         onClick={() => updateSelectedPage({filter: f.id})}
                         className={`h-8 rounded-lg border px-3 text-xs font-medium cursor-pointer ${
-                          selectedPage.filter === f.id
-                            ? 'border-[#254EDB] bg-[#254EDB] text-white dark:border-[#4F75FF] dark:bg-[#4F75FF]'
-                            : 'border-[#E4E7EC] text-[#526071] dark:border-[#253143] dark:text-[#9CA3AF]'
-                        }`}
+ selectedPage.filter === f.id
+ ?'border-[#254EDB] bg-[#254EDB] text-white dark:border-[#4F75FF] dark:bg-[#4F75FF]'
+ :'border-[var(--border-subtle)] text-[var(--text-secondary)]'
+ }`}
                       >
                         {f.label}
                       </button>
@@ -454,8 +454,8 @@ export function ScanToPdfTool({onBack}: ToolProps) {
 
               {/* Scanned page queue & export */}
               <aside className="lg:col-span-4">
-                <div className="sticky top-20 rounded-xl border border-[#E4E7EC] bg-[#FFFFFF] p-5 dark:border-[#1F2937] dark:bg-[#131A26]">
-                  <h2 className="text-sm font-semibold text-[#111827] dark:text-[#F3F4F6]">
+                <div className="sticky top-20 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
+                  <h2 className="text-sm font-semibold text-[var(--text-primary)]">
                     Captured pages ({pages.length})
                   </h2>
                   <div className="mt-3 grid grid-cols-3 gap-2">
@@ -463,10 +463,10 @@ export function ScanToPdfTool({onBack}: ToolProps) {
                       <div
                         key={p.id}
                         className={`group relative rounded-lg border-2 p-1 ${
-                          p.id === selectedPage.id
-                            ? 'border-[#254EDB] dark:border-[#6B8CFF]'
-                            : 'border-[#E4E7EC] dark:border-[#253143]'
-                        }`}
+ p.id === selectedPage.id
+ ?'border-[#254EDB] dark:border-[#60A5FA]'
+ :'border-[var(--border-subtle)]'
+ }`}
                       >
                         <button
                           type="button"
@@ -478,7 +478,7 @@ export function ScanToPdfTool({onBack}: ToolProps) {
                             alt={`Scan ${idx + 1}`}
                             className="aspect-[3/4] w-full rounded object-cover"
                           />
-                          <span className="mt-1 block text-center font-mono text-[11px] text-[#526071] dark:text-[#9CA3AF]">
+                          <span className="mt-1 block text-center font-mono text-[11px] text-[var(--text-secondary)]">
                             p.{idx + 1}
                           </span>
                         </button>

@@ -117,13 +117,13 @@ export function MetadataTool({onBack}: ToolProps) {
         />
       ) : (
         <div className="space-y-6">
-          <div className="mx-auto max-w-2xl rounded-xl border border-[#E4E7EC] bg-[#FFFFFF] p-6 dark:border-[#1F2937] dark:bg-[#131A26]">
-            <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-[#E4E7EC] pb-4 dark:border-[#1F2937]">
+          <div className="mx-auto max-w-2xl rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-4">
               <div>
-                <h2 className="text-sm font-semibold text-[#111827] dark:text-[#F3F4F6]">
+                <h2 className="text-sm font-semibold text-[var(--text-primary)]">
                   Document properties
                 </h2>
-                <p className="text-xs text-[#526071] dark:text-[#9CA3AF]">
+                <p className="text-xs text-[var(--text-secondary)]">
                   Edit fields below or strip every identifying tag for privacy.
                 </p>
               </div>
@@ -131,7 +131,7 @@ export function MetadataTool({onBack}: ToolProps) {
                 type="button"
                 disabled={pdf.progress.active}
                 onClick={() => saveMetadata(true)}
-                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#FECACA] bg-[#FEF2F2] px-3.5 text-xs font-semibold text-[#DC2626] hover:bg-[#FEE2E2] dark:border-[#7F1D1D] dark:bg-[#450A0A]/40 dark:text-[#FCA5A5] cursor-pointer"
+                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#FECACA] bg-[#FEF2F2] px-3.5 text-xs font-semibold text-[#DC2626] hover:bg-[#FEE2E2] dark:border-[#7F1D1D] dark:bg-[#450A0A] dark:text-[#FCA5A5] cursor-pointer"
               >
                 <Eraser className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Strip all metadata</span>
@@ -140,7 +140,7 @@ export function MetadataTool({onBack}: ToolProps) {
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="sm:col-span-2">
-                <label htmlFor="meta-title" className="block text-xs font-semibold text-[#111827] dark:text-[#F3F4F6]">
+                <label htmlFor="meta-title" className="block text-xs font-semibold text-[var(--text-primary)]">
                   Title
                 </label>
                 <input
@@ -148,12 +148,12 @@ export function MetadataTool({onBack}: ToolProps) {
                   type="text"
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  className="mt-1.5 h-10 w-full rounded-lg border border-[#CBD5E1] bg-[#F8F9FA] px-3 text-sm text-[#111827] dark:border-[#253143] dark:bg-[#0B0F17] dark:text-[#F3F4F6]"
+                  className="mt-1.5 h-10 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3 text-sm text-[var(--text-primary)]"
                 />
               </div>
 
               <div>
-                <label htmlFor="meta-author" className="block text-xs font-semibold text-[#111827] dark:text-[#F3F4F6]">
+                <label htmlFor="meta-author" className="block text-xs font-semibold text-[var(--text-primary)]">
                   Author
                 </label>
                 <input
@@ -161,12 +161,12 @@ export function MetadataTool({onBack}: ToolProps) {
                   type="text"
                   value={author}
                   onChange={(e) => setAuthor(e.target.value)}
-                  className="mt-1.5 h-10 w-full rounded-lg border border-[#CBD5E1] bg-[#F8F9FA] px-3 text-sm text-[#111827] dark:border-[#253143] dark:bg-[#0B0F17] dark:text-[#F3F4F6]"
+                  className="mt-1.5 h-10 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3 text-sm text-[var(--text-primary)]"
                 />
               </div>
 
               <div>
-                <label htmlFor="meta-subject" className="block text-xs font-semibold text-[#111827] dark:text-[#F3F4F6]">
+                <label htmlFor="meta-subject" className="block text-xs font-semibold text-[var(--text-primary)]">
                   Subject
                 </label>
                 <input
@@ -174,12 +174,12 @@ export function MetadataTool({onBack}: ToolProps) {
                   type="text"
                   value={subject}
                   onChange={(e) => setSubject(e.target.value)}
-                  className="mt-1.5 h-10 w-full rounded-lg border border-[#CBD5E1] bg-[#F8F9FA] px-3 text-sm text-[#111827] dark:border-[#253143] dark:bg-[#0B0F17] dark:text-[#F3F4F6]"
+                  className="mt-1.5 h-10 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3 text-sm text-[var(--text-primary)]"
                 />
               </div>
 
               <div className="sm:col-span-2">
-                <label htmlFor="meta-keywords" className="block text-xs font-semibold text-[#111827] dark:text-[#F3F4F6]">
+                <label htmlFor="meta-keywords" className="block text-xs font-semibold text-[var(--text-primary)]">
                   Keywords (comma-separated)
                 </label>
                 <input
@@ -188,12 +188,12 @@ export function MetadataTool({onBack}: ToolProps) {
                   value={keywords}
                   onChange={(e) => setKeywords(e.target.value)}
                   placeholder="report, quarterly, finance"
-                  className="mt-1.5 h-10 w-full rounded-lg border border-[#CBD5E1] bg-[#F8F9FA] px-3 text-sm text-[#111827] dark:border-[#253143] dark:bg-[#0B0F17] dark:text-[#F3F4F6]"
+                  className="mt-1.5 h-10 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3 text-sm text-[var(--text-primary)]"
                 />
               </div>
 
               <div>
-                <label htmlFor="meta-creator" className="block text-xs font-semibold text-[#111827] dark:text-[#F3F4F6]">
+                <label htmlFor="meta-creator" className="block text-xs font-semibold text-[var(--text-primary)]">
                   Creator application
                 </label>
                 <input
@@ -201,12 +201,12 @@ export function MetadataTool({onBack}: ToolProps) {
                   type="text"
                   value={creator}
                   onChange={(e) => setCreator(e.target.value)}
-                  className="mt-1.5 h-10 w-full rounded-lg border border-[#CBD5E1] bg-[#F8F9FA] px-3 text-sm text-[#111827] dark:border-[#253143] dark:bg-[#0B0F17] dark:text-[#F3F4F6]"
+                  className="mt-1.5 h-10 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3 text-sm text-[var(--text-primary)]"
                 />
               </div>
 
               <div>
-                <label htmlFor="meta-producer" className="block text-xs font-semibold text-[#111827] dark:text-[#F3F4F6]">
+                <label htmlFor="meta-producer" className="block text-xs font-semibold text-[var(--text-primary)]">
                   PDF producer
                 </label>
                 <input
@@ -214,7 +214,7 @@ export function MetadataTool({onBack}: ToolProps) {
                   type="text"
                   value={producer}
                   onChange={(e) => setProducer(e.target.value)}
-                  className="mt-1.5 h-10 w-full rounded-lg border border-[#CBD5E1] bg-[#F8F9FA] px-3 text-sm text-[#111827] dark:border-[#253143] dark:bg-[#0B0F17] dark:text-[#F3F4F6]"
+                  className="mt-1.5 h-10 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3 text-sm text-[var(--text-primary)]"
                 />
               </div>
             </div>

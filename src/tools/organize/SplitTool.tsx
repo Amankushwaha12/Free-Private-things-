@@ -183,9 +183,9 @@ export function SplitTool({onBack}: ToolProps) {
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
             {/* Preview grid */}
             <div className="lg:col-span-8">
-              <div className="rounded-xl border border-[#E4E7EC] bg-[#FFFFFF] p-4 dark:border-[#1F2937] dark:bg-[#131A26]">
+              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
                 <div className="mb-3 flex items-center justify-between">
-                  <h2 className="text-sm font-semibold text-[#111827] dark:text-[#F3F4F6]">
+                  <h2 className="text-sm font-semibold text-[var(--text-primary)]">
                     Page overview ({pdf.meta.pageCount} pages)
                   </h2>
                 </div>
@@ -194,10 +194,10 @@ export function SplitTool({onBack}: ToolProps) {
                     (pageNum) => (
                       <div
                         key={pageNum}
-                        className="rounded-lg border border-[#E4E7EC] bg-[#F8F9FA] p-2 dark:border-[#253143] dark:bg-[#0B0F17]"
+                        className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-2"
                       >
                         <PdfThumbnail doc={pdf.doc!} pageNumber={pageNum} width={140} />
-                        <p className="mt-1.5 text-center font-mono text-xs tabular-nums text-[#526071] dark:text-[#9CA3AF]">
+                        <p className="mt-1.5 text-center font-mono text-xs tabular-nums text-[var(--text-secondary)]">
                           Page {pageNum}
                         </p>
                       </div>
@@ -209,8 +209,8 @@ export function SplitTool({onBack}: ToolProps) {
 
             {/* Split options */}
             <aside className="lg:col-span-4">
-              <div className="sticky top-20 rounded-xl border border-[#E4E7EC] bg-[#FFFFFF] p-5 dark:border-[#1F2937] dark:bg-[#131A26]">
-                <h2 className="text-sm font-semibold text-[#111827] dark:text-[#F3F4F6]">
+              <div className="sticky top-20 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
+                <h2 className="text-sm font-semibold text-[var(--text-primary)]">
                   Split mode
                 </h2>
 
@@ -239,15 +239,15 @@ export function SplitTool({onBack}: ToolProps) {
                       type="button"
                       onClick={() => setMode(opt.id)}
                       className={`rounded-lg border px-3.5 py-2.5 text-left transition-colors cursor-pointer ${
-                        mode === opt.id
-                          ? 'border-[#254EDB] bg-[#254EDB]/[0.06] dark:border-[#6B8CFF] dark:bg-[#4F75FF]/10'
-                          : 'border-[#E4E7EC] hover:border-[#CBD5E1] dark:border-[#253143] dark:hover:border-[#374151]'
-                      }`}
+ mode === opt.id
+ ?'border-[#254EDB] bg-[#EFF6FF] dark:border-[#60A5FA] dark:bg-[#172554]'
+ :'border-[var(--border-subtle)] hover:border-[var(--border-strong)]'
+ }`}
                     >
-                      <p className="text-xs font-semibold text-[#111827] dark:text-[#F3F4F6]">
+                      <p className="text-xs font-semibold text-[var(--text-primary)]">
                         {opt.title}
                       </p>
-                      <p className="mt-0.5 text-xs text-[#526071] dark:text-[#9CA3AF]">
+                      <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
                         {opt.desc}
                       </p>
                     </button>
@@ -255,9 +255,9 @@ export function SplitTool({onBack}: ToolProps) {
                 </div>
 
                 {mode === 'ranges' && (
-                  <div className="mt-4 space-y-2.5 border-t border-[#E4E7EC] pt-4 dark:border-[#1F2937]">
+                  <div className="mt-4 space-y-2.5 border-t border-[var(--border-subtle)] pt-4">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-medium text-[#111827] dark:text-[#F3F4F6]">
+                      <span className="text-xs font-medium text-[var(--text-primary)]">
                         Output ranges
                       </span>
                       <button
@@ -271,7 +271,7 @@ export function SplitTool({onBack}: ToolProps) {
                     </div>
                     {ranges.map((r, idx) => (
                       <div key={r.id} className="flex items-center gap-2">
-                        <span className="w-12 font-mono text-xs text-[#526071] dark:text-[#9CA3AF]">
+                        <span className="w-12 font-mono text-xs text-[var(--text-secondary)]">
                           Part {idx + 1}
                         </span>
                         <input
@@ -288,7 +288,7 @@ export function SplitTool({onBack}: ToolProps) {
                           }
                           placeholder={`e.g. 1-${Math.min(3, pdf.meta!.pageCount)}`}
                           aria-label={`Range for part ${idx + 1}`}
-                          className="h-9 flex-1 rounded-lg border border-[#CBD5E1] bg-[#F8F9FA] px-2.5 font-mono text-xs text-[#111827] dark:border-[#253143] dark:bg-[#0B0F17] dark:text-[#F3F4F6]"
+                          className="h-9 flex-1 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-2.5 font-mono text-xs text-[var(--text-primary)]"
                         />
                         {ranges.length > 1 && (
                           <button
@@ -297,7 +297,7 @@ export function SplitTool({onBack}: ToolProps) {
                               setRanges((prev) => prev.filter((item) => item.id !== r.id))
                             }
                             aria-label={`Remove part ${idx + 1}`}
-                            className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#E4E7EC] text-[#526071] hover:text-[#DC2626] dark:border-[#253143] dark:text-[#9CA3AF] cursor-pointer"
+                            className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[#DC2626] cursor-pointer"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                           </button>
@@ -308,10 +308,10 @@ export function SplitTool({onBack}: ToolProps) {
                 )}
 
                 {mode === 'everyN' && (
-                  <div className="mt-4 border-t border-[#E4E7EC] pt-4 dark:border-[#1F2937]">
+                  <div className="mt-4 border-t border-[var(--border-subtle)] pt-4">
                     <label
                       htmlFor="every-n-input"
-                      className="block text-xs font-medium text-[#111827] dark:text-[#F3F4F6]"
+                      className="block text-xs font-medium text-[var(--text-primary)]"
                     >
                       Pages per file
                     </label>
@@ -322,9 +322,9 @@ export function SplitTool({onBack}: ToolProps) {
                       max={pdf.meta.pageCount}
                       value={everyN}
                       onChange={(e) => setEveryN(Math.max(1, Number(e.target.value) || 1))}
-                      className="mt-1.5 h-9 w-full rounded-lg border border-[#CBD5E1] bg-[#F8F9FA] px-3 font-mono text-sm text-[#111827] dark:border-[#253143] dark:bg-[#0B0F17] dark:text-[#F3F4F6]"
+                      className="mt-1.5 h-9 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3 font-mono text-sm text-[var(--text-primary)]"
                     />
-                    <p className="mt-1.5 font-mono text-xs text-[#526071] dark:text-[#9CA3AF]">
+                    <p className="mt-1.5 font-mono text-xs text-[var(--text-secondary)]">
                       Produces {Math.ceil(pdf.meta.pageCount / Math.max(1, everyN))} PDF files
                     </p>
                   </div>

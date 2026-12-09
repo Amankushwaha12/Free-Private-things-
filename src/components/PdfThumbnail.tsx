@@ -112,7 +112,7 @@ export function PdfThumbnail({
   return (
     <div
       ref={containerRef}
-      className={`relative flex items-center justify-center overflow-hidden rounded bg-[#F1F5F9] dark:bg-[#0B0F17] ${className}`}
+      className={`relative flex items-center justify-center overflow-hidden rounded bg-[var(--bg-stage)] ${className}`}
       style={{minHeight: Math.round(width * 1.25)}}
     >
       <canvas

@@ -278,7 +278,7 @@ export function FormsTool({onBack}: ToolProps) {
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
             {/* Page preview with add-field placement */}
             <div className="lg:col-span-7">
-              <div className="rounded-xl border border-[#E4E7EC] bg-[#FFFFFF] p-4 dark:border-[#1F2937] dark:bg-[#131A26]">
+              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <button
@@ -287,10 +287,10 @@ export function FormsTool({onBack}: ToolProps) {
                         setPlaceMode((m) => (m === 'text' ? null : 'text'))
                       }
                       className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium cursor-pointer ${
-                        placeMode === 'text'
-                          ? 'border-[#254EDB] bg-[#254EDB] text-white'
-                          : 'border-[#E4E7EC] text-[#526071] dark:border-[#253143] dark:text-[#9CA3AF]'
-                      }`}
+ placeMode ==='text'
+ ?'border-[#254EDB] bg-[#254EDB] text-white'
+ :'border-[var(--border-subtle)] text-[var(--text-secondary)]'
+ }`}
                     >
                       <FormInput className="h-3.5 w-3.5" />
                       <span>Add text field</span>
@@ -301,10 +301,10 @@ export function FormsTool({onBack}: ToolProps) {
                         setPlaceMode((m) => (m === 'checkbox' ? null : 'checkbox'))
                       }
                       className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium cursor-pointer ${
-                        placeMode === 'checkbox'
-                          ? 'border-[#254EDB] bg-[#254EDB] text-white'
-                          : 'border-[#E4E7EC] text-[#526071] dark:border-[#253143] dark:text-[#9CA3AF]'
-                      }`}
+ placeMode ==='checkbox'
+ ?'border-[#254EDB] bg-[#254EDB] text-white'
+ :'border-[var(--border-subtle)] text-[var(--text-secondary)]'
+ }`}
                     >
                       <CheckSquare className="h-3.5 w-3.5" />
                       <span>Add checkbox</span>
@@ -317,7 +317,7 @@ export function FormsTool({onBack}: ToolProps) {
                       disabled={pageNum <= 1}
                       onClick={() => setPageNum((p) => Math.max(1, p - 1))}
                       aria-label="Previous page"
-                      className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E4E7EC] disabled:opacity-30 dark:border-[#253143] cursor-pointer"
+                      className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-subtle)] disabled:opacity-30 cursor-pointer"
                     >
                       <ChevronLeft className="h-4 w-4" />
                     </button>
@@ -331,7 +331,7 @@ export function FormsTool({onBack}: ToolProps) {
                         setPageNum((p) => Math.min(pdf.meta!.pageCount, p + 1))
                       }
                       aria-label="Next page"
-                      className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E4E7EC] disabled:opacity-30 dark:border-[#253143] cursor-pointer"
+                      className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-subtle)] disabled:opacity-30 cursor-pointer"
                     >
                       <ChevronRight className="h-4 w-4" />
                     </button>
@@ -344,13 +344,13 @@ export function FormsTool({onBack}: ToolProps) {
                   </p>
                 )}
 
-                <div className="flex justify-center overflow-auto rounded-lg bg-[#E2E8F0]/60 p-3 dark:bg-[#0B0F17]">
+                <div className="flex justify-center overflow-auto rounded-lg bg-[var(--bg-stage)] p-3">
                   <div
                     ref={stageRef}
                     onPointerDown={onStageClick}
                     className={`relative inline-block shadow-sm ${
-                      placeMode ? 'cursor-crosshair' : ''
-                    }`}
+ placeMode ?'cursor-crosshair':''
+ }`}
                   >
                     <canvas ref={canvasRef} className="block max-w-full" />
                     {pageAddedFields.map((nf) => (
@@ -378,13 +378,13 @@ export function FormsTool({onBack}: ToolProps) {
 
             {/* Form fields panel */}
             <aside className="lg:col-span-5">
-              <div className="space-y-4 rounded-xl border border-[#E4E7EC] bg-[#FFFFFF] p-5 dark:border-[#1F2937] dark:bg-[#131A26]">
+              <div className="space-y-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
                 <div>
-                  <h2 className="text-sm font-semibold text-[#111827] dark:text-[#F3F4F6]">
+                  <h2 className="text-sm font-semibold text-[var(--text-primary)]">
                     Detected AcroForm fields ({fields.length})
                   </h2>
                   {fields.length === 0 ? (
-                    <p className="mt-1.5 text-xs text-[#526071] dark:text-[#9CA3AF]">
+                    <p className="mt-1.5 text-xs text-[var(--text-secondary)]">
                       No existing AcroForm fields were detected in this PDF. You can add new text fields or checkboxes on the page preview.
                     </p>
                   ) : (
@@ -392,9 +392,9 @@ export function FormsTool({onBack}: ToolProps) {
                       {fields.map((f, idx) => (
                         <div
                           key={`${f.name}-${idx}`}
-                          className="rounded-lg border border-[#E4E7EC] bg-[#F8F9FA] p-3 dark:border-[#253143] dark:bg-[#0B0F17]"
+                          className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-3"
                         >
-                          <label className="block font-mono text-xs font-medium text-[#111827] dark:text-[#F3F4F6]">
+                          <label className="block font-mono text-xs font-medium text-[var(--text-primary)]">
                             {f.name}
                           </label>
                           {f.kind === 'text' && (
@@ -408,11 +408,11 @@ export function FormsTool({onBack}: ToolProps) {
                                   ),
                                 )
                               }
-                              className="mt-1.5 h-9 w-full rounded-md border border-[#CBD5E1] bg-[#FFFFFF] px-2.5 text-xs text-[#111827] dark:border-[#253143] dark:bg-[#131A26] dark:text-[#F3F4F6]"
+                              className="mt-1.5 h-9 w-full rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 text-xs text-[var(--text-primary)]"
                             />
                           )}
                           {f.kind === 'checkbox' && (
-                            <label className="mt-1.5 flex items-center gap-2 text-xs text-[#526071] dark:text-[#9CA3AF] cursor-pointer">
+                            <label className="mt-1.5 flex items-center gap-2 text-xs text-[var(--text-secondary)] cursor-pointer">
                               <input
                                 type="checkbox"
                                 checked={Boolean(f.value)}
@@ -440,7 +440,7 @@ export function FormsTool({onBack}: ToolProps) {
                                   ),
                                 )
                               }
-                              className="mt-1.5 h-9 w-full rounded-md border border-[#CBD5E1] bg-[#FFFFFF] px-2 text-xs text-[#111827] dark:border-[#253143] dark:bg-[#131A26] dark:text-[#F3F4F6]"
+                              className="mt-1.5 h-9 w-full rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2 text-xs text-[var(--text-primary)]"
                             >
                               <option value="">— Select —</option>
                               {(f.options ?? []).map((opt) => (
@@ -457,15 +457,15 @@ export function FormsTool({onBack}: ToolProps) {
                 </div>
 
                 {addedFields.length > 0 && (
-                  <div className="border-t border-[#E4E7EC] pt-4 dark:border-[#1F2937]">
-                    <h3 className="text-xs font-semibold text-[#111827] dark:text-[#F3F4F6]">
+                  <div className="border-t border-[var(--border-subtle)] pt-4">
+                    <h3 className="text-xs font-semibold text-[var(--text-primary)]">
                       Added fields ({addedFields.length})
                     </h3>
                     <div className="mt-2 max-h-48 space-y-2 overflow-y-auto">
                       {addedFields.map((nf) => (
                         <div
                           key={nf.id}
-                          className="flex flex-col gap-1.5 rounded-lg border border-[#E4E7EC] p-2.5 text-xs dark:border-[#253143]"
+                          className="flex flex-col gap-1.5 rounded-lg border border-[var(--border-subtle)] p-2.5 text-xs"
                         >
                           <div className="flex items-center justify-between gap-2">
                             <input
@@ -480,7 +480,7 @@ export function FormsTool({onBack}: ToolProps) {
                                   ),
                                 )
                               }
-                              className="h-7 flex-1 rounded border border-[#CBD5E1] bg-[#F8F9FA] px-2 font-mono text-xs dark:border-[#253143] dark:bg-[#0B0F17]"
+                              className="h-7 flex-1 rounded border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-2 font-mono text-xs"
                             />
                             <span className="font-mono text-[11px] text-[#64748B]">
                               p.{nf.page}
@@ -493,7 +493,7 @@ export function FormsTool({onBack}: ToolProps) {
                                 )
                               }
                               aria-label="Delete added field"
-                              className="text-[#526071] hover:text-[#DC2626] cursor-pointer"
+                              className="text-[var(--text-secondary)] hover:text-[#DC2626] cursor-pointer"
                             >
                               <Trash2 className="h-3.5 w-3.5" />
                             </button>
@@ -512,7 +512,7 @@ export function FormsTool({onBack}: ToolProps) {
                                   ),
                                 )
                               }
-                              className="h-7 rounded border border-[#CBD5E1] bg-[#FFFFFF] px-2 text-xs dark:border-[#253143] dark:bg-[#131A26]"
+                              className="h-7 rounded border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2 text-xs"
                             />
                           ) : (
                             <label className="flex items-center gap-2 cursor-pointer">
@@ -530,7 +530,7 @@ export function FormsTool({onBack}: ToolProps) {
                                 }
                                 className="h-3.5 w-3.5 accent-[#254EDB]"
                               />
-                              <span className="text-[#526071] dark:text-[#9CA3AF]">
+                              <span className="text-[var(--text-secondary)]">
                                 Checked by default
                               </span>
                             </label>
@@ -541,8 +541,8 @@ export function FormsTool({onBack}: ToolProps) {
                   </div>
                 )}
 
-                <div className="border-t border-[#E4E7EC] pt-4 dark:border-[#1F2937]">
-                  <label className="flex items-start gap-2.5 text-xs text-[#111827] dark:text-[#F3F4F6] cursor-pointer">
+                <div className="border-t border-[var(--border-subtle)] pt-4">
+                  <label className="flex items-start gap-2.5 text-xs text-[var(--text-primary)] cursor-pointer">
                     <input
                       type="checkbox"
                       checked={flatten}
@@ -551,7 +551,7 @@ export function FormsTool({onBack}: ToolProps) {
                     />
                     <span>
                       <strong className="font-semibold">Flatten form fields</strong>
-                      <span className="block text-[#526071] dark:text-[#9CA3AF]">
+                      <span className="block text-[var(--text-secondary)]">
                         Bake filled values into permanent page content so fields can no longer be edited.
                       </span>
                     </span>

@@ -298,17 +298,17 @@ export function PdfToMarkdownTool({onBack}: ToolProps) {
         />
       ) : (
         <div className="space-y-6">
-          <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#E4E7EC] bg-[#FFFFFF] p-4 dark:border-[#1F2937] dark:bg-[#131A26]">
+          <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
             <div className="flex flex-wrap items-center gap-4">
-              <div className="inline-flex rounded-lg border border-[#E4E7EC] bg-[#F8F9FA] p-0.5 dark:border-[#253143] dark:bg-[#0B0F17]">
+              <div className="inline-flex rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-0.5">
                 <button
                   type="button"
                   onClick={() => setFormat('markdown')}
                   className={`h-8 rounded-md px-3 text-xs font-semibold cursor-pointer ${
-                    format === 'markdown'
-                      ? 'bg-[#FFFFFF] text-[#111827] shadow-xs dark:bg-[#1C2536] dark:text-[#F3F4F6]'
-                      : 'text-[#526071] dark:text-[#9CA3AF]'
-                  }`}
+ format ==='markdown'
+ ?'bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-xs'
+ :'text-[var(--text-secondary)]'
+ }`}
                 >
                   Markdown (.md)
                 </button>
@@ -316,16 +316,16 @@ export function PdfToMarkdownTool({onBack}: ToolProps) {
                   type="button"
                   onClick={() => setFormat('text')}
                   className={`h-8 rounded-md px-3 text-xs font-semibold cursor-pointer ${
-                    format === 'text'
-                      ? 'bg-[#FFFFFF] text-[#111827] shadow-xs dark:bg-[#1C2536] dark:text-[#F3F4F6]'
-                      : 'text-[#526071] dark:text-[#9CA3AF]'
-                  }`}
+ format ==='text'
+ ?'bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-xs'
+ :'text-[var(--text-secondary)]'
+ }`}
                 >
                   Plain Text (.txt)
                 </button>
               </div>
 
-              <label className="flex items-center gap-2 text-xs text-[#526071] dark:text-[#9CA3AF] cursor-pointer">
+              <label className="flex items-center gap-2 text-xs text-[var(--text-secondary)] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={pageSeparators}
@@ -350,16 +350,16 @@ export function PdfToMarkdownTool({onBack}: ToolProps) {
           <ProgressPanel progress={pdf.progress} onCancel={pdf.cancelTask} />
 
           {extracted && (
-            <div className="rounded-xl border border-[#E4E7EC] bg-[#FFFFFF] dark:border-[#1F2937] dark:bg-[#131A26]">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E4E7EC] px-4 py-3 dark:border-[#1F2937]">
-                <span className="font-mono text-xs tabular-nums text-[#526071] dark:text-[#9CA3AF]">
+            <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] px-4 py-3">
+                <span className="font-mono text-xs tabular-nums text-[var(--text-secondary)]">
                   {extracted.wordCount.toLocaleString()} words · {activeContent.length.toLocaleString()} characters
                 </span>
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
                     onClick={handleCopy}
-                    className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#E4E7EC] px-3 text-xs font-medium text-[#111827] hover:bg-[#F8F9FA] dark:border-[#253143] dark:text-[#F3F4F6] dark:hover:bg-[#1C2536] cursor-pointer"
+                    className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] px-3 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--bg-hover)] cursor-pointer"
                   >
                     {copied ? (
                       <>
@@ -387,7 +387,7 @@ export function PdfToMarkdownTool({onBack}: ToolProps) {
                       setExtracted(null);
                       pdf.reset();
                     }}
-                    className="inline-flex h-8 items-center rounded-lg border border-[#E4E7EC] px-3 text-xs font-medium text-[#526071] hover:text-[#111827] dark:border-[#253143] dark:text-[#9CA3AF] cursor-pointer"
+                    className="inline-flex h-8 items-center rounded-lg border border-[var(--border-subtle)] px-3 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
                   >
                     Process another file
                   </button>
@@ -397,7 +397,7 @@ export function PdfToMarkdownTool({onBack}: ToolProps) {
                 readOnly
                 value={activeContent}
                 aria-label="Extracted text output"
-                className="h-[460px] w-full resize-y bg-transparent p-4 font-mono text-xs leading-relaxed text-[#111827] focus:outline-none dark:text-[#E5E7EB]"
+                className="h-[460px] w-full resize-y bg-transparent p-4 font-mono text-xs leading-relaxed text-[var(--text-primary)] focus:outline-none dark:text-[#E5E7EB]"
               />
             </div>
           )}

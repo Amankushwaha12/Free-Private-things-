@@ -227,7 +227,7 @@ export function CropTool({onBack}: ToolProps) {
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
             {/* Interactive page crop stage */}
             <div className="lg:col-span-8">
-              <div className="rounded-xl border border-[#E4E7EC] bg-[#FFFFFF] p-4 dark:border-[#1F2937] dark:bg-[#131A26]">
+              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <button
@@ -235,11 +235,11 @@ export function CropTool({onBack}: ToolProps) {
                       disabled={pageNum <= 1}
                       onClick={() => setPageNum((p) => Math.max(1, p - 1))}
                       aria-label="Previous page"
-                      className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E4E7EC] disabled:opacity-30 dark:border-[#253143] cursor-pointer"
+                      className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-subtle)] disabled:opacity-30 cursor-pointer"
                     >
                       <ChevronLeft className="h-4 w-4" />
                     </button>
-                    <span className="font-mono text-xs tabular-nums text-[#111827] dark:text-[#F3F4F6]">
+                    <span className="font-mono text-xs tabular-nums text-[var(--text-primary)]">
                       Page {pageNum} / {pdf.meta.pageCount}
                     </span>
                     <button
@@ -247,7 +247,7 @@ export function CropTool({onBack}: ToolProps) {
                       disabled={pageNum >= pdf.meta.pageCount}
                       onClick={() => setPageNum((p) => Math.min(pdf.meta!.pageCount, p + 1))}
                       aria-label="Next page"
-                      className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E4E7EC] disabled:opacity-30 dark:border-[#253143] cursor-pointer"
+                      className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-subtle)] disabled:opacity-30 cursor-pointer"
                     >
                       <ChevronRight className="h-4 w-4" />
                     </button>
@@ -256,13 +256,13 @@ export function CropTool({onBack}: ToolProps) {
                   <button
                     type="button"
                     onClick={() => setBox({x: 0, y: 0, w: 1, h: 1})}
-                    className="h-8 rounded-lg border border-[#E4E7EC] px-2.5 text-xs font-medium text-[#526071] hover:text-[#111827] dark:border-[#253143] dark:text-[#9CA3AF] cursor-pointer"
+                    className="h-8 rounded-lg border border-[var(--border-subtle)] px-2.5 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
                   >
                     Reset to full page
                   </button>
                 </div>
 
-                <div className="flex justify-center overflow-auto rounded-lg bg-[#E2E8F0]/60 p-4 dark:bg-[#0B0F17]">
+                <div className="flex justify-center overflow-auto rounded-lg bg-[var(--bg-stage)] p-4">
                   <div
                     ref={stageRef}
                     onPointerDown={(e) => beginDrag('draw', e)}
@@ -320,14 +320,14 @@ export function CropTool({onBack}: ToolProps) {
                           onPointerMove={onStagePointerMove}
                           onPointerUp={endDrag}
                           className={`absolute h-3.5 w-3.5 rounded-xs border border-white bg-[#254EDB] ${
-                            corner === 'nw'
-                              ? '-left-1.5 -top-1.5 cursor-nwse-resize'
-                              : corner === 'ne'
-                                ? '-right-1.5 -top-1.5 cursor-nesw-resize'
-                                : corner === 'sw'
-                                  ? '-bottom-1.5 -left-1.5 cursor-nesw-resize'
-                                  : '-bottom-1.5 -right-1.5 cursor-nwse-resize'
-                          }`}
+ corner ==='nw'
+ ?'-left-1.5 -top-1.5 cursor-nwse-resize'
+ : corner ==='ne'
+ ?'-right-1.5 -top-1.5 cursor-nesw-resize'
+ : corner ==='sw'
+ ?'-bottom-1.5 -left-1.5 cursor-nesw-resize'
+ :'-bottom-1.5 -right-1.5 cursor-nwse-resize'
+ }`}
                         />
                       ))}
                     </div>
@@ -338,20 +338,20 @@ export function CropTool({onBack}: ToolProps) {
 
             {/* Crop options */}
             <aside className="lg:col-span-4">
-              <div className="sticky top-20 space-y-4 rounded-xl border border-[#E4E7EC] bg-[#FFFFFF] p-5 dark:border-[#1F2937] dark:bg-[#131A26]">
-                <h2 className="text-sm font-semibold text-[#111827] dark:text-[#F3F4F6]">
+              <div className="sticky top-20 space-y-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
+                <h2 className="text-sm font-semibold text-[var(--text-primary)]">
                   Crop dimensions
                 </h2>
-                <dl className="space-y-2 border-b border-[#E4E7EC] pb-4 text-xs dark:border-[#1F2937]">
+                <dl className="space-y-2 border-b border-[var(--border-subtle)] pb-4 text-xs">
                   <div className="flex justify-between">
-                    <dt className="text-[#526071] dark:text-[#9CA3AF]">Result size</dt>
-                    <dd className="font-mono font-semibold tabular-nums text-[#111827] dark:text-[#F3F4F6]">
+                    <dt className="text-[var(--text-secondary)]">Result size</dt>
+                    <dd className="font-mono font-semibold tabular-nums text-[var(--text-primary)]">
                       {cropWmm} × {cropHmm} mm
                     </dd>
                   </div>
                   <div className="flex justify-between">
-                    <dt className="text-[#526071] dark:text-[#9CA3AF]">Margins trimmed</dt>
-                    <dd className="font-mono tabular-nums text-[#526071] dark:text-[#9CA3AF]">
+                    <dt className="text-[var(--text-secondary)]">Margins trimmed</dt>
+                    <dd className="font-mono tabular-nums text-[var(--text-secondary)]">
                       T {Math.round(box.y * 100)}% · B {Math.round((1 - box.y - box.h) * 100)}% · L{' '}
                       {Math.round(box.x * 100)}% · R {Math.round((1 - box.x - box.w) * 100)}%
                     </dd>
@@ -359,7 +359,7 @@ export function CropTool({onBack}: ToolProps) {
                 </dl>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#111827] dark:text-[#F3F4F6]">
+                  <label className="block text-xs font-semibold text-[var(--text-primary)]">
                     Apply crop to
                   </label>
                   <div className="mt-2 grid grid-cols-2 gap-2">
@@ -367,10 +367,10 @@ export function CropTool({onBack}: ToolProps) {
                       type="button"
                       onClick={() => setApplyScope('current')}
                       className={`h-9 rounded-lg border text-xs font-medium cursor-pointer ${
-                        applyScope === 'current'
-                          ? 'border-[#254EDB] bg-[#254EDB]/[0.08] text-[#254EDB] dark:border-[#6B8CFF] dark:text-[#6B8CFF]'
-                          : 'border-[#E4E7EC] text-[#526071] dark:border-[#253143] dark:text-[#9CA3AF]'
-                      }`}
+ applyScope ==='current'
+ ?'border-[#254EDB] bg-[#254EDB]/[0.08] text-[#254EDB] dark:border-[#60A5FA] dark:text-[#6B8CFF]'
+ :'border-[var(--border-subtle)] text-[var(--text-secondary)]'
+ }`}
                     >
                       Page {pageNum} only
                     </button>
@@ -378,10 +378,10 @@ export function CropTool({onBack}: ToolProps) {
                       type="button"
                       onClick={() => setApplyScope('all')}
                       className={`h-9 rounded-lg border text-xs font-medium cursor-pointer ${
-                        applyScope === 'all'
-                          ? 'border-[#254EDB] bg-[#254EDB]/[0.08] text-[#254EDB] dark:border-[#6B8CFF] dark:text-[#6B8CFF]'
-                          : 'border-[#E4E7EC] text-[#526071] dark:border-[#253143] dark:text-[#9CA3AF]'
-                      }`}
+ applyScope ==='all'
+ ?'border-[#254EDB] bg-[#254EDB]/[0.08] text-[#254EDB] dark:border-[#60A5FA] dark:text-[#6B8CFF]'
+ :'border-[var(--border-subtle)] text-[var(--text-secondary)]'
+ }`}
                     >
                       All {pdf.meta.pageCount} pages
                     </button>

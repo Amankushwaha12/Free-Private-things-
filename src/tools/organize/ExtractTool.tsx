@@ -144,9 +144,9 @@ export function ExtractTool({onBack}: ToolProps) {
         <div className="space-y-6">
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
             <div className="lg:col-span-8">
-              <div className="rounded-xl border border-[#E4E7EC] bg-[#FFFFFF] p-4 dark:border-[#1F2937] dark:bg-[#131A26]">
+              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                  <p className="text-sm font-semibold text-[#111827] dark:text-[#F3F4F6]">
+                  <p className="text-sm font-semibold text-[var(--text-primary)]">
                     Click pages to extract ({selected.size} selected)
                   </p>
                   <div className="flex items-center gap-1.5">
@@ -155,7 +155,7 @@ export function ExtractTool({onBack}: ToolProps) {
                         key={preset}
                         type="button"
                         onClick={() => selectPreset(preset)}
-                        className="rounded-md border border-[#E4E7EC] px-2.5 py-1 text-xs font-medium capitalize text-[#526071] hover:bg-[#F8F9FA] hover:text-[#111827] dark:border-[#253143] dark:text-[#9CA3AF] dark:hover:bg-[#1C2536] cursor-pointer"
+                        className="rounded-md border border-[var(--border-subtle)] px-2.5 py-1 text-xs font-medium capitalize text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] cursor-pointer"
                       >
                         {preset}
                       </button>
@@ -174,14 +174,14 @@ export function ExtractTool({onBack}: ToolProps) {
                           onClick={() => togglePage(pageNum)}
                           aria-pressed={isSel}
                           className={`relative rounded-lg border-2 p-2 text-left transition-colors cursor-pointer ${
-                            isSel
-                              ? 'border-[#254EDB] bg-[#254EDB]/[0.06] dark:border-[#6B8CFF] dark:bg-[#4F75FF]/15'
-                              : 'border-[#E4E7EC] bg-[#F8F9FA] hover:border-[#94A3B8] dark:border-[#253143] dark:bg-[#0B0F17]'
-                          }`}
+ isSel
+ ?'border-[#254EDB] bg-[#EFF6FF] dark:border-[#60A5FA] dark:bg-[#172554]'
+ :'border-[var(--border-subtle)] bg-[var(--bg-subtle)] hover:border-[#94A3B8]'
+ }`}
                         >
                           <PdfThumbnail doc={pdf.doc!} pageNumber={pageNum} width={140} />
                           <div className="mt-1.5 flex items-center justify-between">
-                            <span className="font-mono text-xs tabular-nums text-[#111827] dark:text-[#F3F4F6]">
+                            <span className="font-mono text-xs tabular-nums text-[var(--text-primary)]">
                               Page {pageNum}
                             </span>
                             {isSel && (
@@ -199,16 +199,16 @@ export function ExtractTool({onBack}: ToolProps) {
             </div>
 
             <aside className="lg:col-span-4">
-              <div className="sticky top-20 rounded-xl border border-[#E4E7EC] bg-[#FFFFFF] p-5 dark:border-[#1F2937] dark:bg-[#131A26]">
+              <div className="sticky top-20 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
                 <label
                   htmlFor="extract-range-input"
-                  className="block text-sm font-semibold text-[#111827] dark:text-[#F3F4F6]"
+                  className="block text-sm font-semibold text-[var(--text-primary)]"
                 >
                   Page range
                 </label>
-                <p className="mt-1 text-xs text-[#526071] dark:text-[#9CA3AF]">
+                <p className="mt-1 text-xs text-[var(--text-secondary)]">
                   Supports ranges and open bounds, e.g.{' '}
-                  <code className="font-mono text-[#111827] dark:text-[#F3F4F6]">
+                  <code className="font-mono text-[var(--text-primary)]">
                     1-3, 7, 10-
                   </code>
                 </p>
@@ -218,7 +218,7 @@ export function ExtractTool({onBack}: ToolProps) {
                   value={rangeInput}
                   onChange={(e) => handleRangeChange(e.target.value)}
                   placeholder={`1-${Math.min(3, pdf.meta.pageCount)}`}
-                  className="mt-3 h-10 w-full rounded-lg border border-[#CBD5E1] bg-[#F8F9FA] px-3 font-mono text-sm text-[#111827] dark:border-[#253143] dark:bg-[#0B0F17] dark:text-[#F3F4F6]"
+                  className="mt-3 h-10 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3 font-mono text-sm text-[var(--text-primary)]"
                 />
                 <button
                   type="button"

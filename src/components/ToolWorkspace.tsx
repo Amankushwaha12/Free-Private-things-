@@ -57,7 +57,7 @@ export function ToolWorkspace({
     <WorkspaceDoneContext.Provider value={setResultShown}>
       <div className="mx-auto max-w-[1280px] px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
         {/* Top bar: Back button, colored icon + title, offline badge */}
-        <div className="mb-6 flex flex-wrap items-start justify-between gap-4 border-b border-[#E4E7EC] pb-5 dark:border-[#1F2937]">
+        <div className="mb-6 flex flex-wrap items-start justify-between gap-4 border-b border-[var(--border-subtle)] pb-5">
           <div className="space-y-2.5">
             <button
               type="button"
@@ -78,14 +78,14 @@ export function ToolWorkspace({
               )}
               <div>
                 <div className="flex flex-wrap items-baseline gap-2">
-                  <h1 className="text-2xl font-bold tracking-tight text-[#111827] dark:text-[#F3F4F6]">
+                  <h1 className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
                     {title}
                   </h1>
                   <span className={`text-xs font-semibold ${theme.text}`}>
                     · {theme.name}
                   </span>
                 </div>
-                <p className="mt-0.5 text-sm text-[#526071] dark:text-[#9CA3AF]">
+                <p className="mt-0.5 text-sm text-[var(--text-secondary)]">
                   {tool?.shortDescription ?? description}
                 </p>
               </div>
@@ -104,7 +104,7 @@ export function ToolWorkspace({
         {/* Visual 3-step color-guided progress bar */}
         <nav
           aria-label="Steps"
-          className="mb-6 grid grid-cols-1 gap-2 sm:grid-cols-3"
+          className="mb-6 grid grid-cols-1 gap-2.5 sm:grid-cols-3"
         >
           {steps.map((label, index) => {
             const stepNum = (index + 1) as 1 | 2 | 3;
@@ -118,10 +118,10 @@ export function ToolWorkspace({
                 aria-current={stepNum === activeStep ? 'step' : undefined}
                 className={`flex items-center gap-3 rounded-xl border px-3.5 py-2.5 transition-colors ${
                   isCompleted
-                    ? 'border-[#86EFAC] bg-[#F0FDF4] dark:border-[#166534] dark:bg-[#052E16]/35'
+                    ? 'border-[#86EFAC] bg-[#F0FDF4] dark:border-[#166534] dark:bg-[#052E16]'
                     : isCurrent
                       ? `${theme.softBorder} ${theme.softBg}`
-                      : 'border-[#E4E7EC] bg-[#FFFFFF] opacity-70 dark:border-[#1F2937] dark:bg-[#131A26]'
+                      : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] opacity-75'
                 }`}
               >
                 <span
@@ -130,7 +130,7 @@ export function ToolWorkspace({
                       ? 'bg-[#16A34A] text-white'
                       : isCurrent
                         ? theme.solidBg
-                        : 'bg-[#E4E7EC] text-[#526071] dark:bg-[#1F2937] dark:text-[#9CA3AF]'
+                        : 'bg-[var(--bg-hover)] text-[var(--text-secondary)]'
                   }`}
                 >
                   {isCompleted ? (
@@ -146,13 +146,13 @@ export function ToolWorkspace({
                         ? 'text-[#15803D] dark:text-[#4ADE80]'
                         : isCurrent
                           ? theme.text
-                          : 'text-[#64748B] dark:text-[#6B7280]'
+                          : 'text-[var(--text-muted)]'
                     }`}
                   >
                     Step {stepNum}
                     {isCompleted ? ' · Done' : isCurrent ? ' · Now' : ''}
                   </p>
-                  <p className="truncate text-xs font-semibold text-[#111827] dark:text-[#F3F4F6]">
+                  <p className="truncate text-xs font-semibold text-[var(--text-primary)]">
                     {label}
                   </p>
                 </div>
@@ -170,7 +170,7 @@ export function ToolWorkspace({
               className={`mt-0.5 h-4 w-4 shrink-0 ${theme.text}`}
               aria-hidden="true"
             />
-            <p className="leading-relaxed text-[#111827] dark:text-[#E5E7EB]">
+            <p className="leading-relaxed text-[var(--text-primary)]">
               <strong className={`font-semibold ${theme.text}`}>Tip:</strong>{' '}
               {tool.tip}
             </p>
@@ -181,7 +181,7 @@ export function ToolWorkspace({
         {error && (
           <div
             role="alert"
-            className="mb-5 flex items-start justify-between gap-3 rounded-xl border border-[#FECACA] bg-[#FEF2F2] px-4 py-3.5 text-sm text-[#991B1B] dark:border-[#7F1D1D] dark:bg-[#450A0A]/40 dark:text-[#FCA5A5]"
+            className="mb-5 flex items-start justify-between gap-3 rounded-xl border border-[#FECACA] bg-[#FEF2F2] px-4 py-3.5 text-sm text-[#991B1B] dark:border-[#991B1B] dark:bg-[#450A0A] dark:text-[#FECACA]"
           >
             <div className="flex items-start gap-2.5">
               <AlertCircle

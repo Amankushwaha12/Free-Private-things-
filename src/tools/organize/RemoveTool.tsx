@@ -137,9 +137,9 @@ export function RemoveTool({onBack}: ToolProps) {
         <div className="space-y-6">
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
             <div className="lg:col-span-8">
-              <div className="rounded-xl border border-[#E4E7EC] bg-[#FFFFFF] p-4 dark:border-[#1F2937] dark:bg-[#131A26]">
+              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
                 <div className="mb-3 flex items-center justify-between">
-                  <p className="text-sm font-semibold text-[#111827] dark:text-[#F3F4F6]">
+                  <p className="text-sm font-semibold text-[var(--text-primary)]">
                     Click pages to mark for removal ({toRemove.size} marked)
                   </p>
                   {toRemove.size > 0 && (
@@ -149,7 +149,7 @@ export function RemoveTool({onBack}: ToolProps) {
                         setToRemove(new Set());
                         setRangeInput('');
                       }}
-                      className="text-xs font-medium text-[#526071] hover:text-[#111827] dark:text-[#9CA3AF] cursor-pointer"
+                      className="text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
                     >
                       Clear selection
                     </button>
@@ -167,19 +167,19 @@ export function RemoveTool({onBack}: ToolProps) {
                           onClick={() => toggleRemove(pageNum)}
                           aria-pressed={marked}
                           className={`relative rounded-lg border-2 p-2 text-left transition-all cursor-pointer ${
-                            marked
-                              ? 'border-[#DC2626] bg-[#FEF2F2] opacity-70 dark:border-[#F87171] dark:bg-[#450A0A]/30'
-                              : 'border-[#E4E7EC] bg-[#F8F9FA] hover:border-[#94A3B8] dark:border-[#253143] dark:bg-[#0B0F17]'
-                          }`}
+ marked
+ ?'border-[#DC2626] bg-[#FEF2F2] opacity-70 dark:border-[#F87171] dark:bg-[#450A0A]'
+ :'border-[var(--border-subtle)] bg-[var(--bg-subtle)] hover:border-[#94A3B8]'
+ }`}
                         >
                           <PdfThumbnail doc={pdf.doc!} pageNumber={pageNum} width={140} />
                           <div className="mt-1.5 flex items-center justify-between">
                             <span
                               className={`font-mono text-xs tabular-nums ${
-                                marked
-                                  ? 'line-through text-[#DC2626] dark:text-[#F87171]'
-                                  : 'text-[#111827] dark:text-[#F3F4F6]'
-                              }`}
+ marked
+ ?'line-through text-[#DC2626] dark:text-[#F87171]'
+ :'text-[var(--text-primary)]'
+ }`}
                             >
                               Page {pageNum}
                             </span>
@@ -198,10 +198,10 @@ export function RemoveTool({onBack}: ToolProps) {
             </div>
 
             <aside className="lg:col-span-4">
-              <div className="sticky top-20 rounded-xl border border-[#E4E7EC] bg-[#FFFFFF] p-5 dark:border-[#1F2937] dark:bg-[#131A26]">
+              <div className="sticky top-20 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
                 <label
                   htmlFor="remove-range-input"
-                  className="block text-sm font-semibold text-[#111827] dark:text-[#F3F4F6]"
+                  className="block text-sm font-semibold text-[var(--text-primary)]"
                 >
                   Pages to remove
                 </label>
@@ -211,18 +211,18 @@ export function RemoveTool({onBack}: ToolProps) {
                   value={rangeInput}
                   onChange={(e) => handleRangeChange(e.target.value)}
                   placeholder="e.g. 2, 4-6"
-                  className="mt-2 h-10 w-full rounded-lg border border-[#CBD5E1] bg-[#F8F9FA] px-3 font-mono text-sm text-[#111827] dark:border-[#253143] dark:bg-[#0B0F17] dark:text-[#F3F4F6]"
+                  className="mt-2 h-10 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3 font-mono text-sm text-[var(--text-primary)]"
                 />
                 <dl className="mt-4 space-y-1.5 text-xs">
                   <div className="flex justify-between">
-                    <dt className="text-[#526071] dark:text-[#9CA3AF]">Removing</dt>
+                    <dt className="text-[var(--text-secondary)]">Removing</dt>
                     <dd className="font-mono font-semibold tabular-nums text-[#DC2626] dark:text-[#F87171]">
                       {toRemove.size}
                     </dd>
                   </div>
                   <div className="flex justify-between">
-                    <dt className="text-[#526071] dark:text-[#9CA3AF]">Remaining</dt>
-                    <dd className="font-mono font-semibold tabular-nums text-[#111827] dark:text-[#F3F4F6]">
+                    <dt className="text-[var(--text-secondary)]">Remaining</dt>
+                    <dd className="font-mono font-semibold tabular-nums text-[var(--text-primary)]">
                       {Math.max(0, remainingCount)}
                     </dd>
                   </div>

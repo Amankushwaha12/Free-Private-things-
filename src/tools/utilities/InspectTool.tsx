@@ -40,56 +40,56 @@ export function InspectTool({onBack}: ToolProps) {
         <div className="space-y-6">
           {/* Summary metrics */}
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-            <div className="rounded-xl border border-[#E4E7EC] bg-[#FFFFFF] p-4 dark:border-[#1F2937] dark:bg-[#131A26]">
-              <p className="text-xs text-[#526071] dark:text-[#9CA3AF]">Page count</p>
-              <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-[#111827] dark:text-[#F3F4F6]">
+            <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
+              <p className="text-xs text-[var(--text-secondary)]">Page count</p>
+              <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-[var(--text-primary)]">
                 {meta.pageCount}
               </p>
-              <p className="mt-1 text-xs text-[#526071] dark:text-[#9CA3AF]">
+              <p className="mt-1 text-xs text-[var(--text-secondary)]">
                 {portraits} portrait · {landscapes} landscape
               </p>
             </div>
-            <div className="rounded-xl border border-[#E4E7EC] bg-[#FFFFFF] p-4 dark:border-[#1F2937] dark:bg-[#131A26]">
-              <p className="text-xs text-[#526071] dark:text-[#9CA3AF]">File size</p>
-              <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-[#111827] dark:text-[#F3F4F6]">
+            <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
+              <p className="text-xs text-[var(--text-secondary)]">File size</p>
+              <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-[var(--text-primary)]">
                 {formatBytes(meta.fileSize)}
               </p>
-              <p className="mt-1 font-mono text-xs tabular-nums text-[#526071] dark:text-[#9CA3AF]">
+              <p className="mt-1 font-mono text-xs tabular-nums text-[var(--text-secondary)]">
                 {meta.fileSize.toLocaleString()} bytes
               </p>
             </div>
-            <div className="rounded-xl border border-[#E4E7EC] bg-[#FFFFFF] p-4 dark:border-[#1F2937] dark:bg-[#131A26]">
-              <p className="text-xs text-[#526071] dark:text-[#9CA3AF]">Page sizes</p>
-              <p className="mt-1 text-lg font-bold text-[#111827] dark:text-[#F3F4F6]">
+            <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
+              <p className="text-xs text-[var(--text-secondary)]">Page sizes</p>
+              <p className="mt-1 text-lg font-bold text-[var(--text-primary)]">
                 {uniqueSizes.length === 1
                   ? meta.pages[0].standardSize
                   : `${uniqueSizes.length} formats`}
               </p>
-              <p className="mt-1 truncate font-mono text-xs text-[#526071] dark:text-[#9CA3AF]">
+              <p className="mt-1 truncate font-mono text-xs text-[var(--text-secondary)]">
                 {uniqueSizes[0] ?? '—'}
               </p>
             </div>
-            <div className="rounded-xl border border-[#E4E7EC] bg-[#FFFFFF] p-4 dark:border-[#1F2937] dark:bg-[#131A26]">
-              <p className="text-xs text-[#526071] dark:text-[#9CA3AF]">Specification</p>
-              <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-[#111827] dark:text-[#F3F4F6]">
+            <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
+              <p className="text-xs text-[var(--text-secondary)]">Specification</p>
+              <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-[var(--text-primary)]">
                 PDF {meta.pdfVersion}
               </p>
-              <p className="mt-1 truncate text-xs text-[#526071] dark:text-[#9CA3AF]">
+              <p className="mt-1 truncate text-xs text-[var(--text-secondary)]">
                 {meta.fileName}
               </p>
             </div>
           </div>
 
           {/* Per-page dimensions table */}
-          <div className="rounded-xl border border-[#E4E7EC] bg-[#FFFFFF] dark:border-[#1F2937] dark:bg-[#131A26]">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E4E7EC] px-5 py-3.5 dark:border-[#1F2937]">
-              <h2 className="text-sm font-semibold text-[#111827] dark:text-[#F3F4F6]">
+          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] px-5 py-3.5">
+              <h2 className="text-sm font-semibold text-[var(--text-primary)]">
                 Per-page dimensions ({meta.pages.length} pages)
               </h2>
               <button
                 type="button"
                 onClick={pdf.reset}
-                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#E4E7EC] px-3 text-xs font-medium text-[#526071] hover:text-[#111827] dark:border-[#253143] dark:text-[#9CA3AF] cursor-pointer"
+                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] px-3 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 <span>Process another file</span>
@@ -97,8 +97,8 @@ export function InspectTool({onBack}: ToolProps) {
             </div>
             <div className="max-h-[480px] overflow-auto">
               <table className="w-full text-left text-xs">
-                <thead className="sticky top-0 bg-[#F8F9FA] text-[#526071] dark:bg-[#0B0F17] dark:text-[#9CA3AF]">
-                  <tr className="border-b border-[#E4E7EC] dark:border-[#1F2937]">
+                <thead className="sticky top-0 bg-[var(--bg-subtle)] text-[var(--text-secondary)]">
+                  <tr className="border-b border-[var(--border-subtle)]">
                     <th className="px-5 py-2.5 font-semibold">Page</th>
                     <th className="px-4 py-2.5 font-semibold">Standard</th>
                     <th className="px-4 py-2.5 font-semibold text-right">Width × Height (mm)</th>
@@ -108,28 +108,28 @@ export function InspectTool({onBack}: ToolProps) {
                     <th className="px-5 py-2.5 font-semibold text-right">Rotation</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#F1F5F9] font-mono tabular-nums dark:divide-[#1C2536]">
+                <tbody className="divide-y divide-[var(--border-subtle)] font-mono tabular-nums">
                   {meta.pages.map((p) => (
-                    <tr key={p.pageNumber} className="hover:bg-[#F8F9FA] dark:hover:bg-[#172033]">
-                      <td className="px-5 py-2 font-semibold text-[#111827] dark:text-[#F3F4F6]">
+                    <tr key={p.pageNumber} className="hover:bg-[var(--bg-hover)]">
+                      <td className="px-5 py-2 font-semibold text-[var(--text-primary)]">
                         {p.pageNumber}
                       </td>
-                      <td className="px-4 py-2 font-sans text-[#526071] dark:text-[#9CA3AF]">
+                      <td className="px-4 py-2 font-sans text-[var(--text-secondary)]">
                         {p.standardSize}
                       </td>
-                      <td className="px-4 py-2 text-right text-[#111827] dark:text-[#F3F4F6]">
+                      <td className="px-4 py-2 text-right text-[var(--text-primary)]">
                         {p.widthMm} × {p.heightMm}
                       </td>
-                      <td className="px-4 py-2 text-right text-[#526071] dark:text-[#9CA3AF]">
+                      <td className="px-4 py-2 text-right text-[var(--text-secondary)]">
                         {(p.widthPt / 72).toFixed(2)} × {(p.heightPt / 72).toFixed(2)}
                       </td>
-                      <td className="px-4 py-2 text-right text-[#526071] dark:text-[#9CA3AF]">
+                      <td className="px-4 py-2 text-right text-[var(--text-secondary)]">
                         {p.widthPt} × {p.heightPt}
                       </td>
-                      <td className="px-4 py-2 text-right font-sans text-[#526071] dark:text-[#9CA3AF]">
+                      <td className="px-4 py-2 text-right font-sans text-[var(--text-secondary)]">
                         {p.orientation}
                       </td>
-                      <td className="px-5 py-2 text-right text-[#526071] dark:text-[#9CA3AF]">
+                      <td className="px-5 py-2 text-right text-[var(--text-secondary)]">
                         {p.rotation}°
                       </td>
                     </tr>

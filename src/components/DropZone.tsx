@@ -75,7 +75,7 @@ export function DropZone({
         compact ? 'px-5 py-6' : 'px-6 py-12 sm:py-16'
       } ${
         disabled
-          ? 'opacity-50 cursor-not-allowed border-[#E4E7EC] bg-[#F8F9FA] dark:border-[#1F2937] dark:bg-[#131A26]'
+          ? 'opacity-50 cursor-not-allowed border-[var(--border-subtle)] bg-[var(--bg-subtle)]'
           : dragging
             ? theme.dropZoneDrag
             : theme.dropZoneIdle
@@ -100,7 +100,7 @@ export function DropZone({
       </div>
 
       <p
-        className={`font-bold text-[#111827] dark:text-[#F3F4F6] ${
+        className={`font-bold text-[var(--text-primary)] ${
           compact ? 'text-sm' : 'text-base sm:text-lg'
         }`}
       >
@@ -116,7 +116,7 @@ export function DropZone({
         </span>
       )}
 
-      <p className="mt-2.5 max-w-md text-center text-xs sm:text-sm text-[#526071] dark:text-[#9CA3AF]">
+      <p className="mt-2.5 max-w-md text-center text-xs sm:text-sm text-[var(--text-secondary)]">
         {hint}
       </p>
 
