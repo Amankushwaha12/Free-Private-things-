@@ -30,7 +30,20 @@
       ]
     },
     {
-      "source": "/(robots\\.txt|sitemap\\.xml|favicon\\.svg|og-image\\.svg)",
+      "source": "/sitemap.xml",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/xml; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
+      "source": "/(robots\\.txt|favicon\\.svg|og-image\\.svg)",
       "headers": [
         {
           "key": "Cache-Control",
