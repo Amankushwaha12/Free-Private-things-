@@ -4,11 +4,111 @@
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src blob: 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; media-src blob:;" />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Folio — Offline PDF Toolkit</title>
-    <meta name="description" content="A personal, 100% offline browser-based PDF toolkit for organizing, converting, editing, signing, redacting, and comparing PDF documents with zero uploads." />
-    <meta property="og:title" content="Folio — Offline PDF Toolkit" />
-    <meta property="og:description" content="A personal, 100% offline browser-based PDF toolkit for organizing, converting, editing, signing, redacting, and comparing PDF documents with zero uploads." />
+    <title>Pagely by Lobaverse – Free Offline PDF Toolkit</title>
+    <meta name="description" content="Merge, split, sign, edit, redact, and convert PDFs 100% offline in your browser with Pagely by Lobaverse. Zero uploads, zero tracking, instant speed." />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="Lobaverse" />
+    <meta name="theme-color" content="#2563EB" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href="https://lobaverse.com/" />
+
+    <!-- OpenGraph social card metadata -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Pagely by Lobaverse" />
+    <meta property="og:title" content="Pagely by Lobaverse – Free Offline PDF Toolkit" />
+    <meta property="og:description" content="Merge, split, sign, edit, redact, and convert PDFs 100% offline in your browser with Pagely by Lobaverse. Zero uploads, zero tracking, instant speed." />
+    <meta property="og:url" content="https://lobaverse.com/" />
+    <meta property="og:image" content="/og-image.svg" />
+
+    <!-- Twitter / X card metadata -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Pagely by Lobaverse – Free Offline PDF Toolkit" />
+    <meta name="twitter:description" content="Merge, split, sign, edit, redact, and convert PDFs 100% offline in your browser with Pagely by Lobaverse. Zero uploads, zero tracking, instant speed." />
+    <meta name="twitter:image" content="/og-image.svg" />
+
+    <!-- Schema.org Structured Data (WebApplication + Organization + FAQPage) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Pagely by Lobaverse",
+            "alternateName": "Pagely Offline PDF Toolkit",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "All",
+            "browserRequirements": "Requires a modern browser with JavaScript and WebAssembly enabled.",
+            "description": "Merge, split, sign, edit, redact, compare, and convert PDF files 100% locally in your browser with zero file uploads.",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "featureList": [
+              "Merge PDF",
+              "Split PDF",
+              "Extract PDF Pages",
+              "Remove PDF Pages",
+              "Organize PDF Pages",
+              "Rotate PDF",
+              "JPG to PDF",
+              "PDF to JPG",
+              "Scan to PDF",
+              "PDF to Markdown and Text",
+              "Add Page Numbers",
+              "Watermark PDF",
+              "Crop PDF",
+              "Edit PDF",
+              "Fill PDF Forms",
+              "Sign PDF",
+              "Redact PDF",
+              "Compare PDF",
+              "PDF Metadata Editor",
+              "PDF Size and Page Inspector"
+            ],
+            "creator": {
+              "@id": "https://lobaverse.com/#organization"
+            }
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://lobaverse.com/#organization",
+            "name": "Lobaverse",
+            "url": "https://lobaverse.com",
+            "description": "Independent digital product studio building fast, local-first, privacy-respecting web tools and utilities."
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Are my PDF files ever uploaded to a server?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Pagely by Lobaverse processes every PDF 100% inside your browser using local JavaScript and Web Workers. A strict Content Security Policy blocks all remote network requests."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I use Pagely PDF tools completely offline?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Every tool, font, and processing engine is bundled locally so you can merge, split, edit, sign, and redact PDFs even without an internet connection."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Who built Pagely PDF Toolkit?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Pagely is crafted by Lobaverse, a software studio focused on fast, privacy-first browser applications with zero tracking and zero clutter."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body class="antialiased selection:bg-[#2563EB]/20 selection:text-[#1D4ED8] dark:selection:bg-[#60A5FA]/30 dark:selection:text-[#BFDBFE]">
     <script>
@@ -34,4 +134,3 @@
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-

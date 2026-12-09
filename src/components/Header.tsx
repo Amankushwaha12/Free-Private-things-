@@ -32,15 +32,31 @@ export function Header({
   return (
     <header className="sticky top-0 z-30 border-b border-[var(--border-subtle)] bg-[var(--bg-header)] backdrop-blur-sm">
       <div className="mx-auto flex h-14 max-w-[1280px] items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
-        {/* Zone 1: Single-line brand wordmark */}
-        <button
-          type="button"
-          onClick={onGoHome}
-          className="text-lg font-bold tracking-tight text-[var(--text-primary)] transition-colors hover:text-[#2563EB] dark:hover:text-[#60A5FA] whitespace-nowrap shrink-0 cursor-pointer"
-          aria-label="Folio home"
+        {/* Zone 1: Single-line LOBA VERSE | PAGELY brand lockup */}
+        <a
+          href="/"
+          onClick={(e) => {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+              return;
+            }
+            e.preventDefault();
+            onGoHome();
+          }}
+          className="group inline-flex items-center gap-3 whitespace-nowrap shrink-0 cursor-pointer"
+          aria-label="Loba Verse Pagely home"
         >
-          Folio
-        </button>
+          <span className="inline-flex items-baseline gap-1.5 text-[15px] uppercase tracking-[0.22em] text-[var(--text-primary)] transition-colors group-hover:text-[#2563EB] dark:group-hover:text-[#60A5FA]">
+            <span className="font-bold">LOBA</span>
+            <span className="font-normal opacity-90">VERSE</span>
+          </span>
+          <span
+            aria-hidden="true"
+            className="h-4 w-px bg-[var(--border-strong)]"
+          />
+          <span className="text-[11px] font-medium uppercase tracking-[0.24em] text-[var(--text-secondary)]">
+            PAGELY
+          </span>
+        </a>
 
         {/* Zone 2: 5 concise single-line color-guided category links */}
         <nav

@@ -1,8 +1,11 @@
-import {ArrowRight, Search, ShieldCheck, X} from 'lucide-react';
+import {ArrowRight, Search, ShieldCheck, Sparkles, X} from 'lucide-react';
 import {useEffect, useMemo, useRef, useState} from 'react';
+import type {MouseEvent} from 'react';
 import {CATEGORY_THEMES} from '../lib/categoryTheme';
+import {getToolPath} from '../lib/router';
 import {CATEGORIES, TOOL_REGISTRY} from '../tools/registry';
 import type {ToolCategory, ToolDefinition} from '../types/tool';
+import {LobaverseIntro} from './LobaverseIntro';
 
 interface HomeViewProps {
   activeCategory: ToolCategory | 'all';
@@ -66,15 +69,40 @@ export function HomeView({
 
   const showQuickStart = activeCategory === 'all' && !query.trim();
 
+  const handleToolLinkClick = (
+    e: MouseEvent<HTMLAnchorElement>,
+    toolId: string,
+  ) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return;
+    }
+    e.preventDefault();
+    onOpenTool(toolId);
+  };
+
   return (
     <main className="mx-auto max-w-[1280px] px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
       {/* Clean Hero & Search */}
       <section className="mb-10 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <div className="mb-3 inline-flex items-center gap-2 text-xs font-semibold text-[#059669] dark:text-[#34D399]">
-              <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>Offline &amp; private: no uploads</span>
+            <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-semibold">
+              <span className="inline-flex items-center gap-1.5 text-[#059669] dark:text-[#34D399]">
+                <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>Offline &amp; private: no uploads</span>
+              </span>
+              <button
+                type="button"
+                onClick={() =>
+                  document
+                    .getElementById('lobaverse-intro')
+                    ?.scrollIntoView({behavior: 'smooth'})
+                }
+                className="inline-flex items-center gap-1.5 text-[#2563EB] underline-offset-4 hover:underline dark:text-[#60A5FA] cursor-pointer"
+              >
+                <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>Crafted by Lobaverse</span>
+              </button>
             </div>
             <h1 className="text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl [text-wrap:balance]">
               What would you like to do with your PDF?
@@ -180,10 +208,10 @@ export function HomeView({
               const Icon = tool.icon;
               const theme = CATEGORY_THEMES[tool.category];
               return (
-                <button
+                <a
                   key={`pop-${tool.id}`}
-                  type="button"
-                  onClick={() => onOpenTool(tool.id)}
+                  href={getToolPath(tool.id)}
+                  onClick={(e) => handleToolLinkClick(e, tool.id)}
                   className={`group flex items-center gap-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 text-left transition-all duration-150 hover:-translate-y-0.5 cursor-pointer ${theme.hoverBorder}`}
                 >
                   <div
@@ -205,7 +233,7 @@ export function HomeView({
                       {tool.shortDescription}
                     </p>
                   </div>
-                </button>
+                </a>
               );
             })}
           </div>
@@ -261,10 +289,10 @@ export function HomeView({
                   {tools.map((tool) => {
                     const Icon = tool.icon;
                     return (
-                      <button
+                      <a
                         key={tool.id}
-                        type="button"
-                        onClick={() => onOpenTool(tool.id)}
+                        href={getToolPath(tool.id)}
+                        onClick={(e) => handleToolLinkClick(e, tool.id)}
                         className={`group flex flex-col items-start rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 text-left transition-all duration-150 hover:-translate-y-0.5 cursor-pointer ${theme.hoverBorder}`}
                       >
                         <div
@@ -287,7 +315,7 @@ export function HomeView({
                             aria-hidden="true"
                           />
                         </span>
-                      </button>
+                      </a>
                     );
                   })}
                 </div>
@@ -297,13 +325,7 @@ export function HomeView({
         </div>
       )}
 
-      {/* Quiet privacy footer */}
-      <footer className="mt-16 border-t border-[var(--border-subtle)] pt-6 text-xs text-[var(--text-muted)]">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <span>Folio PDF Toolkit · Works completely offline on your device</span>
-          <span>Zero uploads · Zero tracking · Files stay in your browser</span>
-        </div>
-      </footer>
+      <LobaverseIntro onOpenTool={onOpenTool} />
     </main>
   );
 }

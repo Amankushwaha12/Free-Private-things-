@@ -2,6 +2,7 @@ import {
   AlertTriangle,
   ChevronLeft,
   ChevronRight,
+  Info,
   Search,
   ShieldAlert,
   Trash2,
@@ -321,6 +322,16 @@ export function RedactTool({onBack}: ToolProps) {
         pdf.reset();
       }}
     >
+      <p
+        role="note"
+        className="mb-5 flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3.5 py-2.5 text-xs text-[var(--text-secondary)]"
+      >
+        <Info className="h-3.5 w-3.5 shrink-0 text-[#BE123C] dark:text-[#FDA4AF]" aria-hidden="true" />
+        <span>
+          Redactions are rasterised locally. Always inspect your exported PDF before sharing sensitive documents.
+        </span>
+      </p>
+
       {pdf.result ? (
         <ResultPanel
           result={pdf.result}

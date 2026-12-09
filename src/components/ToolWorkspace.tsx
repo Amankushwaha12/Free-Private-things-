@@ -24,6 +24,7 @@ interface ToolWorkspaceProps {
   pdfMeta?: PdfDocumentMeta | null;
   onResetFile?: () => void;
   step?: 1 | 2 | 3;
+  hideStepper?: boolean;
   actions?: ReactNode;
   children: ReactNode;
 }
@@ -37,6 +38,7 @@ export function ToolWorkspace({
   pdfMeta,
   onResetFile,
   step,
+  hideStepper = false,
   actions,
   children,
 }: ToolWorkspaceProps) {
@@ -102,67 +104,69 @@ export function ToolWorkspace({
         </div>
 
         {/* Visual 3-step color-guided progress bar */}
-        <nav
-          aria-label="Steps"
-          className="mb-6 grid grid-cols-1 gap-2.5 sm:grid-cols-3"
-        >
-          {steps.map((label, index) => {
-            const stepNum = (index + 1) as 1 | 2 | 3;
-            const isCompleted =
-              stepNum < activeStep || (activeStep === 3 && stepNum === 3);
-            const isCurrent = stepNum === activeStep && activeStep !== 3;
+        {!hideStepper && (
+          <nav
+            aria-label="Steps"
+            className="mb-6 grid grid-cols-1 gap-2.5 sm:grid-cols-3"
+          >
+            {steps.map((label, index) => {
+              const stepNum = (index + 1) as 1 | 2 | 3;
+              const isCompleted =
+                stepNum < activeStep || (activeStep === 3 && stepNum === 3);
+              const isCurrent = stepNum === activeStep && activeStep !== 3;
 
-            return (
-              <div
-                key={label}
-                aria-current={stepNum === activeStep ? 'step' : undefined}
-                className={`flex items-center gap-3 rounded-xl border px-3.5 py-2.5 transition-colors ${
-                  isCompleted
-                    ? 'border-[#86EFAC] bg-[#F0FDF4] dark:border-[#166534] dark:bg-[#052E16]'
-                    : isCurrent
-                      ? `${theme.softBorder} ${theme.softBg}`
-                      : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] opacity-75'
-                }`}
-              >
-                <span
-                  className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-mono text-xs font-bold ${
+              return (
+                <div
+                  key={label}
+                  aria-current={stepNum === activeStep ? 'step' : undefined}
+                  className={`flex items-center gap-3 rounded-xl border px-3.5 py-2.5 transition-colors ${
                     isCompleted
-                      ? 'bg-[#16A34A] text-white'
+                      ? 'border-[#86EFAC] bg-[#F0FDF4] dark:border-[#166534] dark:bg-[#052E16]'
                       : isCurrent
-                        ? theme.solidBg
-                        : 'bg-[var(--bg-hover)] text-[var(--text-secondary)]'
+                        ? `${theme.softBorder} ${theme.softBg}`
+                        : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] opacity-75'
                   }`}
                 >
-                  {isCompleted ? (
-                    <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                  ) : (
-                    stepNum
-                  )}
-                </span>
-                <div className="min-w-0">
-                  <p
-                    className={`text-[11px] font-medium ${
+                  <span
+                    className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-mono text-xs font-bold ${
                       isCompleted
-                        ? 'text-[#15803D] dark:text-[#4ADE80]'
+                        ? 'bg-[#16A34A] text-white'
                         : isCurrent
-                          ? theme.text
-                          : 'text-[var(--text-muted)]'
+                          ? theme.solidBg
+                          : 'bg-[var(--bg-hover)] text-[var(--text-secondary)]'
                     }`}
                   >
-                    Step {stepNum}
-                    {isCompleted ? ' · Done' : isCurrent ? ' · Now' : ''}
-                  </p>
-                  <p className="truncate text-xs font-semibold text-[var(--text-primary)]">
-                    {label}
-                  </p>
+                    {isCompleted ? (
+                      <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                    ) : (
+                      stepNum
+                    )}
+                  </span>
+                  <div className="min-w-0">
+                    <p
+                      className={`text-[11px] font-medium ${
+                        isCompleted
+                          ? 'text-[#15803D] dark:text-[#4ADE80]'
+                          : isCurrent
+                            ? theme.text
+                            : 'text-[var(--text-muted)]'
+                      }`}
+                    >
+                      Step {stepNum}
+                      {isCompleted ? ' · Done' : isCurrent ? ' · Now' : ''}
+                    </p>
+                    <p className="truncate text-xs font-semibold text-[var(--text-primary)]">
+                      {label}
+                    </p>
+                  </div>
                 </div>
-              </div>
-            );
-          })}
-        </nav>
+              );
+            })}
+          </nav>
+        )}
 
         {/* Friendly contextual tip when editing/configuring (Step 2) */}
-        {activeStep === 2 && tool?.tip && (
+        {!hideStepper && activeStep === 2 && tool?.tip && (
           <div
             className={`mb-5 flex items-start gap-2.5 rounded-xl border px-4 py-3 text-xs ${theme.softBg} ${theme.softBorder}`}
           >

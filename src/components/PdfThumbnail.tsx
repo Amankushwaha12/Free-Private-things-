@@ -125,9 +125,11 @@ export function PdfThumbnail({
       {!rendered && (
         <div
           aria-hidden="true"
-          className="absolute inset-0 flex items-center justify-center text-xs font-mono tabular-nums text-[#94A3B8]"
+          className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-[var(--bg-hover)]/70 p-4 animate-pulse"
         >
-          {pageNumber}
+          <div className="h-2 w-2/3 rounded bg-[var(--border-strong)]/60" />
+          <div className="h-2 w-1/2 rounded bg-[var(--border-strong)]/40" />
+          <div className="h-2 w-3/5 rounded bg-[var(--border-strong)]/40" />
         </div>
       )}
     </div>
