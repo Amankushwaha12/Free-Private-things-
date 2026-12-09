@@ -1,10 +1,13 @@
-import {Moon, Sun} from 'lucide-react';
 import {CATEGORY_THEMES} from '../lib/categoryTheme';
+import type {PatternId, ThemeId} from '../lib/themes';
 import type {ToolCategory} from '../types/tool';
+import {ThemeMenu} from './ThemeMenu';
 
 interface HeaderProps {
-  darkMode: boolean;
-  onToggleDarkMode: () => void;
+  themeId: ThemeId;
+  patternId: PatternId;
+  onSelectTheme: (id: ThemeId) => void;
+  onSelectPattern: (id: PatternId) => void;
   activeCategory: ToolCategory | 'all';
   activeToolId: string | null;
   activeToolCategory?: ToolCategory | null;
@@ -21,8 +24,10 @@ const NAV_ITEMS: Array<{id: ToolCategory; label: string}> = [
 ];
 
 export function Header({
-  darkMode,
-  onToggleDarkMode,
+  themeId,
+  patternId,
+  onSelectTheme,
+  onSelectPattern,
   activeCategory,
   activeToolId,
   activeToolCategory,
@@ -91,27 +96,13 @@ export function Header({
           })}
         </nav>
 
-        {/* Zone 3: Single clear Theme toggle button */}
-        <div className="flex items-center shrink-0">
-          <button
-            type="button"
-            onClick={onToggleDarkMode}
-            aria-label={darkMode ? 'Switch to light theme' : 'Switch to dark theme'}
-            className="inline-flex h-9 items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-hover)] whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            {darkMode ? (
-              <>
-                <Sun className="h-3.5 w-3.5 text-[#FBBF24]" aria-hidden="true" />
-                <span>Light mode</span>
-              </>
-            ) : (
-              <>
-                <Moon className="h-3.5 w-3.5 text-[#2563EB]" aria-hidden="true" />
-                <span>Dark mode</span>
-              </>
-            )}
-          </button>
-        </div>
+        {/* Zone 3: Single clear Appearance / Theme menu trigger */}
+        <ThemeMenu
+          themeId={themeId}
+          patternId={patternId}
+          onSelectTheme={onSelectTheme}
+          onSelectPattern={onSelectPattern}
+        />
       </div>
     </header>
   );

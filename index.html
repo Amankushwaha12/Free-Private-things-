@@ -114,18 +114,24 @@
     <script>
       (function () {
         try {
-          var saved = localStorage.getItem('folio-theme');
-          var dark =
-            saved === 'dark' ||
-            (saved !== 'light' &&
-              window.matchMedia &&
-              window.matchMedia('(prefers-color-scheme: dark)').matches);
+          var valid = {daylight: 0, paper: 0, sage: 0, midnight: 1, graphite: 1, forest: 1};
+          var saved = localStorage.getItem('pagely-theme');
+          if (!saved || !(saved in valid)) {
+            var legacy = localStorage.getItem('folio-theme');
+            if (legacy === 'dark') saved = 'midnight';
+            else if (legacy === 'light') saved = 'daylight';
+            else saved = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'midnight' : 'daylight';
+          }
+          var dark = valid[saved] === 1;
+          var root = document.documentElement;
+          root.dataset.theme = saved;
+          root.dataset.pattern = localStorage.getItem('pagely-pattern') || 'dots';
           if (dark) {
-            document.documentElement.classList.add('dark');
-            document.documentElement.style.colorScheme = 'dark';
+            root.classList.add('dark');
+            root.style.colorScheme = 'dark';
           } else {
-            document.documentElement.classList.remove('dark');
-            document.documentElement.style.colorScheme = 'light';
+            root.classList.remove('dark');
+            root.style.colorScheme = 'light';
           }
         } catch (e) {}
       })();

@@ -10,6 +10,26 @@ export default defineConfig(() => {
     plugins: [
       react(),
       tailwindcss(),
+      {
+        // Vite 8 (Rolldown) appends a 32-char hex hash to __VITE_PRELOAD__ markers
+        // (e.g. __VITE_PRELOAD__4cb86a...). Older vite-plugin-singlefile replaces only
+        // the "__VITE_PRELOAD__" prefix with "void 0", producing invalid JS like
+        // "void 04cb86a..." (Uncaught SyntaxError: Invalid or unexpected token).
+        // Strip the full hashed marker before singlefile inlines the bundle.
+        name: 'fix-vite8-singlefile-preload',
+        apply: 'build',
+        enforce: 'post',
+        generateBundle(_, bundle) {
+          for (const chunk of Object.values(bundle)) {
+            if (chunk.type === 'chunk' && typeof chunk.code === 'string') {
+              chunk.code = chunk.code.replace(
+                /["'`]?__VITE_PRELOAD__[0-9a-f]*["'`]?/gi,
+                'void 0',
+              );
+            }
+          }
+        },
+      },
       viteSingleFile({
         removeViteModuleLoader: true,
       }),
@@ -39,6 +59,7 @@ export default defineConfig(() => {
     ],
     build: {
       target: 'es2022',
+      modulePreload: false,
       assetsInlineLimit: 100_000_000,
       cssCodeSplit: false,
       chunkSizeWarningLimit: 5000,

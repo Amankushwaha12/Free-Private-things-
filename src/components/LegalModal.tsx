@@ -159,6 +159,11 @@ export function LegalModal({open, onClose}: LegalModalProps) {
                 </strong>{' '}
                 and are not sold standalone.
               </li>
+              <li>
+                All workspace background patterns are original, royalty-free
+                CSS/SVG geometric tiles bundled locally with no third-party
+                imagery.
+              </li>
             </ul>
             <div className="mt-3 inline-flex items-center gap-1.5 font-medium text-[#059669] dark:text-[#34D399]">
               <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
