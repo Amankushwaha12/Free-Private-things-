@@ -17,7 +17,7 @@
   <circle cx="110" cy="106" r="6" fill="#34D399"/>
   <text x="128" y="112" fill="#A7F3D0" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600">100% Offline · Zero Uploads</text>
 
-  <text x="84" y="220" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="68" font-weight="800" letter-spacing="-1.5">Pagely PDF Toolkit</text>
+  <text x="84" y="220" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="68" font-weight="800" letter-spacing="-1.5">QuickPDFTools</text>
   <text x="84" y="280" fill="#60A5FA" font-family="system-ui, -apple-system, sans-serif" font-size="30" font-weight="700">Crafted by Lobaverse</text>
 
   <text x="84" y="352" fill="#CBD5E1" font-family="system-ui, -apple-system, sans-serif" font-size="26" font-weight="400">Merge, split, sign, edit, redact, compare &amp; convert PDFs</text>

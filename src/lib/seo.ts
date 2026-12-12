@@ -1,9 +1,9 @@
 import type {ToolDefinition} from '../types/tool';
 
-const SITE_NAME = 'Pagely by Lobaverse';
-const DEFAULT_TITLE = 'Pagely by Lobaverse – Free Offline PDF Toolkit';
+const SITE_NAME = 'QuickPDFTools by Lobaverse';
+const DEFAULT_TITLE = 'QuickPDFTools by Lobaverse – Free Offline PDF Toolkit';
 const DEFAULT_DESCRIPTION =
-  'Merge, split, sign, edit, redact, and convert PDFs 100% offline in your browser with Pagely by Lobaverse. Zero uploads, zero tracking, instant speed.';
+  'Merge, split, sign, edit, redact, and convert PDFs 100% offline in your browser with QuickPDFTools by Lobaverse. Zero uploads, zero tracking.';
 
 function setMetaTag(
   selector: string,
@@ -36,7 +36,7 @@ function setRouteJsonLd(
   tool: ToolDefinition | null,
   canonicalUrl: string,
 ): void {
-  const id = 'pagely-route-jsonld';
+  const id = 'quickpdftools-route-jsonld';
   let script = document.head.querySelector<HTMLScriptElement>(`#${id}`);
   if (!tool) {
     script?.remove();
@@ -83,7 +83,7 @@ function setRouteJsonLd(
           {
             '@type': 'ListItem',
             position: 1,
-            name: 'Pagely PDF Toolkit',
+            name: 'QuickPDFTools',
             item: `${origin}/`,
           },
           {
@@ -111,7 +111,7 @@ export function syncRouteSeo(tool: ToolDefinition | null): void {
     ? `${tool.name} Offline Free – ${SITE_NAME}`
     : DEFAULT_TITLE;
   const description = tool
-    ? `${tool.shortDescription} Use ${tool.name} 100% locally in your browser with Pagely by Lobaverse — zero uploads and complete privacy.`
+    ? `${tool.shortDescription} Use ${tool.name} 100% locally in your browser with QuickPDFTools by Lobaverse — zero uploads and complete privacy.`
     : DEFAULT_DESCRIPTION;
 
   const isHttp =

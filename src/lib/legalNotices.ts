@@ -305,7 +305,7 @@ export function buildThirdPartyNoticesText(): string {
   };
 
   let txt = "";
-  txt += `${hr}\nPAGELY PDF TOOLKIT — THIRD-PARTY OPEN SOURCE NOTICES\n${hr}\n\n`;
+  txt += `${hr}\nQUICKPDFTOOLS — THIRD-PARTY OPEN SOURCE NOTICES\n${hr}\n\n`;
   txt += `Copyright (c) ${year} ${LEGAL_COPYRIGHT_OWNER}. All rights reserved.\n\n`;
   txt += `This standalone application (pdf-toolkit.html) runs 100% locally in the user's\n`;
   txt += `browser. No files, text, or document metadata are uploaded to or stored on any\n`;

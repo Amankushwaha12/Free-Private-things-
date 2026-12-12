@@ -38,11 +38,11 @@ const STUDIO_PILLARS = [
 const FAQ_ITEMS = [
   {
     q: 'Are my PDF files ever uploaded to a server?',
-    a: 'Never. Pagely processes every document locally inside your browser using embedded PDF engines. A strict Content Security Policy blocks remote network connections, keeping your files strictly on your device.',
+    a: 'Never. QuickPDFTools processes every document locally inside your browser using embedded PDF engines. A strict Content Security Policy blocks remote network connections, keeping your files strictly on your device.',
   },
   {
-    q: 'Why did Lobaverse build Pagely as a free offline PDF toolkit?',
-    a: 'Most online PDF tools upload private contracts, receipts, and IDs to remote servers behind slow queues or subscriptions. Lobaverse built Pagely to show that everyday productivity software can be fast, private, and completely browser-native.',
+    q: 'Why did Lobaverse build QuickPDFTools as a free offline PDF toolkit?',
+    a: 'Most online PDF tools upload private contracts, receipts, and IDs to remote servers behind slow queues or subscriptions. Lobaverse built QuickPDFTools to show that everyday productivity software can be fast, private, and completely browser-native.',
   },
   {
     q: 'Do clean links like /merge and /sign work directly on desktop and mobile?',
@@ -75,7 +75,7 @@ export function LobaverseIntro({onOpenTool}: LobaverseIntroProps) {
             </h2>
 
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-              Pagely is a flagship release from{' '}
+              QuickPDFTools is a flagship release from{' '}
               <strong className="font-semibold text-[var(--text-primary)]">
                 Lobaverse
               </strong>

@@ -37,7 +37,7 @@ export function Header({
   return (
     <header className="sticky top-0 z-30 border-b border-[var(--border-subtle)] bg-[var(--bg-header)] backdrop-blur-sm">
       <div className="mx-auto flex h-14 max-w-[1280px] items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
-        {/* Zone 1: Single-line LOBA VERSE | PAGELY brand lockup */}
+        {/* Zone 1: Single-line LOBA VERSE | QUICKPDFTOOLS brand lockup */}
         <a
           href="/"
           onClick={(e) => {
@@ -48,7 +48,7 @@ export function Header({
             onGoHome();
           }}
           className="group inline-flex items-center gap-3 whitespace-nowrap shrink-0 cursor-pointer"
-          aria-label="Loba Verse Pagely home"
+          aria-label="Loba Verse QuickPDFTools home"
         >
           <span className="inline-flex items-baseline gap-1.5 text-[15px] uppercase tracking-[0.22em] text-[var(--text-primary)] transition-colors group-hover:text-[#2563EB] dark:group-hover:text-[#60A5FA]">
             <span className="font-bold">LOBA</span>
@@ -58,8 +58,8 @@ export function Header({
             aria-hidden="true"
             className="h-4 w-px bg-[var(--border-strong)]"
           />
-          <span className="text-[11px] font-medium uppercase tracking-[0.24em] text-[var(--text-secondary)]">
-            PAGELY
+          <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-[var(--text-secondary)]">
+            QuickPDFTools
           </span>
         </a>
 

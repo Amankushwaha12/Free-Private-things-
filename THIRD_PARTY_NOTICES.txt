@@ -1,5 +1,5 @@
 ================================================================================
-PAGELY PDF TOOLKIT — THIRD-PARTY OPEN SOURCE NOTICES
+QUICKPDFTOOLS — THIRD-PARTY OPEN SOURCE NOTICES
 ================================================================================
 
 Copyright (c) 2026 Loba Verse. All rights reserved.

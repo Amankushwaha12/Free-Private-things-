@@ -1,5 +1,5 @@
 {
-  "name": "Pagely — Offline PDF Toolkit",
+  "name": "QuickPDFTools — Offline PDF Toolkit",
   "description": "A personal, 100% offline browser-based PDF toolkit for organizing, converting, editing, signing, redacting, and comparing PDF documents with zero uploads.",
   "requestFramePermissions": ["camera"],
   "majorCapabilities": []
