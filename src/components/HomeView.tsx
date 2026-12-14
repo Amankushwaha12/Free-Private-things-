@@ -1,25 +1,54 @@
-import {ArrowRight, Search, ShieldCheck, Sparkles, X} from 'lucide-react';
+import {
+  ArrowRight,
+  Command,
+  FileUp,
+  Search,
+  ShieldCheck,
+  Sparkles,
+  X,
+} from 'lucide-react';
 import {useEffect, useMemo, useRef, useState} from 'react';
-import type {MouseEvent} from 'react';
+import type {ChangeEvent, DragEvent, MouseEvent} from 'react';
 import {CATEGORY_THEMES} from '../lib/categoryTheme';
+import {setPendingHandoff} from '../lib/fileHandoff';
+import {formatBytes} from '../lib/pdfUtils';
 import {getToolPath} from '../lib/router';
 import {CATEGORIES, TOOL_REGISTRY} from '../tools/registry';
 import type {ToolCategory, ToolDefinition} from '../types/tool';
 import {LobaverseIntro} from './LobaverseIntro';
+import {PWAInstallButton} from './PWAInstallButton';
 
 interface HomeViewProps {
   activeCategory: ToolCategory | 'all';
   onSelectCategory: (cat: ToolCategory | 'all') => void;
   onOpenTool: (toolId: string) => void;
+  onOpenCommandPalette: () => void;
 }
+
+const QUICK_DROP_TOOL_IDS = [
+  'compress',
+  'merge',
+  'split',
+  'sign',
+  'edit-pdf',
+  'redact',
+  'flatten',
+  'grayscale',
+  'resize',
+] as const;
 
 export function HomeView({
   activeCategory,
   onSelectCategory,
   onOpenTool,
+  onOpenCommandPalette,
 }: HomeViewProps) {
   const [query, setQuery] = useState('');
+  const [droppedFiles, setDroppedFiles] = useState<File[]>([]);
+  const [draggingOver, setDraggingOver] = useState(false);
+  const [dropError, setDropError] = useState<string | null>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
+  const quickFileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -56,6 +85,14 @@ export function HomeView({
     [],
   );
 
+  const quickDropTools = useMemo(
+    () =>
+      QUICK_DROP_TOOL_IDS.map((id) =>
+        TOOL_REGISTRY.find((t) => t.id === id),
+      ).filter((t): t is ToolDefinition => Boolean(t)),
+    [],
+  );
+
   const grouped = useMemo(() => {
     const map = new Map<ToolCategory, ToolDefinition[]>();
     for (const cat of CATEGORIES) {
@@ -69,6 +106,61 @@ export function HomeView({
 
   const showQuickStart = activeCategory === 'all' && !query.trim();
 
+  const handleIncomingHomeFiles = (files: File[]) => {
+    const pdfs = files.filter(
+      (f) =>
+        f.type === 'application/pdf' || f.name.toLowerCase().endsWith('.pdf'),
+    );
+    if (pdfs.length === 0) {
+      setDropError('Please drop a PDF file (.pdf). For images, open JPG to PDF.');
+      return;
+    }
+    setDropError(null);
+    if (pdfs.length >= 2) {
+      // Multiple PDFs dropped at once -> jump straight into Merge PDF!
+      setPendingHandoff(pdfs, 'merge');
+      onOpenTool('merge');
+      return;
+    }
+    setDroppedFiles(pdfs);
+  };
+
+  const handleHeroDragOver = (e: DragEvent<HTMLElement>) => {
+    if (Array.from(e.dataTransfer.types).includes('Files')) {
+      e.preventDefault();
+      setDraggingOver(true);
+    }
+  };
+
+  const handleHeroDragLeave = (e: DragEvent<HTMLElement>) => {
+    if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+      setDraggingOver(false);
+    }
+  };
+
+  const handleHeroDrop = (e: DragEvent<HTMLElement>) => {
+    e.preventDefault();
+    setDraggingOver(false);
+    const files = Array.from(e.dataTransfer.files ?? []);
+    if (files.length > 0) {
+      handleIncomingHomeFiles(files);
+    }
+  };
+
+  const handleQuickInputChange = (e: ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files ?? []);
+    if (files.length > 0) handleIncomingHomeFiles(files);
+    e.target.value = '';
+  };
+
+  const handleLaunchWithDroppedFile = (toolId: string) => {
+    if (droppedFiles.length > 0) {
+      setPendingHandoff(droppedFiles, toolId);
+      setDroppedFiles([]);
+    }
+    onOpenTool(toolId);
+  };
+
   const handleToolLinkClick = (
     e: MouseEvent<HTMLAnchorElement>,
     toolId: string,
@@ -77,13 +169,36 @@ export function HomeView({
       return;
     }
     e.preventDefault();
+    if (droppedFiles.length > 0) {
+      setPendingHandoff(droppedFiles, toolId);
+      setDroppedFiles([]);
+    }
     onOpenTool(toolId);
   };
 
   return (
     <main className="mx-auto max-w-[1280px] px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
-      {/* Clean Hero & Search */}
-      <section className="mb-10 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-8">
+      {/* Clean Hero, Universal Drop Target & Search */}
+      <section
+        onDragOver={handleHeroDragOver}
+        onDragLeave={handleHeroDragLeave}
+        onDrop={handleHeroDrop}
+        className={`mb-10 rounded-2xl border p-6 sm:p-8 transition-colors ${
+          draggingOver
+            ? 'border-[#2563EB] bg-[#EFF6FF] dark:border-[#60A5FA] dark:bg-[#172554]'
+            : 'border-[var(--border-subtle)] bg-[var(--bg-surface)]'
+        }`}
+      >
+        <input
+          ref={quickFileInputRef}
+          type="file"
+          accept=".pdf,application/pdf"
+          multiple
+          onChange={handleQuickInputChange}
+          className="sr-only"
+          aria-label="Choose a PDF file to start immediately"
+        />
+
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
             <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-semibold">
@@ -103,13 +218,23 @@ export function HomeView({
                 <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 <span>Crafted by Lobaverse</span>
               </button>
+              <PWAInstallButton variant="inline" />
             </div>
             <h1 className="text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl [text-wrap:balance]">
-              What would you like to do with your PDF?
+              {draggingOver
+                ? 'Drop your PDF here to pick a tool'
+                : 'What would you like to do with your PDF?'}
             </h1>
             <p className="mt-2.5 text-base text-[var(--text-secondary)]">
-              Pick a color-coded tool below. Every tool guides you in three simple
-              steps: pick your file, adjust options, and download.
+              Pick a color-coded tool below, or{' '}
+              <button
+                type="button"
+                onClick={() => quickFileInputRef.current?.click()}
+                className="font-semibold text-[#2563EB] underline-offset-4 hover:underline dark:text-[#60A5FA] cursor-pointer"
+              >
+                drop a PDF right here
+              </button>{' '}
+              to jump straight into any workflow.
             </p>
           </div>
 
@@ -128,10 +253,10 @@ export function HomeView({
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Find a tool (e.g. merge, sign, crop)..."
-                className="h-11 w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-subtle)] pl-10 pr-9 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-colors focus:border-[#2563EB] dark:focus:border-[#60A5FA]"
+                placeholder="Find a tool (e.g. compress, merge, sign)..."
+                className="h-11 w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-subtle)] pl-10 pr-20 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-colors focus:border-[#2563EB] dark:focus:border-[#60A5FA]"
               />
-              {query && (
+              {query ? (
                 <button
                   type="button"
                   onClick={() => setQuery('')}
@@ -140,10 +265,88 @@ export function HomeView({
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
                 </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={onOpenCommandPalette}
+                  title="Open quick command palette (Ctrl+K or Cmd+K)"
+                  className="absolute right-2.5 top-1/2 inline-flex -translate-y-1/2 items-center gap-1 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-1.5 py-0.5 font-mono text-[11px] font-semibold text-[var(--text-muted)] transition-colors hover:text-[var(--text-primary)] cursor-pointer"
+                >
+                  <Command className="h-3 w-3" aria-hidden="true" />
+                  <span>K</span>
+                </button>
               )}
             </div>
           </div>
         </div>
+
+        {/* Universal Drop-on-Home Quick Action Strip */}
+        {dropError && (
+          <div
+            role="alert"
+            className="mt-4 flex items-center justify-between gap-3 rounded-xl border border-[#FECACA] bg-[#FEF2F2] px-4 py-2.5 text-xs font-medium text-[#991B1B] dark:border-[#991B1B] dark:bg-[#450A0A] dark:text-[#FECACA]"
+          >
+            <span>{dropError}</span>
+            <button
+              type="button"
+              onClick={() => setDropError(null)}
+              aria-label="Dismiss drop error"
+              className="rounded p-0.5 hover:bg-black/5 cursor-pointer"
+            >
+              <X className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+          </div>
+        )}
+
+        {droppedFiles.length > 0 && (
+          <div className="mt-5 rounded-xl border border-[#93C5FD] bg-[#EFF6FF] p-4 dark:border-[#1E40AF] dark:bg-[#172554]">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <FileUp
+                  className="h-4 w-4 shrink-0 text-[#2563EB] dark:text-[#60A5FA]"
+                  aria-hidden="true"
+                />
+                <p className="truncate text-xs font-bold text-[var(--text-primary)]">
+                  Ready to open:{' '}
+                  <span className="font-mono font-semibold">
+                    {droppedFiles[0].name}
+                  </span>{' '}
+                  <span className="font-mono font-normal tabular-nums text-[var(--text-secondary)]">
+                    ({formatBytes(droppedFiles[0].size)})
+                  </span>
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setDroppedFiles([])}
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+              >
+                <X className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Clear</span>
+              </button>
+            </div>
+            <p className="mt-1.5 text-xs text-[var(--text-secondary)]">
+              Choose a tool below (or click any tool card on the page) to open
+              this PDF pre-loaded:
+            </p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {quickDropTools.map((tool) => {
+                const Icon = tool.icon;
+                return (
+                  <button
+                    key={`quick-${tool.id}`}
+                    type="button"
+                    onClick={() => handleLaunchWithDroppedFile(tool.id)}
+                    className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[#2563EB] hover:text-[#1D4ED8] dark:hover:border-[#60A5FA] dark:hover:text-[#93C5FD] cursor-pointer"
+                  >
+                    <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>{tool.name}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
 
         {/* Color-coded Category Filter Buttons */}
         <div
@@ -166,7 +369,9 @@ export function HomeView({
           </button>
           {CATEGORIES.map((cat) => {
             const theme = CATEGORY_THEMES[cat.id];
-            const count = TOOL_REGISTRY.filter((t) => t.category === cat.id).length;
+            const count = TOOL_REGISTRY.filter(
+              (t) => t.category === cat.id,
+            ).length;
             const selected = activeCategory === cat.id;
             return (
               <button
@@ -182,7 +387,9 @@ export function HomeView({
                 }`}
               >
                 <span>{cat.label}</span>
-                <span className="font-mono text-[11px] opacity-80">({count})</span>
+                <span className="font-mono text-[11px] tabular-nums opacity-80">
+                  ({count})
+                </span>
               </button>
             );
           })}
@@ -247,7 +454,8 @@ export function HomeView({
             No tools match &ldquo;{query}&rdquo;
           </p>
           <p className="mt-1 text-sm text-[var(--text-secondary)]">
-            Try typing a simple word like merge, split, rotate, photo, sign, black out, or compare.
+            Try typing a simple word like compress, merge, split, flatten,
+            grayscale, resize, or sign.
           </p>
           <button
             type="button"
@@ -257,7 +465,7 @@ export function HomeView({
             }}
             className="mt-4 inline-flex h-10 items-center rounded-lg bg-[#2563EB] px-4 text-sm font-semibold text-white hover:bg-[#1D4ED8] cursor-pointer"
           >
-            Show all 20 tools
+            Show all {TOOL_REGISTRY.length} tools
           </button>
         </div>
       ) : (

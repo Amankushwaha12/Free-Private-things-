@@ -7,7 +7,7 @@
   "trailingSlash": false,
   "rewrites": [
     {
-      "source": "/((?!robots\\.txt|sitemap\\.xml|favicon\\.svg|og-image\\.svg|pdf-toolkit\\.html).*)",
+      "source": "/((?!robots\\.txt|sitemap\\.xml|favicon\\.svg|og-image\\.svg|pdf-toolkit\\.html|manifest\\.webmanifest|sw\\.js|pwa-.*\\.png|apple-touch-icon\\.png).*)",
       "destination": "/index.html"
     }
   ],
@@ -30,6 +30,32 @@
       ]
     },
     {
+      "source": "/manifest.webmanifest",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/manifest+json; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/sw.js",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/javascript; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, no-store, must-revalidate"
+        }
+      ]
+    },
+    {
       "source": "/sitemap.xml",
       "headers": [
         {
@@ -43,7 +69,7 @@
       ]
     },
     {
-      "source": "/(robots\\.txt|favicon\\.svg|og-image\\.svg)",
+      "source": "/(robots\\.txt|favicon\\.svg|og-image\\.svg|pwa-.*\\.png|apple-touch-icon\\.png)",
       "headers": [
         {
           "key": "Cache-Control",

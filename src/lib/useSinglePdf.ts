@@ -1,4 +1,5 @@
 import {useCallback, useEffect, useRef, useState} from 'react';
+import {consumePendingHandoff} from './fileHandoff';
 import {
   destroyPdfJsDocument,
   friendlyPdfError,
@@ -68,6 +69,14 @@ export function useSinglePdf() {
     },
     [cleanupDoc],
   );
+
+  // Automatically pick up a PDF handed off from Home drop or another tool's "Continue with..."
+  useEffect(() => {
+    const handedOff = consumePendingHandoff();
+    if (handedOff && handedOff[0]) {
+      void loadFile(handedOff[0]);
+    }
+  }, [loadFile]);
 
   const reset = useCallback(async () => {
     abortRef.current?.abort();

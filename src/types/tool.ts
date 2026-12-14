@@ -18,11 +18,15 @@ export interface ToolProps {
   onBack: () => void;
 }
 
+export type WorkspaceLayout = 'studio' | 'compare' | 'organizer' | 'utility';
+
 export interface ToolDefinition {
   id: string;
   name: string;
   shortDescription: string;
   category: ToolCategory;
+  /** Tailored workspace layout archetype for this tool */
+  workspaceLayout: WorkspaceLayout;
   icon: LucideIcon;
   keywords: string[];
   /** Clear 3-step visual guide shown inside the tool */

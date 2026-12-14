@@ -72,7 +72,7 @@ export function DropZone({
       onDragLeave={handleDragLeave}
       onDrop={handleDrop}
       className={`group relative flex flex-col items-center justify-center rounded-2xl border-2 border-dashed transition-colors cursor-pointer select-none ${
-        compact ? 'px-5 py-6' : 'px-6 py-12 sm:py-16'
+        compact ? 'px-5 py-5' : 'px-6 py-8 sm:py-10'
       } ${
         disabled
           ? 'opacity-50 cursor-not-allowed border-[var(--border-subtle)] bg-[var(--bg-subtle)]'

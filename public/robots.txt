@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://lobaverse.com/sitemap.xml
+Sitemap: https://quickpdftools.lobaverse.com/sitemap.xml

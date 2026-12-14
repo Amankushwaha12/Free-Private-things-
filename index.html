@@ -1,30 +1,36 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src blob: 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; media-src blob:;" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src blob: 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; manifest-src 'self'; connect-src 'none'; media-src blob:;" />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>QuickPDFTools by Lobaverse – Free Offline PDF Toolkit</title>
-    <meta name="description" content="Merge, split, sign, edit, redact, and convert PDFs 100% offline in your browser with QuickPDFTools by Lobaverse. Zero uploads, zero tracking." />
+    <meta name="description" content="Merge, split, compress, sign, edit, flatten, redact, and convert PDFs 100% offline in your browser with QuickPDFTools by Lobaverse. Zero uploads, zero tracking." />
     <meta name="robots" content="index, follow" />
     <meta name="author" content="Lobaverse" />
     <meta name="theme-color" content="#2563EB" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="QuickPDF" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="canonical" href="https://lobaverse.com/" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="canonical" href="https://quickpdftools.lobaverse.com/" />
 
     <!-- OpenGraph social card metadata -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="QuickPDFTools by Lobaverse" />
     <meta property="og:title" content="QuickPDFTools by Lobaverse – Free Offline PDF Toolkit" />
     <meta property="og:description" content="Merge, split, sign, edit, redact, and convert PDFs 100% offline in your browser with QuickPDFTools by Lobaverse. Zero uploads, zero tracking." />
-    <meta property="og:url" content="https://lobaverse.com/" />
-    <meta property="og:image" content="/og-image.svg" />
+    <meta property="og:url" content="https://quickpdftools.lobaverse.com/" />
+    <meta property="og:image" content="https://quickpdftools.lobaverse.com/og-image.svg" />
 
     <!-- Twitter / X card metadata -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="QuickPDFTools by Lobaverse – Free Offline PDF Toolkit" />
     <meta name="twitter:description" content="Merge, split, sign, edit, redact, and convert PDFs 100% offline in your browser with QuickPDFTools by Lobaverse. Zero uploads, zero tracking." />
-    <meta name="twitter:image" content="/og-image.svg" />
+    <meta name="twitter:image" content="https://quickpdftools.lobaverse.com/og-image.svg" />
 
     <!-- Schema.org Structured Data (WebApplication + Organization + FAQPage) -->
     <script type="application/ld+json">
@@ -35,6 +41,7 @@
             "@type": "WebApplication",
             "name": "QuickPDFTools by Lobaverse",
             "alternateName": "QuickPDFTools Offline PDF Toolkit",
+            "url": "https://quickpdftools.lobaverse.com/",
             "applicationCategory": "UtilitiesApplication",
             "operatingSystem": "All",
             "browserRequirements": "Requires a modern browser with JavaScript and WebAssembly enabled.",
@@ -51,10 +58,16 @@
               "Remove PDF Pages",
               "Organize PDF Pages",
               "Rotate PDF",
+              "Resize and N-Up PDF",
               "JPG to PDF",
+              "Photo Collage to PDF",
               "PDF to JPG",
+              "PDF to Long Image",
+              "Text and Markdown to PDF",
+              "CSV Table to PDF",
               "Scan to PDF",
               "PDF to Markdown and Text",
+              "Grayscale PDF",
               "Add Page Numbers",
               "Watermark PDF",
               "Crop PDF",
@@ -63,6 +76,8 @@
               "Sign PDF",
               "Redact PDF",
               "Compare PDF",
+              "Flatten PDF",
+              "Compress PDF",
               "PDF Metadata Editor",
               "PDF Size and Page Inspector"
             ],

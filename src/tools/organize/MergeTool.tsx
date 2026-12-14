@@ -10,6 +10,7 @@ import {
   ClipboardPaste,
   Download,
   Eye,
+  FileArchive,
   FilePlus2,
   FolderOpen,
   GripVertical,
@@ -58,6 +59,7 @@ import {
   withFileSuffix,
   yieldToMain,
 } from '../../lib/pdfUtils';
+import {consumePendingHandoff, setPendingHandoff} from '../../lib/fileHandoff';
 import {getToolPath, navigateToToolPath} from '../../lib/router';
 import type {ToolProps} from '../../types/tool';
 import {MergePreviewModal} from './MergePreviewModal';
@@ -96,6 +98,12 @@ interface UndoSnapshot {
 }
 
 const RELATED_TOOLS = [
+  {
+    id: 'compress',
+    name: 'Compress PDF',
+    hint: 'Reduce merged file size',
+    icon: FileArchive,
+  },
   {
     id: 'split',
     name: 'Split PDF',
@@ -475,6 +483,14 @@ export function MergeTool({onBack}: ToolProps) {
       );
     }
   };
+
+  // Pick up any PDFs handed off from Home drop or another tool
+  useEffect(() => {
+    const handedOff = consumePendingHandoff('merge');
+    if (handedOff && handedOff.length > 0) {
+      void addFiles(handedOff);
+    }
+  }, [addFiles]);
 
   // Global clipboard paste support (Ctrl+V / Cmd+V)
   useEffect(() => {
@@ -1400,7 +1416,7 @@ export function MergeTool({onBack}: ToolProps) {
           )}
 
           {/* Elevated soft-depth container card */}
-          <div className="rounded-[20px] border border-[#E2E8F0] bg-[var(--bg-surface)] p-5 shadow-[0_8px_30px_rgba(37,99,235,0.06)] sm:p-10 lg:p-12 dark:border-[var(--border-subtle)] dark:shadow-[0_12px_32px_rgba(0,0,0,0.3)]">
+          <div className="rounded-[20px] border border-[#E2E8F0] bg-[var(--bg-surface)] p-4 shadow-[0_8px_30px_rgba(37,99,235,0.06)] sm:p-6 lg:p-7 dark:border-[var(--border-subtle)] dark:shadow-[0_12px_32px_rgba(0,0,0,0.3)]">
             <div
               role="button"
               tabIndex={0}
@@ -1415,7 +1431,7 @@ export function MergeTool({onBack}: ToolProps) {
               onDragOver={onMainDragOver}
               onDragLeave={onMainDragLeave}
               onDrop={onMainDrop}
-              className={`group flex min-h-[320px] flex-col items-center justify-center rounded-2xl border-2 px-6 py-8 text-center transition-all duration-200 cursor-pointer select-none ${
+              className={`group flex min-h-[250px] flex-col items-center justify-center rounded-2xl border-2 px-6 py-6 text-center transition-all duration-200 cursor-pointer select-none ${
                 isMainDragOver
                   ? 'border-solid border-[#2563EB] bg-gradient-to-b from-[#EBF2FF] to-[#F5F8FF] ring-4 ring-[#2563EB]/15 dark:border-[#60A5FA] dark:from-[#1E3A8A]/70 dark:to-[#172554] dark:ring-[#60A5FA]/20'
                   : 'border-dotted border-[#BFDBFE] bg-gradient-to-b from-[#F5F8FF] to-white hover:border-[#60A5FA] dark:border-[#1E40AF] dark:from-[#172554]/50 dark:to-[var(--bg-surface)] dark:hover:border-[#3B82F6]'
@@ -2173,6 +2189,14 @@ export function MergeTool({onBack}: ToolProps) {
                             return;
                           }
                           e.preventDefault();
+                          if (result) {
+                            const outFile = new File(
+                              [result.blob],
+                              result.fileName,
+                              {type: 'application/pdf'},
+                            );
+                            setPendingHandoff([outFile], tool.id);
+                          }
                           navigateToTool(tool.id);
                         }}
                         className="group flex items-center gap-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-3 text-left transition-all hover:border-[#2563EB] hover:bg-[var(--bg-hover)] dark:hover:border-[#60A5FA] cursor-pointer"

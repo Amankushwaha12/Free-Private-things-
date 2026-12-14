@@ -1,13 +1,19 @@
 import {useEffect, useMemo, useState} from 'react';
+import {CategoryView} from './components/CategoryView';
+import {CommandPalette} from './components/CommandPalette';
 import {Header} from './components/Header';
 import {HomeView} from './components/HomeView';
 import {LegalModal} from './components/LegalModal';
+import {OfflineIndicator} from './components/OfflineIndicator';
+import {PWAInstallButton} from './components/PWAInstallButton';
 import {ActiveToolContext, CATEGORY_THEMES} from './lib/categoryTheme';
 import {LEGAL_COPYRIGHT_OWNER} from './lib/legalNotices';
 import {
-  getToolIdFromLocation,
+  getRouteFromLocation,
+  navigateToCategoryPath,
   navigateToToolPath,
-  subscribeToRouteChange,
+  subscribeToAppRoute,
+  type AppRoute,
 } from './lib/router';
 import {syncRouteSeo} from './lib/seo';
 import {
@@ -17,7 +23,8 @@ import {
   type PatternId,
   type ThemeId,
 } from './lib/themes';
-import {getToolById} from './tools/registry';
+import {registerOfflineServiceWorker} from './lib/usePWAInstall';
+import {getCategoryById, getToolById} from './tools/registry';
 import type {ToolCategory} from './types/tool';
 
 export default function App() {
@@ -26,61 +33,89 @@ export default function App() {
     loadSavedPattern(),
   );
 
-  const [activeCategory, setActiveCategory] = useState<ToolCategory | 'all'>('all');
-  const [activeToolId, setActiveToolId] = useState<string | null>(() =>
-    getToolIdFromLocation(),
-  );
+  const [homeCategoryFilter, setHomeCategoryFilter] = useState<
+    ToolCategory | 'all'
+  >('all');
+  const [route, setRoute] = useState<AppRoute>(() => getRouteFromLocation());
   const [legalOpen, setLegalOpen] = useState(false);
+  const [paletteOpen, setPaletteOpen] = useState(false);
+
+  useEffect(() => {
+    registerOfflineServiceWorker();
+  }, []);
 
   useEffect(() => {
     applyThemeAndPattern(themeId, patternId);
   }, [themeId, patternId]);
 
   useEffect(() => {
-    return subscribeToRouteChange((toolId) => {
-      setActiveToolId(toolId);
+    return subscribeToAppRoute((nextRoute) => {
+      setRoute(nextRoute);
       window.scrollTo({top: 0, behavior: 'auto'});
     });
   }, []);
 
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setPaletteOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
   const openTool = (toolId: string) => {
-    setActiveToolId(toolId);
+    setRoute({kind: 'tool', toolId});
     navigateToToolPath(toolId);
     window.scrollTo({top: 0, behavior: 'auto'});
   };
 
+  const openCategoryPage = (category: ToolCategory) => {
+    setRoute({kind: 'category', category});
+    navigateToCategoryPath(category);
+    window.scrollTo({top: 0, behavior: 'auto'});
+  };
+
   const goHome = () => {
-    setActiveToolId(null);
+    setHomeCategoryFilter('all');
+    setRoute({kind: 'home'});
     navigateToToolPath(null);
     window.scrollTo({top: 0, behavior: 'auto'});
   };
 
-  const selectCategory = (cat: ToolCategory | 'all') => {
-    setActiveCategory(cat);
-    if (activeToolId) {
-      goHome();
-    }
-  };
+  const activeToolId = route.kind === 'tool' ? route.toolId : null;
+  const activeCategoryPage = route.kind === 'category' ? route.category : null;
 
   const activeTool = getToolById(activeToolId) ?? null;
+  const activeCategoryMeta = getCategoryById(activeCategoryPage) ?? null;
   const ToolComponent = activeTool?.component ?? null;
 
   useEffect(() => {
-    syncRouteSeo(activeTool);
-  }, [activeTool]);
+    syncRouteSeo(activeTool, activeCategoryMeta);
+  }, [activeTool, activeCategoryMeta]);
 
   const activeContext = useMemo(
     () => ({
       tool: activeTool,
       theme: activeTool
         ? CATEGORY_THEMES[activeTool.category]
-        : CATEGORY_THEMES.organize,
+        : activeCategoryPage
+          ? CATEGORY_THEMES[activeCategoryPage]
+          : CATEGORY_THEMES.organize,
     }),
-    [activeTool],
+    [activeTool, activeCategoryPage],
   );
 
+  const isToolActive = Boolean(ToolComponent && activeTool);
+
   return (
-    <div className="relative min-h-screen text-[var(--text-primary)] transition-colors duration-150">
+    <div
+      className={`relative text-[var(--text-primary)] transition-colors duration-150 ${
+        isToolActive ? 'h-[100dvh] overflow-hidden' : 'min-h-screen'
+      }`}
+    >
       {/* Subtle royalty-free procedural geometric background pattern */}
       <div
         aria-hidden="true"
@@ -88,63 +123,108 @@ export default function App() {
         data-pattern={patternId}
       />
 
-      <div className="relative z-10 flex min-h-screen flex-col">
+      <div
+        className={`relative z-10 flex flex-col ${
+          isToolActive ? 'h-full min-h-0 overflow-hidden' : 'min-h-screen'
+        }`}
+      >
         <Header
           themeId={themeId}
           patternId={patternId}
           onSelectTheme={setThemeId}
           onSelectPattern={setPatternId}
-          activeCategory={activeCategory}
+          activeCategory={homeCategoryFilter}
+          activeCategoryPage={activeCategoryPage}
           activeToolId={activeToolId}
           activeToolCategory={activeTool?.category ?? null}
-          onSelectCategory={selectCategory}
+          onOpenCategoryPage={openCategoryPage}
+          onOpenTool={openTool}
           onGoHome={goHome}
         />
 
-        <div className="flex-1">
+        <div
+          className={
+            isToolActive
+              ? 'flex-1 min-h-0 flex flex-col overflow-hidden'
+              : 'flex-1'
+          }
+        >
           <ActiveToolContext.Provider value={activeContext}>
             {ToolComponent && activeTool ? (
               <ToolComponent key={activeTool.id} onBack={goHome} />
+            ) : activeCategoryPage ? (
+              <CategoryView
+                key={`cat-page-${activeCategoryPage}`}
+                category={activeCategoryPage}
+                onOpenTool={openTool}
+                onOpenCategoryPage={openCategoryPage}
+                onGoHome={goHome}
+              />
             ) : (
               <HomeView
-                activeCategory={activeCategory}
-                onSelectCategory={selectCategory}
+                activeCategory={homeCategoryFilter}
+                onSelectCategory={setHomeCategoryFilter}
                 onOpenTool={openTool}
+                onOpenCommandPalette={() => setPaletteOpen(true)}
               />
             )}
           </ActiveToolContext.Provider>
         </div>
 
-        {/* Persistent offline privacy & legal compliance footer */}
-        <footer className="mt-12 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]/85 backdrop-blur-xs">
-          <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-3 px-4 py-5 text-xs text-[var(--text-muted)] sm:px-6 lg:px-8">
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-              <span className="font-medium text-[var(--text-secondary)]">
-                &copy; {new Date().getFullYear()} {LEGAL_COPYRIGHT_OWNER}
-              </span>
-              <span aria-hidden="true">&middot;</span>
-              <span>100% offline in your browser · Zero uploads · Zero tracking</span>
+        {/* Persistent offline privacy & legal compliance footer (shown on Home & Category Hub pages) */}
+        {!isToolActive && (
+          <footer className="mt-12 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]/85 backdrop-blur-xs">
+            <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-3 px-4 py-5 text-xs text-[var(--text-muted)] sm:px-6 lg:px-8">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <span className="font-medium text-[var(--text-secondary)]">
+                  &copy; {new Date().getFullYear()} {LEGAL_COPYRIGHT_OWNER}
+                </span>
+                <span aria-hidden="true">&middot;</span>
+                <span>100% offline in your browser · Zero uploads · Zero tracking</span>
+              </div>
+              <div className="flex flex-wrap items-center gap-4">
+                <PWAInstallButton variant="footer" />
+                <button
+                  type="button"
+                  onClick={() => setPaletteOpen(true)}
+                  className="font-semibold text-[var(--text-secondary)] underline-offset-4 transition-colors hover:text-[#2563EB] hover:underline dark:hover:text-[#60A5FA] cursor-pointer"
+                >
+                  Quick Jump (Ctrl+K)
+                </button>
+                <a
+                  href="https://lobaverse.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-[#2563EB] underline-offset-4 transition-colors hover:underline dark:text-[#60A5FA]"
+                >
+                  Visit Lobaverse
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setLegalOpen(true)}
+                  className="font-semibold text-[var(--text-secondary)] underline-offset-4 transition-colors hover:text-[#2563EB] hover:underline dark:hover:text-[#60A5FA] cursor-pointer"
+                >
+                  Legal &amp; Open Source Licences
+                </button>
+              </div>
             </div>
-            <div className="flex flex-wrap items-center gap-4">
-              <a
-                href="https://lobaverse.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-semibold text-[#2563EB] underline-offset-4 transition-colors hover:underline dark:text-[#60A5FA]"
-              >
-                Visit Lobaverse
-              </a>
-              <button
-                type="button"
-                onClick={() => setLegalOpen(true)}
-                className="font-semibold text-[var(--text-secondary)] underline-offset-4 transition-colors hover:text-[#2563EB] hover:underline dark:hover:text-[#60A5FA] cursor-pointer"
-              >
-                Legal &amp; Open Source Licences
-              </button>
-            </div>
-          </div>
-        </footer>
+          </footer>
+        )}
       </div>
+
+      <CommandPalette
+        open={paletteOpen}
+        onClose={() => setPaletteOpen(false)}
+        activeToolId={activeToolId}
+        themeId={themeId}
+        patternId={patternId}
+        onOpenTool={openTool}
+        onGoHome={goHome}
+        onSelectTheme={setThemeId}
+        onSelectPattern={setPatternId}
+      />
+
+      <OfflineIndicator />
 
       <LegalModal open={legalOpen} onClose={() => setLegalOpen(false)} />
     </div>
