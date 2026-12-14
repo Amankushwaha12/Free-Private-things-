@@ -31,7 +31,7 @@ const TEMPLATES: Array<{label: string; title: string; body: string}> = [
     body: `# Project Sync Notes
 
 Date: Today
-Prepared with QuickPDFTools (100% Offline)
+Prepared with PDF by Lobaverse (100% Offline)
 
 ## Key Decisions
 - Finalized release checklist for Q4 launch

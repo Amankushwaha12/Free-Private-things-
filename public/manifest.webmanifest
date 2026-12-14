@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "QuickPDFTools by Lobaverse",
-  "short_name": "QuickPDF",
-  "description": "24 free offline PDF tools in your browser — merge, compress, split, sign, redact, flatten, resize, and convert with zero uploads.",
+  "name": "PDF by Lobaverse",
+  "short_name": "PDF",
+  "description": "28 free offline PDF tools in your browser — merge, compress, split, sign, redact, flatten, resize, and convert with zero uploads.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

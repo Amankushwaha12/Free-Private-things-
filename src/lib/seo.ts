@@ -1,10 +1,10 @@
 import type {CategoryMeta, ToolDefinition} from '../types/tool';
 import {getToolFaqs} from './toolFaqs';
 
-const SITE_NAME = 'QuickPDFTools by Lobaverse';
-const DEFAULT_TITLE = 'QuickPDFTools by Lobaverse – Free Offline PDF Toolkit';
+const SITE_NAME = 'PDF by Lobaverse';
+const DEFAULT_TITLE = 'PDF by Lobaverse – Free Offline PDF Toolkit';
 const DEFAULT_DESCRIPTION =
-  'Merge, split, compress, sign, edit, flatten, redact, and convert PDFs 100% offline in your browser with QuickPDFTools by Lobaverse. Zero uploads, zero tracking.';
+  'Merge, split, compress, sign, edit, flatten, redact, and convert PDFs 100% offline in your browser with PDF by Lobaverse. Zero uploads, zero tracking.';
 
 function setMetaTag(
   selector: string,
@@ -38,7 +38,7 @@ function setRouteJsonLd(
   categoryMeta: CategoryMeta | null,
   canonicalUrl: string,
 ): void {
-  const id = 'quickpdftools-route-jsonld';
+  const id = 'lobaverse-pdf-route-jsonld';
   let script = document.head.querySelector<HTMLScriptElement>(`#${id}`);
   if (!tool && !categoryMeta) {
     script?.remove();
@@ -56,7 +56,7 @@ function setRouteJsonLd(
     window.location.protocol === 'http:' ||
     window.location.protocol === 'https:'
       ? window.location.origin
-      : 'https://quickpdftools.lobaverse.com';
+      : 'https://pdf.tools.lobaverse.com';
 
   if (categoryMeta && !tool) {
     const data = {
@@ -74,7 +74,7 @@ function setRouteJsonLd(
             {
               '@type': 'ListItem',
               position: 1,
-              name: 'QuickPDFTools',
+              name: 'PDF',
               item: `${origin}/`,
             },
             {
@@ -120,7 +120,7 @@ function setRouteJsonLd(
           {
             '@type': 'ListItem',
             position: 1,
-            name: 'QuickPDFTools',
+            name: 'PDF',
             item: `${origin}/`,
           },
           {
@@ -164,9 +164,9 @@ export function syncRouteSeo(
       ? `${categoryMeta.label} PDF Tools Offline – ${SITE_NAME}`
       : DEFAULT_TITLE;
   const description = tool
-    ? `${tool.shortDescription} Use ${tool.name} 100% locally in your browser with QuickPDFTools by Lobaverse — zero uploads and complete privacy.`
+    ? `${tool.shortDescription} Use ${tool.name} 100% locally in your browser with PDF by Lobaverse — zero uploads and complete privacy.`
     : categoryMeta
-      ? `${categoryMeta.description} Use all ${categoryMeta.label} PDF tools 100% offline in your browser with QuickPDFTools by Lobaverse.`
+      ? `${categoryMeta.description} Use all ${categoryMeta.label} PDF tools 100% offline in your browser with PDF by Lobaverse.`
       : DEFAULT_DESCRIPTION;
 
   const isHttp =
@@ -175,10 +175,10 @@ export function syncRouteSeo(
   const canonicalUrl = isHttp
     ? `${window.location.origin}${window.location.pathname}`
     : tool
-      ? `https://quickpdftools.lobaverse.com/${tool.id}`
+      ? `https://pdf.tools.lobaverse.com/${tool.id}`
       : categoryMeta
-        ? `https://quickpdftools.lobaverse.com/category/${categoryMeta.id}`
-        : 'https://quickpdftools.lobaverse.com/';
+        ? `https://pdf.tools.lobaverse.com/category/${categoryMeta.id}`
+        : 'https://pdf.tools.lobaverse.com/';
 
   document.title = title;
 

@@ -96,7 +96,7 @@ export function CommandPalette({
         key: 'nav-home',
         group: 'Navigation',
         label: 'All PDF Tools',
-        subtitle: 'Return to QuickPDFTools home screen',
+        subtitle: 'Return to PDF home screen',
         kind: 'home',
         onSelect: () => {
           onGoHome();

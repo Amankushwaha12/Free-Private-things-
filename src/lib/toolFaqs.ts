@@ -22,7 +22,7 @@ const TOOL_SPECIFIC_FAQS: Record<string, ToolFaqItem[]> = {
     {
       question: 'How are multiple split PDFs downloaded?',
       answer:
-        'When your split creates more than one file, QuickPDFTools bundles all output PDFs neatly into a single ZIP archive created locally in your browser.',
+        'When your split creates more than one file, PDF bundles all output PDFs neatly into a single ZIP archive created locally in your browser.',
     },
     {
       question: 'Can I split a PDF into individual single-page files?',
@@ -34,7 +34,7 @@ const TOOL_SPECIFIC_FAQS: Record<string, ToolFaqItem[]> = {
     {
       question: 'Does extracting pages modify my original PDF file?',
       answer:
-        'No. Your original file stays untouched on your device and QuickPDFTools generates a brand-new PDF containing only the pages you selected.',
+        'No. Your original file stays untouched on your device and PDF generates a brand-new PDF containing only the pages you selected.',
     },
     {
       question: 'Can I type custom ranges instead of clicking thumbnails?',
@@ -75,7 +75,7 @@ const TOOL_SPECIFIC_FAQS: Record<string, ToolFaqItem[]> = {
     {
       question: 'Will rotated pages stay upright in every PDF viewer?',
       answer:
-        'Yes. QuickPDFTools updates each page rotation value directly inside the PDF structure so every viewer displays it upright.',
+        'Yes. PDF updates each page rotation value directly inside the PDF structure so every viewer displays it upright.',
     },
   ],
   resize: [
@@ -111,7 +111,7 @@ const TOOL_SPECIFIC_FAQS: Record<string, ToolFaqItem[]> = {
     {
       question: 'What happens if I add more photos than fit on one collage template?',
       answer:
-        'QuickPDFTools automatically creates extra collage pages using the same style and grid, lets you drag photos to swap slots, and exports either a multi-page PDF or the current page as a PNG.',
+        'PDF automatically creates extra collage pages using the same style and grid, lets you drag photos to swap slots, and exports either a multi-page PDF or the current page as a PNG.',
     },
   ],
   'pdf-to-jpg': [
@@ -135,7 +135,7 @@ const TOOL_SPECIFIC_FAQS: Record<string, ToolFaqItem[]> = {
     {
       question: 'What happens if my PDF has many pages?',
       answer:
-        'QuickPDFTools automatically scales tall outputs safely within browser canvas limits so the stitched image stays crisp without crashing.',
+        'PDF automatically scales tall outputs safely within browser canvas limits so the stitched image stays crisp without crashing.',
     },
   ],
   'text-to-pdf': [
@@ -274,7 +274,7 @@ const TOOL_SPECIFIC_FAQS: Record<string, ToolFaqItem[]> = {
     {
       question: 'Is redacted text truly removed or just covered by a black box?',
       answer:
-        'QuickPDFTools permanently burns redactions into rasterized page output so the underlying private text cannot be copied or recovered.',
+        'PDF permanently burns redactions into rasterized page output so the underlying private text cannot be copied or recovered.',
     },
     {
       question: 'Can I automatically redact every match of a name or email?',
@@ -315,7 +315,7 @@ const TOOL_SPECIFIC_FAQS: Record<string, ToolFaqItem[]> = {
     {
       question: 'Will Compress PDF tell me how much space I saved?',
       answer:
-        'Yes. As soon as compression finishes, QuickPDFTools shows the exact original size, new size, and percentage saved.',
+        'Yes. As soon as compression finishes, PDF shows the exact original size, new size, and percentage saved.',
     },
   ],
   metadata: [
@@ -347,13 +347,13 @@ const TOOL_SPECIFIC_FAQS: Record<string, ToolFaqItem[]> = {
 export function getToolFaqs(tool: ToolDefinition): ToolFaqItem[] {
   const specific = TOOL_SPECIFIC_FAQS[tool.id] ?? [
     {
-      question: `How does ${tool.name} work in QuickPDFTools?`,
+      question: `How does ${tool.name} work in PDF?`,
       answer: `${tool.shortDescription} All processing runs directly in your browser using local Web Workers and WebAssembly.`,
     },
     {
       question: `Is ${tool.name} free to use with no watermarks?`,
       answer:
-        'Yes. Every tool in QuickPDFTools by Lobaverse is free with no account sign-up, no file limits, and no added branding.',
+        'Yes. Every tool in PDF by Lobaverse is free with no account sign-up, no file limits, and no added branding.',
     },
   ];
 
@@ -362,7 +362,7 @@ export function getToolFaqs(tool: ToolDefinition): ToolFaqItem[] {
     {
       question: `Are my files uploaded when I use ${tool.name}?`,
       answer:
-        'Never. QuickPDFTools runs 100% offline in your browser with a strict Content Security Policy (connect-src none) that blocks all external uploads.',
+        'Never. PDF runs 100% offline in your browser with a strict Content Security Policy (connect-src none) that blocks all external uploads.',
     },
   ];
 }

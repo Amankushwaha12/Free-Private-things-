@@ -61,7 +61,7 @@ export function PWAInstallButton({variant = 'inline'}: PWAInstallButtonProps) {
                   id="ios-install-title"
                   className="text-base font-bold text-[var(--text-primary)]"
                 >
-                  Install QuickPDFTools on iPhone or iPad
+                  Install PDF on iPhone or iPad
                 </h3>
                 <button
                   type="button"
@@ -89,7 +89,7 @@ export function PWAInstallButton({variant = 'inline'}: PWAInstallButtonProps) {
                   .
                 </li>
                 <li>
-                  Launch QuickPDFTools anytime — all 28 tools work completely
+                  Launch PDF anytime — all 28 tools work completely
                   offline.
                 </li>
               </ol>

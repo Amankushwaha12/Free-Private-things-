@@ -1,4 +1,4 @@
-const CACHE_NAME = 'quickpdftools-shell-v1';
+const CACHE_NAME = 'lobaverse-pdf-shell-v1';
 const PRECACHE_URLS = [
   '/',
   '/index.html',
