@@ -3,11 +3,10 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "cleanUrls": true,
   "trailingSlash": false,
   "rewrites": [
     {
-      "source": "/((?!robots\\.txt|sitemap\\.xml|favicon\\.svg|og-image\\.svg|pdf-toolkit\\.html|manifest\\.webmanifest|sw\\.js|pwa-.*\\.png|apple-touch-icon\\.png).*)",
+      "source": "/(.*)",
       "destination": "/index.html"
     }
   ],
@@ -69,7 +68,20 @@
       ]
     },
     {
-      "source": "/(robots\\.txt|favicon\\.svg|og-image\\.svg|pwa-.*\\.png|apple-touch-icon\\.png)",
+      "source": "/robots.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
+      "source": "/(favicon\\.svg|og-image\\.svg|pwa-.*\\.png|apple-touch-icon\\.png)",
       "headers": [
         {
           "key": "Cache-Control",

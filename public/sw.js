@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lobaverse-pdf-shell-v1';
+const CACHE_NAME = 'lobaverse-pdf-shell-v2';
 const PRECACHE_URLS = [
   '/',
   '/index.html',
@@ -9,6 +9,8 @@ const PRECACHE_URLS = [
   '/pwa-maskable-512x512.png',
   '/apple-touch-icon.png',
 ];
+
+const STATIC_EXT_RE = /\.(xml|txt|json|webmanifest|svg|png|jpe?g|webp|ico|js|css|wasm)$/i;
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -41,13 +43,19 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
+  // Never intercept or overwrite /index.html cache with static XML/TXT files
+  if (url.pathname === '/sitemap.xml' || url.pathname === '/robots.txt') {
+    return;
+  }
+
   // For clean SPA navigation routes (/merge, /compress, /sign, etc.), try network
   // first and seamlessly serve cached index.html when offline.
-  if (req.mode === 'navigate') {
+  if (req.mode === 'navigate' && !STATIC_EXT_RE.test(url.pathname)) {
     event.respondWith(
       fetch(req)
         .then((res) => {
-          if (res.ok) {
+          const contentType = res.headers.get('content-type') || '';
+          if (res.ok && contentType.includes('text/html')) {
             const copy = res.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put('/index.html', copy));
           }
