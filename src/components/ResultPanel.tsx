@@ -15,7 +15,7 @@ import {
 import {useContext, useEffect} from 'react';
 import {useActiveToolTheme, WorkspaceDoneContext} from '../lib/categoryTheme';
 import {setPendingHandoff} from '../lib/fileHandoff';
-import {downloadBlob, formatBytes} from '../lib/pdfUtils';
+import {downloadBlob, formatBytes} from '../lib/formatHelpers';
 import {getToolPath, navigateToToolPath} from '../lib/router';
 import type {OutputFile} from '../types/tool';
 

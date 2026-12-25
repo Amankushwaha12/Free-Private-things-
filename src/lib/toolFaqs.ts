@@ -92,14 +92,14 @@ const TOOL_SPECIFIC_FAQS: Record<string, ToolFaqItem[]> = {
   ],
   'jpg-to-pdf': [
     {
-      question: 'Which image formats can I convert to PDF?',
+      question: 'Which filters and rotation controls are included?',
       answer:
-        'You can combine JPG, PNG, WebP, GIF, and BMP images in any order into one PDF document.',
+        'Preview and export images with Original, Clean Scan, Crisp B&W, Grayscale, Enhance, Warm, Sepia, or Invert filters, plus individual or bulk 90° rotation and a live Before/After preview toggle.',
     },
     {
-      question: 'How do I avoid white borders around my photos?',
+      question: 'Can I switch from Portrait to Landscape, Auto, or Fit image?',
       answer:
-        'Select the "Fit image" page size option so each PDF page matches the exact dimensions of its photo.',
+        'Yes. JPG to PDF defaults cleanly to A4 Portrait, and you can open Advanced options to switch to Landscape, Auto orientation, Letter/Legal/A5/Square/Fit image, Fill & Crop mode, margins, background color, and JPEG compression.',
     },
   ],
   'collage-to-pdf': [

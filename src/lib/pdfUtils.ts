@@ -2,13 +2,7 @@ import JSZip from 'jszip';
 import {PDFDocument, rgb} from 'pdf-lib';
 import {friendlyPdfError} from './pdfjs';
 
-export function formatBytes(bytes: number): string {
-  if (!Number.isFinite(bytes) || bytes < 0) return '0 B';
-  if (bytes < 1024) return `${bytes} B`;
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-  if (bytes < 1024 * 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
-  return `${(bytes / (1024 * 1024 * 1024)).toFixed(2)} GB`;
-}
+export {downloadBlob, formatBytes} from './formatHelpers';
 
 export function withFileSuffix(
   originalName: string,
@@ -20,24 +14,6 @@ export function withFileSuffix(
   const ext = newExt ?? (lastDot > 0 ? originalName.slice(lastDot) : '.pdf');
   const cleanExt = ext.startsWith('.') ? ext : `.${ext}`;
   return `${base}${suffix}${cleanExt}`;
-}
-
-/**
- * Triggers a browser download using a Blob URL and revokes it cleanly afterward.
- */
-export function downloadBlob(blob: Blob, fileName: string): void {
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = fileName;
-  a.rel = 'noopener';
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  // Revoke asynchronously after download handoff so Safari/Firefox never cancel early
-  window.setTimeout(() => {
-    URL.revokeObjectURL(url);
-  }, 4000);
 }
 
 /**

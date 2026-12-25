@@ -9,7 +9,7 @@ import {useMemo, useRef, useState} from 'react';
 import type {ChangeEvent, DragEvent, MouseEvent} from 'react';
 import {CATEGORY_THEMES} from '../lib/categoryTheme';
 import {setPendingHandoff} from '../lib/fileHandoff';
-import {formatBytes} from '../lib/pdfUtils';
+import {formatBytes} from '../lib/formatHelpers';
 import {getCategoryPath, getToolPath} from '../lib/router';
 import {CATEGORIES, TOOL_REGISTRY} from '../tools/registry';
 import type {ToolCategory, WorkspaceLayout} from '../types/tool';

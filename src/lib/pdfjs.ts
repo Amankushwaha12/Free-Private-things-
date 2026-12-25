@@ -1,22 +1,19 @@
 import * as pdfjsLib from 'pdfjs-dist';
 import type {PDFDocumentProxy} from 'pdfjs-dist';
-// Bundle pdf.js worker source directly as a raw string so we can instantiate
-// a Blob URL worker that works offline and from file:// with zero network calls.
-import pdfWorkerRaw from 'pdfjs-dist/build/pdf.worker.min.mjs?raw';
+// Serve pdf.js worker as its own hashed, same-origin cached asset so it is
+// never downloaded until a user opens a PDF (zero remote requests).
+import pdfWorkerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 import type {PdfDocumentMeta, PdfPageInfo} from '../types/tool';
 
 let workerInitialized = false;
-let workerBlobUrl: string | null = null;
 
 export function initPdfJsWorker(): void {
   if (workerInitialized) return;
   try {
-    const blob = new Blob([pdfWorkerRaw], {type: 'text/javascript'});
-    workerBlobUrl = URL.createObjectURL(blob);
-    pdfjsLib.GlobalWorkerOptions.workerSrc = workerBlobUrl;
-    workerInitialized = true;
+    pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
   } catch {
-    // Fallback: pdf.js will run in main-thread fake-worker mode if Blob Worker fails
+    // Fallback: pdf.js will run in main-thread fake-worker mode if needed
+  } finally {
     workerInitialized = true;
   }
 }

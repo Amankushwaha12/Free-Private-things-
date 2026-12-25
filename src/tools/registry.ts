@@ -28,35 +28,93 @@ import {
   Tags,
   Trash2,
 } from 'lucide-react';
+import {lazy} from 'react';
 import type {CategoryMeta, ToolDefinition} from '../types/tool';
-import {CollageToPdfTool} from './convert/CollageToPdfTool';
-import {CsvToPdfTool} from './convert/CsvToPdfTool';
-import {GrayscaleTool} from './convert/GrayscaleTool';
-import {JpgToPdfTool} from './convert/JpgToPdfTool';
-import {PdfToJpgTool} from './convert/PdfToJpgTool';
-import {PdfToLongImageTool} from './convert/PdfToLongImageTool';
-import {PdfToMarkdownTool} from './convert/PdfToMarkdownTool';
-import {ScanToPdfTool} from './convert/ScanToPdfTool';
-import {TextToPdfTool} from './convert/TextToPdfTool';
-import {CropTool} from './edit/CropTool';
-import {EditPdfTool} from './edit/EditPdfTool';
-import {FormsTool} from './edit/FormsTool';
-import {PageNumbersTool} from './edit/PageNumbersTool';
-import {SignPdfTool} from './edit/SignPdfTool';
-import {WatermarkTool} from './edit/WatermarkTool';
-import {ExtractTool} from './organize/ExtractTool';
-import {MergeTool} from './organize/MergeTool';
-import {OrganizeTool} from './organize/OrganizeTool';
-import {RemoveTool} from './organize/RemoveTool';
-import {ResizeNUpTool} from './organize/ResizeNUpTool';
-import {RotateTool} from './organize/RotateTool';
-import {SplitTool} from './organize/SplitTool';
-import {CompareTool} from './security/CompareTool';
-import {FlattenTool} from './security/FlattenTool';
-import {RedactTool} from './security/RedactTool';
-import {CompressTool} from './utilities/CompressTool';
-import {InspectTool} from './utilities/InspectTool';
-import {MetadataTool} from './utilities/MetadataTool';
+
+const CollageToPdfTool = lazy(() =>
+  import('./convert/CollageToPdfTool').then((m) => ({default: m.CollageToPdfTool})),
+);
+const CsvToPdfTool = lazy(() =>
+  import('./convert/CsvToPdfTool').then((m) => ({default: m.CsvToPdfTool})),
+);
+const GrayscaleTool = lazy(() =>
+  import('./convert/GrayscaleTool').then((m) => ({default: m.GrayscaleTool})),
+);
+const JpgToPdfTool = lazy(() =>
+  import('./convert/JpgToPdfTool').then((m) => ({default: m.JpgToPdfTool})),
+);
+const PdfToJpgTool = lazy(() =>
+  import('./convert/PdfToJpgTool').then((m) => ({default: m.PdfToJpgTool})),
+);
+const PdfToLongImageTool = lazy(() =>
+  import('./convert/PdfToLongImageTool').then((m) => ({default: m.PdfToLongImageTool})),
+);
+const PdfToMarkdownTool = lazy(() =>
+  import('./convert/PdfToMarkdownTool').then((m) => ({default: m.PdfToMarkdownTool})),
+);
+const ScanToPdfTool = lazy(() =>
+  import('./convert/ScanToPdfTool').then((m) => ({default: m.ScanToPdfTool})),
+);
+const TextToPdfTool = lazy(() =>
+  import('./convert/TextToPdfTool').then((m) => ({default: m.TextToPdfTool})),
+);
+const CropTool = lazy(() =>
+  import('./edit/CropTool').then((m) => ({default: m.CropTool})),
+);
+const EditPdfTool = lazy(() =>
+  import('./edit/EditPdfTool').then((m) => ({default: m.EditPdfTool})),
+);
+const FormsTool = lazy(() =>
+  import('./edit/FormsTool').then((m) => ({default: m.FormsTool})),
+);
+const PageNumbersTool = lazy(() =>
+  import('./edit/PageNumbersTool').then((m) => ({default: m.PageNumbersTool})),
+);
+const SignPdfTool = lazy(() =>
+  import('./edit/SignPdfTool').then((m) => ({default: m.SignPdfTool})),
+);
+const WatermarkTool = lazy(() =>
+  import('./edit/WatermarkTool').then((m) => ({default: m.WatermarkTool})),
+);
+const ExtractTool = lazy(() =>
+  import('./organize/ExtractTool').then((m) => ({default: m.ExtractTool})),
+);
+const MergeTool = lazy(() =>
+  import('./organize/MergeTool').then((m) => ({default: m.MergeTool})),
+);
+const OrganizeTool = lazy(() =>
+  import('./organize/OrganizeTool').then((m) => ({default: m.OrganizeTool})),
+);
+const RemoveTool = lazy(() =>
+  import('./organize/RemoveTool').then((m) => ({default: m.RemoveTool})),
+);
+const ResizeNUpTool = lazy(() =>
+  import('./organize/ResizeNUpTool').then((m) => ({default: m.ResizeNUpTool})),
+);
+const RotateTool = lazy(() =>
+  import('./organize/RotateTool').then((m) => ({default: m.RotateTool})),
+);
+const SplitTool = lazy(() =>
+  import('./organize/SplitTool').then((m) => ({default: m.SplitTool})),
+);
+const CompareTool = lazy(() =>
+  import('./security/CompareTool').then((m) => ({default: m.CompareTool})),
+);
+const FlattenTool = lazy(() =>
+  import('./security/FlattenTool').then((m) => ({default: m.FlattenTool})),
+);
+const RedactTool = lazy(() =>
+  import('./security/RedactTool').then((m) => ({default: m.RedactTool})),
+);
+const CompressTool = lazy(() =>
+  import('./utilities/CompressTool').then((m) => ({default: m.CompressTool})),
+);
+const InspectTool = lazy(() =>
+  import('./utilities/InspectTool').then((m) => ({default: m.InspectTool})),
+);
+const MetadataTool = lazy(() =>
+  import('./utilities/MetadataTool').then((m) => ({default: m.MetadataTool})),
+);
 
 export const CATEGORIES: CategoryMeta[] = [
   {
@@ -184,13 +242,24 @@ export const TOOL_REGISTRY: ToolDefinition[] = [
   {
     id: 'jpg-to-pdf',
     name: 'JPG to PDF',
-    shortDescription: 'Turn photos or screenshots (JPG, PNG, WebP) into a PDF.',
+    shortDescription: 'Convert images to PDF with live preview, filters, rotation, and Portrait defaults.',
     category: 'convert',
-    workspaceLayout: 'organizer',
+    workspaceLayout: 'studio',
     icon: FileImage,
-    keywords: ['png', 'webp', 'bmp', 'gif', 'images to pdf', 'photo'],
-    steps: ['Pick your images', 'Set order & page size', 'Download PDF'],
-    tip: 'Drag images into the order you want. Choose "Fit image" if you do not want white borders.',
+    keywords: [
+      'png',
+      'webp',
+      'bmp',
+      'gif',
+      'images to pdf',
+      'photo',
+      'filter',
+      'scan',
+      'rotate',
+      'portrait',
+    ],
+    steps: ['Pick your images', 'Preview, filter & rotate', 'Download PDF'],
+    tip: 'Pages default to A4 Portrait with a live WYSIWYG output preview. Open Advanced options for Landscape, Auto orientation, custom margins, fit mode, and brightness/contrast.',
     popular: true,
     component: JpgToPdfTool,
   },

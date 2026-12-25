@@ -6,7 +6,11 @@
   "trailingSlash": false,
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/category/(organize|convert|edit|security|utilities)",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/(merge|split|extract|remove|organize|rotate|resize|jpg-to-pdf|collage-to-pdf|pdf-to-jpg|pdf-to-long-image|text-to-pdf|csv-to-pdf|scan-to-pdf|pdf-to-markdown|grayscale|page-numbers|watermark|crop|edit-pdf|forms|sign|redact|compare|flatten|compress|metadata|inspect)",
       "destination": "/index.html"
     }
   ],
@@ -29,6 +33,24 @@
       ]
     },
     {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(|index\\.html)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
       "source": "/manifest.webmanifest",
       "headers": [
         {
@@ -37,7 +59,7 @@
         },
         {
           "key": "Cache-Control",
-          "value": "public, max-age=3600, stale-while-revalidate=86400"
+          "value": "public, max-age=86400, s-maxage=86400, stale-while-revalidate=604800"
         }
       ]
     },
@@ -50,7 +72,7 @@
         },
         {
           "key": "Cache-Control",
-          "value": "no-cache, no-store, must-revalidate"
+          "value": "public, max-age=0, must-revalidate"
         }
       ]
     },
@@ -63,7 +85,7 @@
         },
         {
           "key": "Cache-Control",
-          "value": "public, max-age=86400, stale-while-revalidate=604800"
+          "value": "public, max-age=86400, s-maxage=86400, stale-while-revalidate=604800"
         }
       ]
     },
@@ -76,7 +98,7 @@
         },
         {
           "key": "Cache-Control",
-          "value": "public, max-age=86400, stale-while-revalidate=604800"
+          "value": "public, max-age=86400, s-maxage=86400, stale-while-revalidate=604800"
         }
       ]
     },
@@ -85,7 +107,7 @@
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=86400, stale-while-revalidate=604800"
+          "value": "public, max-age=604800, s-maxage=604800, stale-while-revalidate=2592000"
         }
       ]
     }

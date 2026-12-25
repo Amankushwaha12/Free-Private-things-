@@ -1,7 +1,7 @@
 import {ChevronDown, ChevronUp, FileText} from 'lucide-react';
 import {useState} from 'react';
 import {useActiveToolTheme} from '../lib/categoryTheme';
-import {formatBytes} from '../lib/pdfUtils';
+import {formatBytes} from '../lib/formatHelpers';
 import type {PdfDocumentMeta} from '../types/tool';
 
 interface PdfInfoStripProps {

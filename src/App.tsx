@@ -1,9 +1,8 @@
-import {useEffect, useMemo, useState} from 'react';
+import {Suspense, lazy, useEffect, useMemo, useState} from 'react';
 import {CategoryView} from './components/CategoryView';
 import {CommandPalette} from './components/CommandPalette';
 import {Header} from './components/Header';
 import {HomeView} from './components/HomeView';
-import {LegalModal} from './components/LegalModal';
 import {OfflineIndicator} from './components/OfflineIndicator';
 import {PWAInstallButton} from './components/PWAInstallButton';
 import {ActiveToolContext, CATEGORY_THEMES} from './lib/categoryTheme';
@@ -26,6 +25,10 @@ import {
 import {registerOfflineServiceWorker} from './lib/usePWAInstall';
 import {getCategoryById, getToolById} from './tools/registry';
 import type {ToolCategory} from './types/tool';
+
+const LegalModal = lazy(() =>
+  import('./components/LegalModal').then((m) => ({default: m.LegalModal})),
+);
 
 export default function App() {
   const [themeId, setThemeId] = useState<ThemeId>(() => loadSavedTheme());
@@ -151,7 +154,15 @@ export default function App() {
         >
           <ActiveToolContext.Provider value={activeContext}>
             {ToolComponent && activeTool ? (
-              <ToolComponent key={activeTool.id} onBack={goHome} />
+              <Suspense
+                fallback={
+                  <div className="flex flex-1 items-center justify-center p-8 text-sm font-medium text-[var(--text-muted)]">
+                    Loading {activeTool.name}...
+                  </div>
+                }
+              >
+                <ToolComponent key={activeTool.id} onBack={goHome} />
+              </Suspense>
             ) : activeCategoryPage ? (
               <CategoryView
                 key={`cat-page-${activeCategoryPage}`}
@@ -177,7 +188,7 @@ export default function App() {
             <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-3 px-4 py-5 text-xs text-[var(--text-muted)] sm:px-6 lg:px-8">
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                 <span className="font-medium text-[var(--text-secondary)]">
-                  &copy; {new Date().getFullYear()} {LEGAL_COPYRIGHT_OWNER}
+                  &copy; {new Date().getFullYear()} Lobaverse
                 </span>
                 <span aria-hidden="true">&middot;</span>
                 <span>100% offline in your browser · Zero uploads · Zero tracking</span>
@@ -226,7 +237,11 @@ export default function App() {
 
       <OfflineIndicator />
 
-      <LegalModal open={legalOpen} onClose={() => setLegalOpen(false)} />
+      {legalOpen && (
+        <Suspense fallback={null}>
+          <LegalModal open={legalOpen} onClose={() => setLegalOpen(false)} />
+        </Suspense>
+      )}
     </div>
   );
 }

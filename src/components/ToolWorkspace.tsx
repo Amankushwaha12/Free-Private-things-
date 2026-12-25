@@ -17,7 +17,7 @@ import {
   useActiveToolTheme,
   WorkspaceDoneContext,
 } from '../lib/categoryTheme';
-import {formatBytes} from '../lib/pdfUtils';
+import {formatBytes} from '../lib/formatHelpers';
 import {
   getCategoryPath,
   getToolPath,
